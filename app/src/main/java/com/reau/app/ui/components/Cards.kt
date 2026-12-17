@@ -118,7 +118,7 @@ fun ShortcutTile(
             .clickable(role = Role.Button) { if (enabled) onClick() else onUnavailable(said) }.testTag(tag),
     ) {
         Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(44.dp).alpha(fade).background(hairline(0.12f), RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(48.dp).alpha(fade).background(hairline(0.12f), RoundedCornerShape(24.dp)), contentAlignment = Alignment.Center) {
                 MsIcon(icon, 24.dp, colors.primary)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
