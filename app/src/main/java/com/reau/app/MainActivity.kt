@@ -317,7 +317,7 @@ class MainActivity : ComponentActivity() {
             var termsAccepted by remember { mutableStateOf(!com.reau.app.settings.Terms.needsAcceptance(termsStore.accepted())) }
             // A touch inside a dialog or a sheet (a window of its own, it never reaches onUserInteraction) restarts the idle count too (countsAsTouch).
             androidx.compose.runtime.CompositionLocalProvider(
-                com.reau.app.ui.theme.LocalREauNight provides rememberNight(this, settings),
+                com.reau.app.ui.theme.LocalREauNight provides true, // the app is always dark
                 com.reau.app.ui.LocalUserTouch provides idleWatch::touched,
             ) {
             // "How it works" of the lock mode on a phone of the makers' list: only with the state that shows the "Bloquear a tela" button (ScreenLock.buttonShown).
@@ -845,7 +845,7 @@ internal fun savePairing(pairingStore: DashPairing, typed: PairingUi): PairingUi
 /** The credits page's tap: the project's address to the clipboard (REau opens no browser). */
 private fun copyAddress(context: android.content.Context, url: String) {
     val clipboard = context.getSystemService(android.content.ClipboardManager::class.java) ?: return
-    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("REau", url))
+    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Undos", url))
 }
 
 /** The rider forgot the dash: the pairing goes, and the bike Wi-Fi suggestion with it (off the main thread). */

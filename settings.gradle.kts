@@ -22,6 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "REau"
+rootProject.name = "Undos"
 include(":app")
-include(":macrobenchmark")

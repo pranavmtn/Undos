@@ -2712,7 +2712,7 @@ class DashSession(
         /** The device name the dash shows on its "Connected to X" screen. */
         internal const val HOSTNAME       = "REau"
         /** The route-card title while nothing else was set: what the dash is showing. */
-        internal const val DEFAULT_DESTINATION = "REau"
+        internal const val DEFAULT_DESTINATION = "Undos"
 
         /**
          * Pure decision core of the first-ack watchdog above — separate from the RX watchdog

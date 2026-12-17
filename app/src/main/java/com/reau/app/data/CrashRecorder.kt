@@ -25,7 +25,7 @@ class CrashRecorder(private val dir: File, private val now: () -> Long = System:
         while (file.exists()) file = File(dir, "crash-${NAME.format(Date(at))}-${n++}.txt")
         file.writeText(
             buildString {
-                appendLine("REau crash")
+                appendLine("Undos crash")
                 appendLine("time: ${STAMP.format(Date(at))}")
                 appendLine("thread: ${thread.name} (id ${thread.id})")
                 appendLine("uptime: $uptimeMs ms")

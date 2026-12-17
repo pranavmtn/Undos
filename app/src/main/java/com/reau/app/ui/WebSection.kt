@@ -224,7 +224,7 @@ private fun AddressRow(url: String, tag: String) {
         GhostButton(
             R.drawable.ic_ms_content_copy, stringResource(if (copied) R.string.web_copied else R.string.web_copy), "${tag}_copy",
             {
-                context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("REau", url))
+                context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Undos", url))
                 copied = true
             },
         )

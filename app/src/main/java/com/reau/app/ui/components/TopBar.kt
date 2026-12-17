@@ -116,14 +116,14 @@ fun REauTopBar(
 internal fun brandTitle(title: String, gold: Color): AnnotatedString = buildAnnotatedString {
     var from = 0
     while (true) {
-        val at = title.indexOf("REau", from)
+        val at = title.indexOf("Undos", from)
         if (at < 0) {
             append(title.substring(from))
             break
         }
         append(title.substring(from, at + 2))
         withStyle(SpanStyle(color = gold)) { append("dos") }
-        from = at + 4
+        from = at + 5
     }
 }
 
@@ -179,7 +179,7 @@ fun BrandName(
     Text(
         buildAnnotatedString {
             withStyle(SpanStyle(color = re)) { append("Un") }
-            withStyle(SpanStyle(color = gold)) { append("au") }
+            withStyle(SpanStyle(color = gold)) { append("dos") }
         },
         style = MaterialTheme.typography.displaySmall.copy(fontSize = size, lineHeight = size),
         modifier = modifier.testTag(tag),

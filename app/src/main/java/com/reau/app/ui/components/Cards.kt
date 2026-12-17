@@ -109,7 +109,6 @@ fun ShortcutTile(
     onUnavailable: (String) -> Unit = {},
     tag: String = "",
 ) {
-    val dark = LocalREauDark.current
     val colors = MaterialTheme.colorScheme
     val shape = MaterialTheme.shapes.medium
     val fade = if (enabled) 1f else UNAVAILABLE_ALPHA
@@ -118,20 +117,11 @@ fun ShortcutTile(
         modifier.heightIn(min = 64.dp).clip(shape).background(colors.surfaceContainer).border(1.dp, hairline(0.22f), shape)
             .clickable(role = Role.Button) { if (enabled) onClick() else onUnavailable(said) }.testTag(tag),
     ) {
-        Row(
-            Modifier.fillMaxSize().padding(12.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Box(Modifier.size(36.dp).alpha(fade), contentAlignment = Alignment.Center) {
-                if (dark) {
-                    MsIcon(icon, 28.dp, colors.primary)
-                } else {
-                    Box(Modifier.fillMaxSize().background(colors.primary, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
-                        MsIcon(icon, 22.dp, colors.onPrimary)
-                    }
-                }
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.size(56.dp).alpha(fade).background(hairline(0.12f), RoundedCornerShape(28.dp)), contentAlignment = Alignment.Center) {
+                MsIcon(icon, 28.dp, colors.primary)
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, modifier = Modifier.alpha(fade))
                 Text(said, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, modifier = Modifier.testTag("${tag}_sub"))
             }

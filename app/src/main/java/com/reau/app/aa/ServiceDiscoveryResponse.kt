@@ -72,8 +72,8 @@ class ServiceDiscoveryResponse(config: AaConfig) :
         val SUPPORTED_KEYCODES = listOf(KEY_SCROLL_WHEEL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_ENTER, KEY_BACK, KEY_HOME, KEY_ASSISTANT,
             KEY_MEDIA_NEXT, KEY_MEDIA_PREVIOUS, KEY_MEDIA_PLAY_PAUSE, KEY_CALL, KEY_ENDCALL, KEY_NAVIGATION, KEY_MEDIA, KEY_TEL)
 
-        private const val MAKE = "REau"
-        private const val MODEL = "REau"
+        private const val MAKE = "Undos"
+        private const val MODEL = "Undos"
         private const val YEAR = "2026"
         private const val VEHICLE_ID = "reau"
         private const val SOFTWARE_BUILD = "1"

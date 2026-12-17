@@ -175,4 +175,4 @@ object DiagnosticsExport {
  * The text of [DiagnosticsExport.HEADER_ENTRY]: the app. Written at the top so that whoever opens the zip reads it before any log; each ride's own
  * settings are the `settings` lines inside the logs.
  */
-internal fun reportHeader(appLine: String): String = "REau diagnostics report\n$appLine\n"
+internal fun reportHeader(appLine: String): String = "Undos diagnostics report\n$appLine\n"
