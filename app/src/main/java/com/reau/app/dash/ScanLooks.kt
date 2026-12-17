@@ -69,7 +69,7 @@ internal fun joinedWifiWords(wifiNetworks: Int, dashAmongThem: Boolean): String 
 /**
  * The line for one look at the Wi-Fi list by a watch of the dash (the pause after a failed request, the wait for a first approval, a
  * lost network), written only when the look says something new: the dash came into the list or left it, or the list's newest stamp moved
- * (Android made a new scan). So the ride log has, for each scan Android made while REau was looking, the age of the dash's stamp at REau's
+ * (Android made a new scan). So the ride log has, for each scan Android made while Undos was looking, the age of the dash's stamp at Undos's
  * look, which splits "painel visto → pedido" into Android's part and the app's. At most [MAX_LINES] per instance, then one line says it stops.
  */
 internal class ScanLookLog(private val maxLines: Int = MAX_LINES) {

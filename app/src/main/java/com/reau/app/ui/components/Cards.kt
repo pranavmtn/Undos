@@ -94,7 +94,7 @@ fun WarningCard(
  * A shortcut of the main screen, two to a line: the [icon] (Ouro; in the light theme Grafite on a golden plate) beside
  * [title] and [subtitle] (beside them, not above, so the main screen fits without scrolling). Unavailable ([enabled]
  * false), icon and title fade to 38% and the subtitle says [reason]; a tap then hands the reason to [onUnavailable] (a
- * Snackbar) instead of opening. [external] marks one that leaves REau.
+ * Snackbar) instead of opening. [external] marks one that leaves Undos.
  */
 @Composable
 fun ShortcutTile(
@@ -117,9 +117,9 @@ fun ShortcutTile(
         modifier.heightIn(min = 64.dp).clip(shape).background(colors.surfaceContainer).border(1.dp, hairline(0.22f), shape)
             .clickable(role = Role.Button) { if (enabled) onClick() else onUnavailable(said) }.testTag(tag),
     ) {
-        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.size(56.dp).alpha(fade).background(hairline(0.12f), RoundedCornerShape(28.dp)), contentAlignment = Alignment.Center) {
-                MsIcon(icon, 28.dp, colors.primary)
+        Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(44.dp).alpha(fade).background(hairline(0.12f), RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
+                MsIcon(icon, 24.dp, colors.primary)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, modifier = Modifier.alpha(fade))

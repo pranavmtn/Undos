@@ -22,7 +22,7 @@ import com.reau.app.video.StatsOverlay
  * card.
  *
  * The video to the dash (it lagged at speed with more) is one fixed envelope, the same in a debug and in a release build, measured on this dash: the pace of [videoPace] ([fpsCeiling]: 4 frames a second by default, 6 in
- * REau's own pace; the reduced profile is half of it), [streamBitrateBps] 400 kbps at a constant [bitrateMode], a keyframe every [keyframeSec] second, in the 528x304 frame (the profiles are in [com.reau.app.dash.DashConfig]).
+ * Undos's own pace; the reduced profile is half of it), [streamBitrateBps] 400 kbps at a constant [bitrateMode], a keyframe every [keyframeSec] second, in the 528x304 frame (the profiles are in [com.reau.app.dash.DashConfig]).
  * None of it is a choice: [sanitized] sets it whatever an older build stored.
  */
 @Suppress("TooManyFunctions") // one small reading per derived value of the settings; splitting them would only scatter the same data
@@ -45,7 +45,7 @@ data class REauSettings(
     /** The apps' black bands over the dash's frame ([FrameFit.Cover]). */
     val cover: FrameFit.Cover = FrameFit.Cover.NONE,
     /**
-     * The video's pace, the rider's only choice about it ([VideoPace]): Original (A 4 fps / B 2, the factory pace, [DEFAULT_VIDEO_PACE]) or REau (A 6 / B 3, the smoother one). A normal
+     * The video's pace, the rider's only choice about it ([VideoPace]): Original (A 4 fps / B 2, the factory pace, [DEFAULT_VIDEO_PACE]) or Undos (A 6 / B 3, the smoother one). A normal
      * setting in a debug and in a release build, taken at once with the projection on ([com.reau.app.service.LiveTuning.Step.NEW_STREAM]). Only the default is Original
      * (21/11/2026: the dash froze on the bike right after a burst of keyframes, probably from the load on it, and there is no definitive fix yet); whoever saved a pace keeps it.
      */
@@ -96,7 +96,7 @@ data class REauSettings(
     /** The ride log (and the logcat copy) can be switched off on the screen; on by default. */
     val rideLog: Boolean = true,
     /**
-     * REau may use the phone's location (night mode, the dash's Wi-Fi name); on by default, but it only reads anything once the
+     * Undos may use the phone's location (night mode, the dash's Wi-Fi name); on by default, but it only reads anything once the
      * location permission is given, and starts as soon as it is (the place is learned at each return to the screen).
      */
     val useLocation: Boolean = true,
@@ -108,7 +108,7 @@ data class REauSettings(
      */
     val noDashStopMinutes: Int = DEFAULT_NO_DASH_STOP_MINUTES,
     /**
-     * If the phone's system ends REau's process in the middle of a ride (a maker's battery manager) and starts the projection's service again, the projection
+     * If the phone's system ends Undos's process in the middle of a ride (a maker's battery manager) and starts the projection's service again, the projection
      * comes back by itself, as if the rider had tapped Ligar ([com.reau.app.service.ProjectionResume]: at most 3 times in 30 minutes, and never after
      * the rider's Desligar). It cannot come back from a force stop, which no app survives. On by default; read when the system restarts the service,
      * so a change counts from the next kill. An experiment of the debug build only (the owner's decision of 03/12/2026): what a release uses is [resumeAfterKillInUse],
@@ -167,14 +167,14 @@ data class REauSettings(
      */
     val joystickLegend: Boolean = false,
     /**
-     * A card of REau's own at the top of the dash's video says the phone's music or call volume ("Música 7/15", "Chamada 4/7", "Mudo") for 2 s whenever
+     * A card of Undos's own at the top of the dash's video says the phone's music or call volume ("Música 7/15", "Chamada 4/7", "Mudo") for 2 s whenever
      * it changes, from whichever side ([com.reau.app.dash.VolumeCards]); with it on, the volume echo in the title of the gold band is not said any more.
      * On by default; read at each change of the volume.
      */
     val volumeCard: Boolean = true,
     /**
-     * A pill of REau's own at the top of the dash's video says who is calling, and the call's hints, for the whole call and 2 s after it
-     * ([com.reau.app.dash.CallCards]); with it on, REau no longer sends the dash the state of the call and the caller's name, so the dash does not open its own call
+     * A pill of Undos's own at the top of the dash's video says who is calling, and the call's hints, for the whole call and 2 s after it
+     * ([com.reau.app.dash.CallCards]); with it on, Undos no longer sends the dash the state of the call and the caller's name, so the dash does not open its own call
      * screen (which covers almost all of the video), and the joystick's sides do nothing on a call. On by default; read at each change of the call and of the settings.
      */
     val callCard: Boolean = true,
@@ -234,17 +234,17 @@ data class REauSettings(
      */
     val dashAlbumArt: Boolean = true,
     /**
-     * The dash's own maneuver ring: off by default (the dash is cleaner). Off, REau sends the code that hides it (0xFF) while guiding and
+     * The dash's own maneuver ring: off by default (the dash is cleaner). Off, Undos sends the code that hides it (0xFF) while guiding and
      * with no route ([com.reau.app.dash.DashSession.maneuverCircleEnabled]), except in Waze and Google Maps; with the ring hidden the dash
      * stops passing the map mode's buttons on ([com.reau.app.dash.DashIdleCard]). Whatever this says, the ring is always shown while the dash is on its analog
      * screen (its `09 07`, measured in the dash's behaviour): there is no video then and the ring is the rider's only guide.
      */
     val maneuverRing: Boolean = false,
     /**
-     * "Clima no painel", screen "Dados da moto": on, REau asks Open-Meteo (no key, no
+     * "Clima no painel", screen "Dados da moto": on, Undos asks Open-Meteo (no key, no
      * account; the rounded place of "Usar a localização") for the weather and tells the dash the temperature (`06 10`) and
      * the icon (`06 08`). On by default (28/10/2026), but it fetches nothing until the location is known (the permission given): it is the
-     * one thing REau sends to the internet. Off, the dash gets neither (no made-up temperature).
+     * one thing Undos sends to the internet. Off, the dash gets neither (no made-up temperature).
      */
     val dashWeather: Boolean = true,
     /**
@@ -267,7 +267,7 @@ data class REauSettings(
     val infoRingInPlace: Boolean = false,
     /**
      * With the info ring on (P31 Título, 18/11/2026): its pages are written in the title of the dash's gold band, turning with the street (or
-     * "REau"), and the ring is not drawn on the video: one or the other. On by default since 21/11/2026 (the owner's phone's settings made the defaults).
+     * "Undos"), and the ring is not drawn on the video: one or the other. On by default since 21/11/2026 (the owner's phone's settings made the defaults).
      */
     val infoTitle: Boolean = true,
     /**
@@ -296,16 +296,16 @@ data class REauSettings(
      */
     val announceMotorcycle: Boolean = true,
     /**
-     * "Modo de bloqueio do REau", an official feature since 0.4.1 (it was a test of the 0.3.9x builds): one switch for the whole function. Its default depends on the phone's
+     * "Modo de bloqueio do Undos", an official feature since 0.4.1 (it was a test of the 0.3.9x builds): one switch for the whole function. Its default depends on the phone's
      * maker since 0.4.1 ([lockModeDefault]: on for the makers of the list, off for the others; 0.3.100 had it on for all), which the store applies when nothing was chosen
      * ([SettingsStore]); the value here is the one of a phone that is not of the list. On, it shows the main screen's button
      * "Bloquear a tela", turns the screen on again, for 10 s, when the display goes off during the projection (so that the phone's own task killer, realme or Xiaomi, never
-     * finds "screen off and app in the background", [com.reau.app.service.ScreenKeeper]) and shows REau's own screen over the lock screen when it lights ([com.reau.app.ui.LockOverHost],
-     * only if REau was in front). A phone that stored it off before 0.3.100 gets it on once ([SettingsStore]). Read at each screen-off and at each look at the main screen, so a change counts at once.
+     * finds "screen off and app in the background", [com.reau.app.service.ScreenKeeper]) and shows Undos's own screen over the lock screen when it lights ([com.reau.app.ui.LockOverHost],
+     * only if Undos was in front). A phone that stored it off before 0.3.100 gets it on once ([SettingsStore]). Read at each screen-off and at each look at the main screen, so a change counts at once.
      */
     val lockMode: Boolean = false,
     /**
-     * Once a day, with the internet on, REau asks GitHub (the same single request as the "Check now" button, [com.reau.app.update.ReleaseCheck]) whether a newer version is
+     * Once a day, with the internet on, Undos asks GitHub (the same single request as the "Check now" button, [com.reau.app.update.ReleaseCheck]) whether a newer version is
      * published, and posts one notification per version ([com.reau.app.update.UpdateNotice]). Nothing is downloaded or installed. On by default; off cancels the daily job.
      */
     val updateNotice: Boolean = true,
@@ -365,14 +365,14 @@ data class REauSettings(
     }
 
     /**
-     * Whether Android Auto is told REau takes its sound: with any mode that is not the phone only, whatever the browser switch says. The
+     * Whether Android Auto is told Undos takes its sound: with any mode that is not the phone only, whatever the browser switch says. The
      * switch left out of this on purpose: the sinks are only told when a session begins, so tying them to the switch
      * took a new Android Auto session each time the switch went on or off.
      */
     val audioSinks: Boolean get() = webAudio != WebAudioMode.PHONE
 
     /**
-     * With the sinks announced Android Auto no longer plays the sound itself, so REau plays it on the phone, unless the browser alone is to
+     * With the sinks announced Android Auto no longer plays the sound itself, so Undos plays it on the phone, unless the browser alone is to
      * have it (switch on): with the switch off nobody in a browser would hear it, and the phone must not go mute.
      */
     val soundOnPhoneViaReau: Boolean get() = audioSinks && (webAudio == WebAudioMode.BOTH || !webView)
@@ -452,8 +452,8 @@ data class REauSettings(
      * video clock runs at 0% slower and touching Android Auto from the phone is native (the frame size and the
      * instrument cluster experiment went from the code itself); the newer protocol and the focus clearing are fixed on. The two texts over
      * the dash's video are kept only when [debugBuild] is true (the recordings are kept as stored in both builds). Five more are fixed, in a debug and in a release build alike, the stream's
-     * rate ceiling, bitrate, picture, bitrate mode and keyframe: profile A is 4 fps (6 in REau's pace) / 400 kbps / constant / 1 s in 528x304 and profile B,
-     * its half in pace, 2 fps (3 in REau's pace) (the navigation profiles choose between them, [DashConfig.PROFILE_FULL_FPS]); whatever an older build stored for the pace, the ceiling or the
+     * rate ceiling, bitrate, picture, bitrate mode and keyframe: profile A is 4 fps (6 in Undos's pace) / 400 kbps / constant / 1 s in 528x304 and profile B,
+     * its half in pace, 2 fps (3 in Undos's pace) (the navigation profiles choose between them, [DashConfig.PROFILE_FULL_FPS]); whatever an older build stored for the pace, the ceiling or the
      * picture (`video_fps`, `video_cap_bps`, `video_frame`, `video_profile`, `video_pace_fps`, `experiment_fps63`, `fps_ceiling`, `stream_bitrate`) is ignored. The
      * maneuver data and the two navigation profiles (by maneuver, by speed) are always on, the pessimistic one winning when they disagree
      * ([navProfileMode]).
@@ -531,13 +531,13 @@ data class REauSettings(
 
         /**
          * The pace a fresh install starts with: Original (A 4 fps / B 2). On 21/11/2026 the dash froze on the bike right after a burst of keyframes; the cause is probably the load on the
-         * dash and there is no definitive fix yet, so the factory pace is the lighter one while REau's (6/3) stays one tap away. Only the default: a pace the rider saved is kept.
+         * dash and there is no definitive fix yet, so the factory pace is the lighter one while Undos's (6/3) stays one tap away. Only the default: a pace the rider saved is kept.
          */
         val DEFAULT_VIDEO_PACE: VideoPace = VideoPace.ORIGINAL
 
         /**
          * While Android Auto's app menu or another app is in front, the pace to the dash goes up to [VideoPace.lightScreenFps], profile A's pace of [pace] (6 fps in
-         * REau, 4 in Original; never above 6, and profile B's pace on the navigation, which alone follows the profiles), so a joystick touch shows sooner: always, in a debug build and in a
+         * Undos, 4 in Original; never above 6, and profile B's pace on the navigation, which alone follows the profiles), so a joystick touch shows sooner: always, in a debug build and in a
          * release (28/10/2026: it was a debug switch, now it has none). Tried on the bike in a debug build on 28/10/2026.
          */
         fun lightScreenFps(pace: VideoPace = DEFAULT_VIDEO_PACE): Int = pace.lightScreenFps
@@ -560,7 +560,7 @@ data class REauSettings(
         fun allowedDensity(value: Int): Int = if (value in DENSITIES) value else DEFAULT_DENSITY
 
         /**
-         * The paces the FPS test card is offered at: the four the video really runs at (Original 4 and 2 fps, REau 6 and 3 fps), never above 6
+         * The paces the FPS test card is offered at: the four the video really runs at (Original 4 and 2 fps, Undos 6 and 3 fps), never above 6
          * (the project's rule since 20/11/2026: the dash failed above it on the bike; the 8, 10 and 12 of the first card went on 25/11/2026).
          */
         val FPS_TEST_CARD_RATES = listOf(2, 3, 4, 6)

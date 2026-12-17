@@ -39,7 +39,7 @@ import kotlinx.coroutines.delay
 /**
  * What the dash says, on the screen "Dados da moto": everything the dash reports goes to this screen. It only tells:
  * the dash's settings are shown, never written (read only, not even a test write). What never came, or nobody knows
- * what it is, is not on the screen: the identity codes (VIN, serial, the dash's Wi-Fi address), which REau neither
+ * what it is, is not on the screen: the identity codes (VIN, serial, the dash's Wi-Fi address), which Undos neither
  * shows nor keeps, and the unnamed codes. The time is only on the first line, "Última leitura" (no date and time on each item).
  */
 @Composable

@@ -91,7 +91,7 @@ fun PermissionRow(
 }
 
 /**
- * A block of "O REau e os seus dados": [icon] and [title] with a chevron; open, the whole [text] (never cut), indented
+ * A block of "O Undos e os seus dados": [icon] and [title] with a chevron; open, the whole [text] (never cut), indented
  * under the title. The text is `<tag>_text`.
  */
 @Composable

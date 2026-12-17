@@ -1,10 +1,10 @@
 package com.reau.app.ui
 
 /**
- * The button of the "Manter o REau vivo" page that opens the phone's own screen (26/11/2026, A3 of the Xiaomi and realme plan), as a chain of alternatives that
+ * The button of the "Manter o Undos vivo" page that opens the phone's own screen (26/11/2026, A3 of the Xiaomi and realme plan), as a chain of alternatives that
  * never fails in silence: the first that Android starts wins, each failure is a line in the ride log, and when all fail the caller tells the rider.
  *
- * Xiaomi, Redmi and POCO: the Autostart list of the Security app, then that app's page of REau's permissions, then Android's page of the app's details. The two
+ * Xiaomi, Redmi and POCO: the Autostart list of the Security app, then that app's page of Undos's permissions, then Android's page of the app's details. The two
  * components of the maker are the ones the owner's note ([P34-D]) names and ones other apps have used for years; they change between versions of MIUI and HyperOS
  * and some phones refuse them, which is why the chain goes on (every `startActivity` is tried on its own, and none is asked about first, so the manifest needs no
  * `<queries>`). realme, OPPO and OnePlus: only the app's details, because no component of ColorOS is known to be reliable. Any other maker: the same details page.

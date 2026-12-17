@@ -17,7 +17,7 @@ import com.reau.app.ui.components.SegmentedRow
 
 /**
  * Debug builds only (26/11/2026): the two rows of Ajustes > Depuracao for [BrandFake], kept out of [DebugTriggers] (which is at the limit of functions of a file). The first
- * picks the brand the app reads (the real one, or one of each family of the lock mode's list: Xiaomi, realme, vivo, Huawei), and the choice is kept across restarts; the second makes the "keep REau alive" card due again by forgetting the answer to the notice. Both end by asking
+ * picks the brand the app reads (the real one, or one of each family of the lock mode's list: Xiaomi, realme, vivo, Huawei), and the choice is kept across restarts; the second makes the "keep Undos alive" card due again by forgetting the answer to the notice. Both end by asking
  * [KeepAliveNotice] to look again, so the main screen shows or hides the card at once. The release build has none of it (`src/release` has no rows).
  */
 internal object BrandFakeRows {

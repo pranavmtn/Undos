@@ -9,7 +9,7 @@ package com.reau.app.aa
  *
  * Only with the volume notice on ([enabled], set from the settings): off, there is no lock and the joystick is what it always was. A call ringing or going on
  * breaks the lock (the call's keys must always work; [JoystickMap] does it) and no volume tap locks while the phone is in a call. The dash changes its own mode by
- * itself (the map mode's centre puts it in its media mode): REau does not stop that, it only sends nothing for it.
+ * itself (the map mode's centre puts it in its media mode): Undos does not stop that, it only sends nothing for it.
  *
  * The times are the caller's (the monotonic clock in the app, a number in a test).
  */

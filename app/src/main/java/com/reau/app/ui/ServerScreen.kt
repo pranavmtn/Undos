@@ -49,7 +49,7 @@ import com.reau.app.ui.theme.LocalREauStatus
  * "Android Auto na rede" (the same name in the bar and in its (i)), the screen the server's icon opens. It is about
  * the **network server**, the browser's ("Ver no navegador"): whether it is up, the switch that turns it on (only
  * after Ligar, and explicitly), the address and PIN, the touch, and the sound's choice. Its rule is said on it: with
- * the network server on, REau does not look for the dash, since the point is to run Android Auto on something that is
+ * the network server on, Undos does not look for the dash, since the point is to run Android Auto on something that is
  * not the dash.
  *
  * [state] is the main screen's, so it follows the projection; [settings] and [change] are the settings' own.

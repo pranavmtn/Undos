@@ -24,9 +24,9 @@ import com.reau.app.service.ScreenWatch
 import kotlinx.coroutines.launch
 
 /**
- * The app's own activity's side of "Mostrar o REau sobre o bloqueio" (the 0.3.90 test build): nothing is started from the service. While [ScreenKeepFront.armed] the activity
+ * The app's own activity's side of "Mostrar o Undos sobre o bloqueio" (the 0.3.90 test build): nothing is started from the service. While [ScreenKeepFront.armed] the activity
  * has showWhenLocked and turnScreenOn on (so it stays in front of the lock screen and lights the screen when it resumes), and when it is resumed with the phone locked it takes
- * REau's lock screen in over it: [ScreenLockMode.enter] by [ScreenLock.Entry.KEEP]. Since 0.4.1 that is THE lock screen ([ScreenLockScreen]: the same texts, the same times, the
+ * Undos's lock screen in over it: [ScreenLockMode.enter] by [ScreenLock.Entry.KEEP]. Since 0.4.1 that is THE lock screen ([ScreenLockScreen]: the same texts, the same times, the
  * same track of three heights) and no other one is drawn here: this class only holds what is of the phone's own lock screen and of nobody else, the keyguard (the dismiss the
  * thumb asks for, [unlock]), the unlock by another way and the rider's pause. If the rider was in another app when the phone locked, this activity is not in front and nothing
  * shows (the service's log says `lockui not-front`). The lines are under the screen-keep's tag (`[screen-keep]`), the mode's own under `[lock]`. Every call is on the main thread.
@@ -84,7 +84,7 @@ internal class LockOverHost(private val activity: ComponentActivity) {
         pollTheKeyguard()
     }
 
-    /** The activity is resumed: it says so to the service, and over the lock screen REau's own lock screen goes in ([ScreenLock.Entry.KEEP]). */
+    /** The activity is resumed: it says so to the service, and over the lock screen Undos's own lock screen goes in ([ScreenLock.Entry.KEEP]). */
     fun resumed() {
         ScreenKeepFront.resumed = true
         pollTheKeyguard()
@@ -130,7 +130,7 @@ internal class LockOverHost(private val activity: ComponentActivity) {
 
     /**
      * The window got the focus, the display lit or the keyguard locked ([why]): if the activity is resumed and armed with the phone locked and no mode over it ([ScreenLock.needsGuard]; the keyguard came up
-     * with no pause and resume of the activity), REau's lock screen goes in ([ScreenLock.Entry.KEEP]); if it cannot (a mode already on by the button, the projection over), or fails, the
+     * with no pause and resume of the activity), Undos's lock screen goes in ([ScreenLock.Entry.KEEP]); if it cannot (a mode already on by the button, the projection over), or fails, the
      * activity is hidden from the lock screen.
      */
     fun guard(why: String) {
@@ -191,9 +191,9 @@ internal class LockOverHost(private val activity: ComponentActivity) {
     private fun log(line: String) = RideDiagnostics.log(ScreenKeepPolicy.TAG, line)
 
     /**
-     * The thumb unlocked REau's lock screen over the phone's own: Android is asked to dismiss the phone's lock screen (its own PIN or pattern prompt, if there is one). The ask and each way
+     * The thumb unlocked Undos's lock screen over the phone's own: Android is asked to dismiss the phone's lock screen (its own PIN or pattern prompt, if there is one). The ask and each way
      * the answer can come (succeeded, cancelled, error) are in the log; a failure to ask at all is a warning. [onDismissed] is called when the phone's lock screen is gone (or there was none,
-     * or it could not be asked and the phone is no longer locked); [onRefused] when the rider cancelled the prompt or Android could not be asked while the phone is still locked ([failed]), so the lock screen of REau stays for a new drag.
+     * or it could not be asked and the phone is no longer locked); [onRefused] when the rider cancelled the prompt or Android could not be asked while the phone is still locked ([failed]), so the lock screen of Undos stays for a new drag.
      */
     fun unlock(onDismissed: () -> Unit, onRefused: () -> Unit) {
         // The phone was unlocked in the meantime (the broadcast may be on its way): nothing to ask.
@@ -215,7 +215,7 @@ internal class LockOverHost(private val activity: ComponentActivity) {
                     }
 
                     override fun onDismissCancelled() {
-                        // The rider cancelled the PIN prompt: the lock screen of REau stays, to be dragged again.
+                        // The rider cancelled the PIN prompt: the lock screen of Undos stays, to be dragged again.
                         log(LockLog.dismissLine(LockLog.DISMISS_CANCELLED))
                         onRefused()
                     }

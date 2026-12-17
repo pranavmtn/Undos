@@ -102,7 +102,7 @@ internal class AapCards(
 
     /**
      * The music app the status names ("Spotify"), said once per change. Nothing in the app listens yet (27/10/2026): kept as the signal
-     * for telling the music app later (the dash's title is always REau).
+     * for telling the music app later (the dash's title is always Undos).
      */
     private fun source(status: MediaPlayback.MediaPlaybackStatus) {
         val source = status.mediaSource?.trim().orEmpty()

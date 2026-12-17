@@ -3,7 +3,7 @@ package com.reau.app.dash
 import java.util.Locale
 
 /**
- * What REau was sending to the dash in the seconds before it went quiet, kept in a few arrays and written to the ride log in one line when the
+ * What Undos was sending to the dash in the seconds before it went quiet, kept in a few arrays and written to the ride log in one line when the
  * Wi-Fi is lost or a watchdog fires. Ride log of 01/11/2026: the dash's Wi-Fi hung at 19:12:39 after 26 minutes of steady 72 Mbps, with no sign
  * in the log of what came just before; if a burst (a big keyframe) or a command sets it off, this line is where it shows.
  *

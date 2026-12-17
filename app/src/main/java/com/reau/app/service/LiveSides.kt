@@ -90,7 +90,7 @@ internal class LiveSides(
         /** Which part of Android Auto's picture goes where on the dash; null keeps the compositor's own (fill the dome). */
         val mapping: FrameFit.Mapping? = null,
         val card: (() -> Bitmap)? = null,
-        /** Who holds the dash's port, if anyone; checked before every try to reach the dash (it waits for REau's own last link to let go of it). */
+        /** Who holds the dash's port, if anyone; checked before every try to reach the dash (it waits for Undos's own last link to let go of it). */
         val dashPort: () -> DashPorts.PortState = { DashPorts.receivePortState(say = { RideDiagnostics.log("projection", it) }) },
         /** Day or night for Android Auto's night sensor, asked every [nightCheckMs] while the sides live. */
         val night: () -> Boolean = { false },
@@ -652,7 +652,7 @@ internal class LiveSides(
                     RideDiagnostics.log("call", com.reau.app.phone.CallAudioRoute.describe(context))
                 })
             }
-            // The web server's sound: with the media and guidance sinks announced, Android Auto sends REau its sound;
+            // The web server's sound: with the media and guidance sinks announced, Android Auto sends Undos its sound;
             // it goes on the phone (both) and/or to the browser, as the mode says.
             // Always listening, since the switch can be turned on while running (a new session then announces the sinks): sound only comes
             // when they are announced, and the phone's speaker is only made with the first sound that is to play on it.
@@ -1140,7 +1140,7 @@ internal class LiveSides(
             return
         }
         // Another app holding the dash's port (another dash app, streaming): both would get the dash's packets. Not
-        // even the bike's Wi-Fi is asked for; the machine tries again later. REau's own last link still letting go of it is not another app: it is waited for
+        // even the bike's Wi-Fi is asked for; the machine tries again later. Undos's own last link still letting go of it is not another app: it is waited for
         // ([DashPorts.receivePortState]), and if it is still held the try fails as any other, with no notice to the rider.
         when (setup.dashPort()) {
             DashPorts.PortState.TAKEN -> {
@@ -1150,7 +1150,7 @@ internal class LiveSides(
             DashPorts.PortState.OWN -> {
                 RideDiagnostics.warn(
                     "projection",
-                    "the dash's port ${DashPorts.DASH_RX_PORT} is still held by REau's own last link: not connecting now, tried again later",
+                    "the dash's port ${DashPorts.DASH_RX_PORT} is still held by Undos's own last link: not connecting now, tried again later",
                 )
                 report(ProjectionEvent.DashChanged(DashLink.DROPPED))
             }

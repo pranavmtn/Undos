@@ -42,7 +42,7 @@ import com.reau.app.aa.JoystickBindings.Control
 import com.reau.app.ui.theme.LocalREauDark
 
 /**
- * The joystick's cross (REau's own): a 300 dp Carvão disc with the four directions (88 dp, radius 24) and the centre
+ * The joystick's cross (Undos's own): a 300 dp Carvão disc with the four directions (88 dp, radius 24) and the centre
  * (92 dp, round), each with its icon and the short name of what it does ([labels]). A [locked] control shows a lock and
  * fades; it can still be picked, to read why. Tags `<tag>_<control>` (`dpad_up`...).
  */

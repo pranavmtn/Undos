@@ -6,7 +6,7 @@ import kotlin.math.roundToInt
  * The units the weather section shows, the ones the dash itself says it uses (`03 03` and `03 04`, which the dash says
  * on every connection and [com.reau.app.dash.DashReadings] keeps). Never connected, or a value nobody knows: Celsius
  * and kilometres, as before.
- * The weather itself comes in Celsius and km/h; this only changes what is written. What REau tells the dash stays Celsius
+ * The weather itself comes in Celsius and km/h; this only changes what is written. What Undos tells the dash stays Celsius
  * (`06 10`, the unit the dash reads).
  */
 data class WeatherUnits(val fahrenheit: Boolean = false, val miles: Boolean = false) {
@@ -16,7 +16,7 @@ data class WeatherUnits(val fahrenheit: Boolean = false, val miles: Boolean = fa
     /** "24 °C" or "75 °F". */
     fun temp(celsius: Double): String = "${number(celsius)} ${if (fahrenheit) "°F" else "°C"}"
 
-    /** What REau sent the dash, in Celsius (`06 10`), written in the unit the dash shows: "24 °C" or "75 °F". The message itself stays Celsius. */
+    /** What Undos sent the dash, in Celsius (`06 10`), written in the unit the dash shows: "24 °C" or "75 °F". The message itself stays Celsius. */
     fun sentTemp(sentCelsius: Int): String = temp(sentCelsius.toDouble())
 
     /** "12 km/h" or "8 mph". */

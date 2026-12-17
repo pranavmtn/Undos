@@ -37,10 +37,10 @@ import com.reau.app.ui.components.hairline
 import com.reau.app.ui.theme.REauMono
 
 /**
- * The permissions page: every permission REau asks for, grouped by who grants it with how many are granted, each with
- * its state now; a tap opens why REau uses it (never cut) and, when it is missing, "Liberar". "Pedir as que faltam (N)"
+ * The permissions page: every permission Undos asks for, grouped by who grants it with how many are granted, each with
+ * its state now; a tap opens why Undos uses it (never cut) and, when it is missing, "Liberar". "Pedir as que faltam (N)"
  * on top while one is missing. A permission whose function is off (the switches in [functions], location not allowed) is
- * listed as optional: not counted as missing and not asked in bulk. The rows are read again each time the page opens and when REau comes back to the front.
+ * listed as optional: not counted as missing and not asked in bulk. The rows are read again each time the page opens and when Undos comes back to the front.
  */
 @Composable
 fun PermissionsScreen(
@@ -81,7 +81,7 @@ fun PermissionsScreen(
     }
 }
 
-/** One group: its label with "granted/total", then a card with its rows and, for two of them, a way out: Android's page, or the guide to keep REau from being closed. */
+/** One group: its label with "granted/total", then a card with its rows and, for two of them, a way out: Android's page, or the guide to keep Undos from being closed. */
 @Composable
 private fun Group(
     kind: Kind,

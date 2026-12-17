@@ -8,16 +8,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Debug builds only: the phone's brand, faked (26/11/2026). The owner's phone is a Motorola, so the "Mantenha o REau vivo neste celular" card and the page with the
+ * Debug builds only: the phone's brand, faked (26/11/2026). The owner's phone is a Motorola, so the "Mantenha o Undos vivo neste celular" card and the page with the
  * Xiaomi steps and the Autostart button never showed for him. With a faked brand, [com.reau.app.ui.KeepAliveGuide.current] answers that family, and everything that asks
  * it (the card's eligibility, the page's steps and ticks, the button, the ride log's line of the ticks, the lock mode's default and notice) follows, as a rider of that
- * brand would see it. The other rules of the card are not touched (the phone joined the dash, not answered yet, or the system closed REau after the answer), and the
+ * brand would see it. The other rules of the card are not touched (the phone joined the dash, not answered yet, or the system closed Undos after the answer), and the
  * button on a Motorola faked as Xiaomi fails on the two screens of the maker and falls to the app's details, which shows the chain at work. The release build has a
  * [BrandFake] that answers none (`src/release`), so in a release the brand is always the real one, and nothing is ever stored there.
  *
  * Since 28/11/2026 the choice is KEPT (the owner's request): it is written to the debug build's own preferences ([Store], the file `reau_debug_brand`) and read back when
  * the process starts ([com.reau.app.debug.BrandFakeStarter], before the application), so it survives a restart of the app and of the phone until "Real" is picked
- * again, which removes the stored value. What turns the lock mode on after the system kills REau happens exactly when the process dies, and could not be tried otherwise.
+ * again, which removes the stored value. What turns the lock mode on after the system kills Undos happens exactly when the process dies, and could not be tried otherwise.
  */
 object BrandFake {
     /**

@@ -18,7 +18,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * A current place, asked of Android just before the weather is fetched ([com.reau.app.weather.WeatherKeeper]), so the forecast is for where the
- * phone is now and not for where it was when REau was last on the screen. One fix of balanced accuracy (the fused provider on Android 12 and
+ * phone is now and not for where it was when Undos was last on the screen. One fix of balanced accuracy (the fused provider on Android 12 and
  * after, the network one before, the GPS only when neither is on and the precise permission is there): the place is rounded to a tenth of a degree
  * (about 11 km) at once, so nothing finer is needed or kept ([SunPlace]), and it waits at most [ASK_TIMEOUT_MS].
  *
@@ -27,8 +27,8 @@ import kotlinx.coroutines.withTimeoutOrNull
  *
  * Android 10 and after give an app in the background no location unless its foreground service carries the location type, which the projection's
  * does when the precise permission was given at its start ([ForegroundTypes]). So the weather asked by the projection (with the phone's screen off, with
- * another app on top) is covered; REau asks nothing of its own in the background (there is no background-location permission, and none is wanted):
- * with REau closed and no projection nothing runs, so nothing is fetched. Where Android gives none anyway, the ask ends empty and the place kept is used.
+ * another app on top) is covered; Undos asks nothing of its own in the background (there is no background-location permission, and none is wanted):
+ * with Undos closed and no projection nothing runs, so nothing is fetched. Where Android gives none anyway, the ask ends empty and the place kept is used.
  * Never in the ride log: the callers say only that the place was refreshed or kept.
  */
 object PlaceNow {

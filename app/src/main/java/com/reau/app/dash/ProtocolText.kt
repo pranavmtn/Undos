@@ -6,12 +6,12 @@ import android.os.LocaleList
 import java.util.Locale
 
 /**
- * The fixed words REau writes in the dash's own text fields (the title of the gold band, the caller's card, the street's field): the echo of a
+ * The fixed words Undos writes in the dash's own text fields (the title of the gold band, the caller's card, the street's field): the echo of a
  * tap, the volume level, the info ring's pages in words, "Private". The dash reads those fields as Latin-1 and nobody knows yet whether it has a
  * font for Devanagari, so with the app in Hindi these words go in English ([context]); the owner tests the font and then takes the language out of
- * [ENGLISH_FOR]. Names that come from Android Auto (a street, a song, a contact) are not REau's words and go as they came.
+ * [ENGLISH_FOR]. Names that come from Android Auto (a street, a song, a contact) are not Undos's words and go as they came.
  *
- * What REau draws itself on the video (the info ring, the joystick's legend, the volume and call cards, the badges) is rendered by Android, which has the
+ * What Undos draws itself on the video (the info ring, the joystick's legend, the volume and call cards, the badges) is rendered by Android, which has the
  * font, and keeps the app's language: those use the app's context, not this.
  */
 object ProtocolText {

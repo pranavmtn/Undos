@@ -1,8 +1,8 @@
-// Written for REau after OpenCfMoto (AGPL-3.0): app/src/main/java/dev/zanderp/opencfmoto/aa/AaReceiver.kt,
+// Written for Undos after OpenCfMoto (AGPL-3.0): app/src/main/java/dev/zanderp/opencfmoto/aa/AaReceiver.kt,
 // commit 0abbe2a (itself glue over code ported from headunit-revived, AGPLv3). Kept: dialling out to Android Auto's
 // head unit server on 127.0.0.1:5277 with an 800 ms connect timeout and 2 s between dials, one session at a time, and
 // the order of a session (handshake, decoder surface, read loop). Not here: the NSD
-// registration (the listening socket for Android Auto 17.3 and older is REau's own, here, and the ask that makes Android Auto dial it is AaCallsIn),
+// registration (the listening socket for Android Auto 17.3 and older is Undos's own, here, and the ask that makes Android Auto dial it is AaCallsIn),
 // the 20-dial limit, BikeWifi's process-wide network bind and its workaround (this app binds each dash socket instead), AaVideoBridge, the input sinks and the
 // night timer (day and night come from the service through setNight). The microphone came back for Gemini,
 // as a voice given in the Options, one AaMicrophone per session.
@@ -47,8 +47,8 @@ enum class AaLinkState {
     UNRESPONSIVE,
 
     /**
-     * Like [UNRESPONSIVE], but within [PreviousSessionClosing.WINDOW_MS] of REau's own stop, or of where this process
-     * began to dial when the session that ended was not REau's to see (the other edition's): Android Auto is still
+     * Like [UNRESPONSIVE], but within [PreviousSessionClosing.WINDOW_MS] of Undos's own stop, or of where this process
+     * began to dial when the session that ended was not Undos's to see (the other edition's): Android Auto is still
      * closing the previous session and clears by itself; the receiver keeps dialling.
      */
     CLOSING_PREVIOUS,
@@ -124,7 +124,7 @@ internal class AaReceiver(
         val onMediaApp: ((String) -> Unit)? = null,
         /** The sound of the media and guidance sinks, when announced ([AaConfig.audio]); null, it is thrown away. */
         val onAudio: ((AaAudioFeed.Pcm) -> Unit)? = null,
-        /** REau's last process was ended in the middle: the first unanswered handshake says so ([HandshakeStreak]). */
+        /** Undos's last process was ended in the middle: the first unanswered handshake says so ([HandshakeStreak]). */
         val quickUnresponsive: Boolean = false,
         /** A session open with no picture from Android Auto for a while (true), and the picture come or the session over (false). */
         val onVideoSilent: ((Boolean) -> Unit)? = null,
@@ -198,7 +198,7 @@ internal class AaReceiver(
     // Whether the music played when the last session ended (read before the media watch is cleared), for [MusicResume].
     private var playingAtEnd = false
 
-    // The recording of the session in use, to keep what REau sent to Android Auto (keys, wheel, touch) along with what it got.
+    // The recording of the session in use, to keep what Undos sent to Android Auto (keys, wheel, touch) along with what it got.
     @Volatile private var sentRecorder: SessionRecorder? = null
 
     fun start() {
@@ -448,9 +448,9 @@ internal class AaReceiver(
         val refused = RefusedDials(callIn != null)
         val unanswered = HandshakeStreak(quickUnresponsive)
         lastUnansweredState = null
-        if (quickUnresponsive) AaLog.i("AaReceiver: REau was ended mid-session a moment ago; the first unanswered handshake restarts Android Auto's server")
-        // A session may have just ended that this REau did not see (the other edition's, on the same server): the doubt
-        // is counted from here. Not for a REau ended mid-session (quick: its server is known to hold the old session
+        if (quickUnresponsive) AaLog.i("AaReceiver: Undos was ended mid-session a moment ago; the first unanswered handshake restarts Android Auto's server")
+        // A session may have just ended that this Undos did not see (the other edition's, on the same server): the doubt
+        // is counted from here. Not for a Undos ended mid-session (quick: its server is known to hold the old session
         // and does not clear by itself) nor for the old Android Auto, which dials in and has no such server.
         if (callIn == null && !quickUnresponsive) AaRestartGap.dialBegun(android.os.SystemClock.elapsedRealtime())
         // The wake of Android Auto before a dial that may find it frozen by Android; the Android Auto of 17.3 and older is not dialled.
@@ -516,7 +516,7 @@ internal class AaReceiver(
         lastSocketClosedAtMs = closedAt
         // A negotiation Android Auto never answered: the next dial is preceded by one wake, once in a projection (it may be frozen by Android).
         if (result == Handshake.MUTE) waking.muteNegotiation()
-        // And what REau can read of Android Auto at that moment goes to the log, one line for each (not for a stop that cut the handshake short).
+        // And what Undos can read of Android Auto at that moment goes to the log, one line for each (not for a stop that cut the handshake short).
         if (result == Handshake.MUTE && isCurrent(mine)) reportMute(unanswered.inARow + 1, acceptedAt)
         // Two mutes in a row after a USB change: the rider is asked to stop and start the server by hand (GuidedRepair).
         if (result == Handshake.MUTE && isCurrent(mine)) repairChanged(mutes.muted())
@@ -642,7 +642,7 @@ internal class AaReceiver(
             drop.pauseAfterDrop(timing.afterDropMs) { Thread.sleep(it) }
             return
         }
-        // Right after REau's own stop, or from where this process began to dial when a session it did not see may have just
+        // Right after Undos's own stop, or from where this process began to dial when a session it did not see may have just
         // ended, it is Android Auto still closing the previous session (~70 s), not a stuck one.
         val now = android.os.SystemClock.elapsedRealtime()
         val kind = PreviousSessionClosing.unansweredState(
@@ -797,14 +797,14 @@ internal class AaReceiver(
             playingAtEnd = AaMedia.watch.now.value.playing
             AaMedia.watch.reset()
             recorder?.close()
-            // The socket first: a decoder that hangs in its release (the codec's driver, not REau) must not leave it open, with Android Auto
+            // The socket first: a decoder that hangs in its release (the codec's driver, not Undos) must not leave it open, with Android Auto
             // serving a session nobody reads and answering the next dial into silence.
             link.disconnect()
             AaLog.i("AaReceiver: the link is closed, the video path is released")
             sink.release()
             connection = null
             forgetDialled(socket)
-            // The end of a session that was answered, with REau's stop or without it (Android Auto leaving): where the wake of AaWake counts from.
+            // The end of a session that was answered, with Undos's stop or without it (Android Auto leaving): where the wake of AaWake counts from.
             keepEnd(answered)
         }
         return Handshake.DONE
@@ -865,11 +865,11 @@ internal class AaReceiver(
         /** Only the first try of a round of refused dials is written to the log in full (the others would repeat it every 2 s). */
         internal fun firstTry(refusedBefore: Int): Boolean = refusedBefore == 0
 
-        /** What the log says of an Android Auto that accepts the connection and answers nothing, right after REau's own stop. */
+        /** What the log says of an Android Auto that accepts the connection and answers nothing, right after Undos's own stop. */
         private const val CLOSING_NOTE =
             " it is still closing the previous session, or Android froze it (restricted battery); it clears by itself or when Android Auto is opened"
 
-        /** What the log says of an Android Auto that accepts the connection and answers nothing, outside the window of REau's own stop. */
+        /** What the log says of an Android Auto that accepts the connection and answers nothing, outside the window of Undos's own stop. */
         private const val FROZEN_NOTE = " Android Auto may be frozen by Android (restricted battery), which usually clears when it is opened"
 
         /** The port of Android Auto's head unit server: the one Google's Desktop Head Unit talks to. */

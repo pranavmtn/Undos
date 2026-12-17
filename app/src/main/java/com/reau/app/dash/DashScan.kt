@@ -81,7 +81,7 @@ internal class DashScan(
     fun seenRecently(ssid: String, prefix: Boolean): Boolean {
         val seen = read()
         val nowUs = SystemClock.elapsedRealtime() * MICROS_PER_MILLI
-        // Every look of every watch passes here: the log says when the list moved, so the dash's age at REau's look is on record (ScanLookLog).
+        // Every look of every watch passes here: the log says when the list moved, so the dash's age at Undos's look is on record (ScanLookLog).
         scanLooks.line(seen, ssid, prefix, nowUs)?.let { com.reau.app.data.RideDiagnostics.log("wifi", it) }
         StuckMemory.noteList(seen, ssid, prefix, nowUs, MonotonicClock.nowMs())
         return DashJoin.seenRecently(seen, ssid, prefix, nowUs)

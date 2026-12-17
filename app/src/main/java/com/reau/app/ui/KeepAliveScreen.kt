@@ -37,13 +37,13 @@ import com.reau.app.ui.components.hairline
 import com.reau.app.ui.theme.REauMono
 
 /**
- * "Manter o REau vivo": why the phone's system may close REau in the middle of a ride and the steps that lower the chance, by the phone's maker
- * ([KeepAliveGuide]), with the button that opens Android's page of REau's details. It is reached from the notice on the main screen (the one before the first
- * ride on a Xiaomi or realme phone, and the one after the system closed REau) and from the permissions page, near the battery line. [brand] is the phone's
+ * "Manter o Undos vivo": why the phone's system may close Undos in the middle of a ride and the steps that lower the chance, by the phone's maker
+ * ([KeepAliveGuide]), with the button that opens Android's page of Undos's details. It is reached from the notice on the main screen (the one before the first
+ * ride on a Xiaomi or realme phone, and the one after the system closed Undos) and from the permissions page, near the battery line. [brand] is the phone's
  * family, handed in so a test can show another.
  *
  * Since 26/11/2026 (A3): the advice by [batteryExempt] (null reads as not exempt); on a family with its own steps, the ticks of what the rider did ([answers],
- * [onAnswer]: his word, which the page says REau cannot check); on Xiaomi, the button [onOpenAutostart] to the Autostart screen; and [onSeen], once, when the page
+ * [onAnswer]: his word, which the page says Undos cannot check); on Xiaomi, the button [onOpenAutostart] to the Autostart screen; and [onSeen], once, when the page
  * opens, so the notice that led here is not shown again.
  */
 @Composable
@@ -108,7 +108,7 @@ fun KeepAliveScreen(
     }
 }
 
-/** What the rider says he did, one tick for each item of the family; the answers are his word (the hint says REau cannot check them). */
+/** What the rider says he did, one tick for each item of the family; the answers are his word (the hint says Undos cannot check them). */
 @Composable
 private fun Checklist(
     brand: KeepAliveGuide.Brand,

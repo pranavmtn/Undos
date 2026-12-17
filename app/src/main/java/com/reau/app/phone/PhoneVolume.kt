@@ -35,7 +35,7 @@ data class VolumeChange(val stream: VolumeStream, val before: Int, val after: In
 
 /**
  * The joystick's volume actions ([com.reau.app.aa.JoystickBindings.Action.VOLUME_UP], [com.reau.app.aa.JoystickBindings.Action.VOLUME_DOWN]). The sound plays on the phone
- * (REau is the head unit and runs on it), so the step is the phone's own, straight on the stream, as the volume keys would do. During a call it is the call's volume,
+ * (Undos is the head unit and runs on it), so the step is the phone's own, straight on the stream, as the volume keys would do. During a call it is the call's volume,
  * which a Bluetooth headset follows; otherwise the music's. Nothing else is touched, and the system's own volume panel is not shown.
  */
 class PhoneVolume(private val device: VolumeDevice) {

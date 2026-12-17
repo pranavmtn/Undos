@@ -6,7 +6,7 @@ import android.provider.Settings
 
 /**
  * Android's Wi-Fi panel (the sliding one, `Settings.Panel.ACTION_WIFI`), where the rider switches the radio on: since Android 10 an app cannot do
- * it, so REau shows the way. The same intent serves the button on the main screen and the notification's action (which needs an Activity intent).
+ * it, so Undos shows the way. The same intent serves the button on the main screen and the notification's action (which needs an Activity intent).
  */
 object WifiPanel {
     /** The panel's action; the full Wi-Fi settings page is the way out of a phone with no panel. */

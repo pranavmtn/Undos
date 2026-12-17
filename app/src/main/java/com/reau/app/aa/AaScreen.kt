@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Which of Android Auto's screens is shown: its app menu, a navigation app (Waze, Google Maps), any other app (Spotify, the phone…), or
- * not known. Each of the first three has its own crop. REau tells them by the picture alone ([AaScreenWatch.look], the little net of
+ * not known. Each of the first three has its own crop. Undos tells them by the picture alone ([AaScreenWatch.look], the little net of
  * [PictureLook]); the keys and taps it sends to Android Auto ([AaScreens]) only say what the picture is about to show.
  */
 enum class AaScreen { MENU, NAV, APPS, UNKNOWN }

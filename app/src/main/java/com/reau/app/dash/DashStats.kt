@@ -7,7 +7,7 @@ import java.util.Locale
 import java.util.TreeMap
 
 /**
- * What REau and the dash exchanged, counted at [DashSocket] (every control packet goes through it; a received one
+ * What Undos and the dash exchanged, counted at [DashSocket] (every control packet goes through it; a received one
  * where the session reads it, from the same list).
  * Sent packets by their first TLV (a packet is one command, a heartbeat carries several TLVs), received TLVs by kind:
  * buttons (09 00) and telemetry (0C, 0F), each button code and telemetry
@@ -41,7 +41,7 @@ class DashStats(
     /** The last 30 s of packets, for the black-box lines (never a payload). */
     val trail = PacketTrail()
 
-    /** The last seconds of what REau sent (RTP per second, the biggest burst, the last keyframe and command), for the line written when the dash goes quiet. */
+    /** The last seconds of what Undos sent (RTP per second, the biggest burst, the last keyframe and command), for the line written when the dash goes quiet. */
     val sendTail = SendTail()
 
     /** The fine detail of the last 15 s (each frame, each command's code and size, the title's size and change), for the same lines. */

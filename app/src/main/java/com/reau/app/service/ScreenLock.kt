@@ -4,7 +4,7 @@ import kotlin.math.hypot
 import kotlin.math.roundToInt
 
 /**
- * The rules of the "Bloquear a tela" button (the 0.3.93 test build), with no Android in it. The button opens REau's own dark screen in front, with the window keeping the
+ * The rules of the "Bloquear a tela" button (the 0.3.93 test build), with no Android in it. The button opens Undos's own dark screen in front, with the window keeping the
  * screen on at the minimum brightness, so the phone maker's task killer finds nothing to kill and Android never locks. It is not the system's lock: no PIN is asked or
  * switched off, no device administrator, no accessibility. The rider leaves it by dragging the round thumb to the right; the app leaving the
  * front, the screen going off (the display's state, since during a projection the SCREEN_OFF broadcast does not come) and the projection stopping end it too.
@@ -16,12 +16,12 @@ internal object ScreenLock {
 
     /**
      * How the mode began: the rider pressed the button, the screen was about to go off by itself and [IdleLock] took it in (the 0.3.97 test build), or the screen went off for real
-     * with the projection on, was lit again by [ScreenKeeper] and REau came up over the phone's own lock screen ([KEEP], 0.4.1: the same screen, no other one is drawn there).
+     * with the projection on, was lit again by [ScreenKeeper] and Undos came up over the phone's own lock screen ([KEEP], 0.4.1: the same screen, no other one is drawn there).
      */
     enum class Entry(val logName: String) { BUTTON("button"), IDLE("idle"), KEEP("keep") }
 
     /**
-     * Whether REau's lock screen goes in over the phone's own when the activity resumes (0.4.1): the screen-keep has the activity armed (the function is on and the projection
+     * Whether Undos's lock screen goes in over the phone's own when the activity resumes (0.4.1): the screen-keep has the activity armed (the function is on and the projection
      * runs) and the phone's lock screen is up. With the phone unlocked there is nothing over which to go in ([ScreenKeepPolicy.NO_KEYGUARD_LINE]).
      */
     fun overTheLockScreen(armed: Boolean, keyguardLocked: Boolean): Boolean = armed && keyguardLocked
@@ -34,7 +34,7 @@ internal object ScreenLock {
 
     /**
      * Whether the mode leaves after the phone's own lock screen could not be asked to go (the request failed, or there was nobody to ask): only if the phone is unlocked now
-     * ([keyguardLocked] false). With the lock screen still up, leaving would show the main screen of REau over it with no PIN: the mode stays and the thumb goes back, as for a cancelled prompt.
+     * ([keyguardLocked] false). With the lock screen still up, leaving would show the main screen of Undos over it with no PIN: the mode stays and the thumb goes back, as for a cancelled prompt.
      */
     fun leavesAfterDismissFailed(keyguardLocked: Boolean): Boolean = !keyguardLocked
 
@@ -57,7 +57,7 @@ internal object ScreenLock {
     }
 
     /**
-     * Whether the host has to take REau's lock screen in now (0.4.1, defence in depth): the activity is resumed, armed (so showWhenLocked is on) and the phone's lock screen is up, with
+     * Whether the host has to take Undos's lock screen in now (0.4.1, defence in depth): the activity is resumed, armed (so showWhenLocked is on) and the phone's lock screen is up, with
      * no mode over it ([overTheLock]). [afterExit] only guards the mode that began over the lock screen; a button or idle mode, or no mode at all, would leave the main screen over the
      * lock screen with no PIN if the keyguard came up with no pause and resume of the activity. Asked when the window gets the focus and when the display lights.
      */
@@ -139,7 +139,7 @@ internal object ScreenLock {
     fun available(projectionOn: Boolean): Boolean = projectionOn
 
     /**
-     * Whether the main screen shows the button: the switch "Modo de bloqueio do REau (teste)" is on, the projection runs and the dash's side of the bridge card says
+     * Whether the main screen shows the button: the switch "Modo de bloqueio do Undos (teste)" is on, the projection runs and the dash's side of the bridge card says
      * "Pronto" ([DashLink.READY], which the card shows only once the projection is past its preparation). At "Conectando", "Preparando", stopped or an error the dash
      * is not receiving, and the button is not there. "Transmitindo" is the headline of the same moment (the dash ready and Android Auto's picture going to it), so it is covered.
      */
@@ -246,7 +246,7 @@ internal object ScreenLock {
         }
 
         /**
-         * The screen was lit again at [nowMs] out of a pocket (the proximity sensor uncovered, or the light back), or REau came back to the front: the phone's own brightness,
+         * The screen was lit again at [nowMs] out of a pocket (the proximity sensor uncovered, or the light back), or Undos came back to the front: the phone's own brightness,
          * and the times begin again, each time.
          */
         fun lit(nowMs: Long) {
@@ -283,7 +283,7 @@ internal object ScreenLock {
     /**
      * Where the track and the thumb sit on the screen, against burn-in of the OLED (0.4.1, the owner's decision of 01/12/2026): [SLOTS] heights one above the other at the bottom, none
      * over another, the first the lowest (where it always was). Each time the screen is lit ([lit]: the lock going in, the black of the 30 s or of the 5 s left by a touch, the phone out of a
-     * pocket, REau back in front) it takes the next one, 0, 1, 2, 0 ...; with the screen lit it never moves. A light that comes from a finger ON the track takes it when the finger leaves ([litOnRelease], [released]). The first light of a rotation gives slot 0.
+     * pocket, Undos back in front) it takes the next one, 0, 1, 2, 0 ...; with the screen lit it never moves. A light that comes from a finger ON the track takes it when the finger leaves ([litOnRelease], [released]). The first light of a rotation gives slot 0.
      */
     class TrackRotation {
         /** The slot the track is in now, 0 (the lowest) to [SLOTS] - 1; it is the last one before the first light, so that the first light gives 0. */

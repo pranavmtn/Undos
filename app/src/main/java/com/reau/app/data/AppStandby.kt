@@ -1,7 +1,7 @@
 package com.reau.app.data
 
 /**
- * REau's standing with Android's battery management, as one line of the ride log (26/11/2026). The two Android 9+ answers the runs of 25/11/2026 lacked while the
+ * Undos's standing with Android's battery management, as one line of the ride log (26/11/2026). The two Android 9+ answers the runs of 25/11/2026 lacked while the
  * system ended the process at 5 min of screen off: the standby bucket the system put the app in, and whether the rider restricted its background use. Both are
  * read for the app's own package with no permission; what could not be read is `unknown` / `?`. No place or network name here (privacy).
  *

@@ -8,10 +8,10 @@ import com.reau.app.ui.components.CardAction
 import com.reau.app.ui.components.StatusKind
 import com.reau.app.ui.components.WarningCard
 
-// The two cards of the main screen about the system closing REau, apart from the others in MainParts.kt (26/11/2026: that file had reached the most functions detekt allows).
+// The two cards of the main screen about the system closing Undos, apart from the others in MainParts.kt (26/11/2026: that file had reached the most functions detekt allows).
 
 /**
- * The card for the system having closed REau during the last ride ([com.reau.app.data.SystemClosedRide]): when, that it is the phone's doing and not the dash's,
+ * The card for the system having closed Undos during the last ride ([com.reau.app.data.SystemClosedRide]): when, that it is the phone's doing and not the dash's,
  * and the way to the guide of what lowers the chance; "Entendi" dismisses it. Opening the guide dismisses it too: it has said what it had to.
  */
 @Composable
@@ -26,7 +26,7 @@ internal fun SystemClosedWarning(atMs: Long?, extras: MainExtras) {
 }
 
 /**
- * The one notice before the first ride on a Xiaomi or realme phone ([com.reau.app.data.KeepAliveNotice], 26/11/2026): the maker may close REau in a ride, with the
+ * The one notice before the first ride on a Xiaomi or realme phone ([com.reau.app.data.KeepAliveNotice], 26/11/2026): the maker may close Undos in a ride, with the
  * way to the page that has the maker's steps; "Entendi" answers it too. Opening the page answers it as well, so it is not shown again.
  */
 @Composable

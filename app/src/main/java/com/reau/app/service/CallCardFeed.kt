@@ -10,7 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * REau's own call card ([CallCards]) between Android Auto's word of the calls and the compositor. The [tracker] follows the call whatever the switch says, so a switch
+ * Undos's own call card ([CallCards]) between Android Auto's word of the calls and the compositor. The [tracker] follows the call whatever the switch says, so a switch
  * turned on in the middle of a call shows the card with the time already run; [on] only decides whether the card is given to [show] (the compositor draws it) and whether
  * the phase goes to the log. The card is given again at each change of the call and, while a call goes on or has just ended, at each next change by itself
  * ([CallCards.Tracker.nextTickMs]: each whole second, the end of the grey card, 2 s after a call or 5 s after a missed one). [words] is asked at each drawing, so the language is the one of the moment; [log]

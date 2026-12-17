@@ -58,13 +58,13 @@ sealed class AaCommand {
  *
  * The calls use the same sides, above the page, one tap: while [callState] says
  * the phone rings, left answers and right rejects; on a call, right ends it and left does nothing (the
- * sides of Android Auto's call card); while it rings the middle rejects too; up and down go through the page (with REau's own call card on they do nothing on a call, and the sides are the call's volume: [callCardPress]). While the phone rings the dash
+ * sides of Android Auto's call card); while it rings the middle rejects too; up and down go through the page (with Undos's own call card on they do nothing on a call, and the sides are the call's volume: [callCardPress]). While the phone rings the dash
  * shows its own call screen, and the first tap on a side comes as 0x02 (left) or 0x01 (right), as seen on a real dash;
  * the dash then goes back to its map, so a tap after it comes as the map's side. On a call the dash keeps the sides
  * to itself and sends its middle as 0x16, which ends the call as the right does. For
  * [CALL_QUIET_MS] after a call was handled the control that did it sends nothing, so the same tap again neither ends
  * the call just answered nor moves the focus; another control counts at once (the middle ending a call just answered
- * was held back in use). With REau's own call card on ([callCard]) a call going on is the same in both modes (23/11/2026): the right raises the call's volume one step, the
+ * was held back in use). With Undos's own call card on ([callCard]) a call going on is the same in both modes (23/11/2026): the right raises the call's volume one step, the
  * left lowers it (0x13 and 0x14 in the map mode, 0x09 and 0x0A in the media mode), the middle ends it, and up and down do nothing. [callState] is always idle unless the rider switched
  * answering on.
  *
@@ -134,13 +134,13 @@ class JoystickMap(
     fun release(nowMs: Long): Press? = releaseHeld(nowMs, force = false)
 
     /**
-     * REau's own call card is on ([com.reau.app.dash.CallCards]): the dash is not told of the call, and its joystick works on the call by the plain codes ([callCardPress]).
+     * Undos's own call card is on ([com.reau.app.dash.CallCards]): the dash is not told of the call, and its joystick works on the call by the plain codes ([callCardPress]).
      * Set by the projection with the switch; off, nothing here changes.
      */
     @Volatile var callCard: Boolean = false
 
     /**
-     * Whether the phone rings or a call goes on with REau's own call card on ([callCard]): the call owns the joystick then, and the dash session leaves the
+     * Whether the phone rings or a call goes on with Undos's own call card on ([callCard]): the call owns the joystick then, and the dash session leaves the
      * rings alone for its presses (the maneuver ring shown or hidden by a press, the info ring's switch: [com.reau.app.dash.DashSession.ringAfterPress]). With the
      * switch off, or no call, false. Changes nothing here (the call state is read, the lock and the taps are not touched).
      */
@@ -154,7 +154,7 @@ class JoystickMap(
 
     /**
      * The press that drops [event] under the volume lock, or null when the tap goes on: no lock, a call ringing (which ends the lock, so the call's keys always work), or a
-     * tap that is one of the page's volume actions. With REau's own call card on ([callCard]) the lock lasts through a call that goes on: then the taps that go on are the
+     * tap that is one of the page's volume actions. With Undos's own call card on ([callCard]) the lock lasts through a call that goes on: then the taps that go on are the
      * call's volume (the sides) and the middle, which ends the call even under the lock ([callKey]); up and down, which do nothing there, are dropped like any other tap.
      * A dropped tap changes nothing in the map (no bounce, no mode, no held side) and does not renew the lock.
      */
@@ -180,7 +180,7 @@ class JoystickMap(
     /**
      * Whether the joystick would drop [event] now, as [press] does, with nothing changed (the lock is not cleared, nothing is kept). For what the dash session does
      * with a code before the press reaches the map: the info ring's switch on the down button is no volume tap, so under the volume lock it does not act either; and with
-     * REau's own call card on, while the phone rings or a call goes on, that same button is the call's (nothing), so it does not switch the ring ([callOwnsPress] says the same for every code).
+     * Undos's own call card on, while the phone rings or a call goes on, that same button is the call's (nothing), so it does not switch the ring ([callOwnsPress] says the same for every code).
      */
     @Synchronized
     fun wouldDrop(event: DashButtonEvent, nowMs: Long): Boolean {
@@ -222,7 +222,7 @@ class JoystickMap(
     }
 
     /**
-     * With REau's own call card on ([callCard]) the dash is not told of the call, so it shows no call screen and its joystick sends the plain codes of the map and
+     * With Undos's own call card on ([callCard]) the dash is not told of the call, so it shows no call screen and its joystick sends the plain codes of the map and
      * media modes. This is what they do while the phone rings or a call goes on, the same in both modes, null for a tap that goes the usual way (the sides while it rings):
      * ringing, up and down do nothing (the map mode's up is the dash's back, its down the code 0x15, which does not switch the info ring either: [wouldDrop]); on a call
      * the right raises the call's volume one step and the left lowers it (0x13 and 0x14 in the map mode, 0x09 and 0x0A in the media mode), the middle ends it (the usual
@@ -254,7 +254,7 @@ class JoystickMap(
     }
 
     /**
-     * Which of the call's keys [event] is with REau's own call card on, whatever the mode the dash is in: the sides (the map mode's zoom codes, the media mode's tracks:
+     * Which of the call's keys [event] is with Undos's own call card on, whatever the mode the dash is in: the sides (the map mode's zoom codes, the media mode's tracks:
      * the call's volume) or the middle (the two modes' middles and the call's own 0x16); null for up and down (the media mode's volume codes, the map mode's back and
      * 0x15, the call's own 0x03 and 0x04), which do nothing on a call, and any other code.
      */
@@ -399,7 +399,7 @@ class JoystickMap(
 
     /**
      * What the code alone settles: the dash's notice, a bounce, and the dash's own call volume (before any side or page). Those 0x03 and 0x04 are the dash's call screen's:
-     * with REau's own call card on the dash is not told of the call, and on a call they do nothing (the sides are the volume then).
+     * with Undos's own call card on the dash is not told of the call, and on a call they do nothing (the sides are the volume then).
      */
     private fun byCode(event: DashButtonEvent, bounce: Boolean): Press? {
         val unknown = event as? DashButtonEvent.Unknown
@@ -464,8 +464,8 @@ class JoystickMap(
             "button $name 0x${"%02X".format(code)} -> ${lines.ifEmpty { listOf("nothing") }.joinToString("; ")} [call=$call]${codeNote(code)}"
 
         /**
-         * A note for the log on a code REau has no use for but knows a report of: 0x20, said to come from the dash's own menu when the
-         * rider removes a stop of the dash's own navigation. Never seen in REau's rides; written so that the first time it comes is noticed.
+         * A note for the log on a code Undos has no use for but knows a report of: 0x20, said to come from the dash's own menu when the
+         * rider removes a stop of the dash's own navigation. Never seen in Undos's rides; written so that the first time it comes is noticed.
          */
         internal fun codeNote(code: Int): String =
             if (code == MENU_REMOVE_STOP) " (0x20: reported as the dash's own menu removing a stop; never seen here until now)" else ""
@@ -518,7 +518,7 @@ class JoystickMap(
         private const val MAP_DOWN = 0x15
 
         /**
-         * Whether REau has a meaning for [event]'s code: every code [DashButtonEvent.fromCode] names, and the ones the page reads from an
+         * Whether Undos has a meaning for [event]'s code: every code [DashButtonEvent.fromCode] names, and the ones the page reads from an
          * unnamed one (the dash's notice, the call volume, the call screen's sides and middle, the map's down). Anything else is a code nobody
          * has explained yet (0x20 among them), which the projection's `resumo` counts.
          */

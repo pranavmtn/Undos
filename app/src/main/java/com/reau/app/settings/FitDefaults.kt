@@ -1,9 +1,9 @@
 package com.reau.app.settings
 
 /**
- * The factory fits, by the density REau asks of Android Auto.
+ * The factory fits, by the density Undos asks of Android Auto.
  *
- * What Android Auto draws does not depend on the phone's own screen: REau always asks for the same 800×480 frame
+ * What Android Auto draws does not depend on the phone's own screen: Undos always asks for the same 800×480 frame
  * ([com.reau.app.aa.AaVideo]) at the density of the settings ([REauSettings.density], 180 on a new install) and with the margins of
  * the settings (none on a new install), and those go out in the service discovery response. So the one number of the frame that can
  * differ between two riders is that density, and it is the key here; the phone's screen density is not one.

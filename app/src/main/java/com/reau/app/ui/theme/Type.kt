@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.sp
 import com.reau.app.R
 
 // The fonts live in res/font, inside the APK
-// (REau downloads nothing): static instances of Google Fonts' variable files, all OFL 1.1 (licenses/fonts/).
+// (Undos downloads nothing): static instances of Google Fonts' variable files, all OFL 1.1 (licenses/fonts/).
 // fraunces_500.ttf, fraunces_600.ttf · hanken_grotesk_400/500/600.ttf · jetbrains_mono_400/500.ttf
 val Fraunces = FontFamily(Font(R.font.fraunces_500, FontWeight.Medium), Font(R.font.fraunces_600, FontWeight.SemiBold))
 val Hanken = FontFamily(
@@ -21,7 +21,7 @@ val Hanken = FontFamily(
 val JetBrainsMono = FontFamily(Font(R.font.jetbrains_mono_400, FontWeight.Normal), Font(R.font.jetbrains_mono_500, FontWeight.Medium))
 
 val REauTypography = Typography(
-    // "REau"
+    // "Undos"
     displaySmall = TextStyle(fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 34.sp, lineHeight = 34.sp, letterSpacing = (-0.02).em),
     // headline
     headlineLarge = TextStyle(fontFamily = Fraunces, fontWeight = FontWeight.Medium, fontSize = 32.sp, lineHeight = 35.sp),
@@ -47,7 +47,7 @@ val REauTypography = Typography(
     labelSmall = TextStyle(fontFamily = JetBrainsMono, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.08.em),
 )
 
-/** REau's own: the log, the technical line, the counters' values. 12 sp is the floor of every text of the app. */
+/** Undos's own: the log, the technical line, the counters' values. 12 sp is the floor of every text of the app. */
 val REauMono = TextStyle(fontFamily = JetBrainsMono, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 18.sp)
 
 /** [REauMono] on a tighter line, for the technical lines under a title. */

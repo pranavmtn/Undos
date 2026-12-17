@@ -8,7 +8,7 @@ import com.reau.app.dash.BlackBoxText.packed
 import com.reau.app.dash.BlackBoxText.token
 
 /**
- * The lines of the ride log (`[blackbox]`) that say what REau sent to the dash in its last seconds, written when the dash goes silent (0.3.99 test build). Reads a
+ * The lines of the ride log (`[blackbox]`) that say what Undos sent to the dash in its last seconds, written when the dash goes silent (0.3.99 test build). Reads a
  * [BlackBox.Snapshot]; no Android in it, the times are given. The question it answers: did a spike of a few milliseconds (a keyframe, a command next to it) come right before the
  * dash stopped talking?
  *
@@ -33,7 +33,7 @@ internal object BlackBoxReport {
     /** The span before the dash's last datagram that gets its own peaks and its entries. */
     const val BEFORE_RX_US = 2_000_000L
 
-    /** The span after it whose entries are listed too (what REau did at once after the dash's last word). */
+    /** The span after it whose entries are listed too (what Undos did at once after the dash's last word). */
     const val AFTER_RX_US = 500_000L
 
     /** Sliding windows of the peaks, in milliseconds. */

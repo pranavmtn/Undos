@@ -1,4 +1,4 @@
-// Written for REau after OpenCfMoto (AGPL-3.0): app/src/main/java/dev/zanderp/opencfmoto/aa/AaMicrophone.kt,
+// Written for Undos after OpenCfMoto (AGPL-3.0): app/src/main/java/dev/zanderp/opencfmoto/aa/AaMicrophone.kt,
 // commit 0abbe2a. Kept: open on Android Auto's MICROPHONE_REQUEST and send until it asks to close, the answer saying
 // whether it really opened, 20 ms chunks of 16 kHz mono PCM, and the media data message (channel, flags 0x0b, type 0,
 // the time in big-endian microseconds, the samples little-endian). Changes: the capture is behind VoiceSource (the

@@ -5,7 +5,7 @@ import com.reau.app.dash.PanelScreen
 /**
  * The video to the dash while it shows its analog screen (the owner's decision of 29/11/2026; in every build and with no switch since 01/12/2026, after the rides of 29 and
  * 30/11). The dash's `09 07` says which screen it shows ([PanelScreen]): with the instruments alone ([PanelScreen.ANALOG], measured in the dash's behaviour) it does not
- * show the video, so REau stopped making it. Ride of 14/11/2026: 13 minutes of analog with the encoder running and the video going out for nothing.
+ * show the video, so Undos stopped making it. Ride of 14/11/2026: 13 minutes of analog with the encoder running and the video going out for nothing.
  *
  * While the dash is analog ([holding]): the video loop is STOPPED (its encoder let go, nothing goes out; a stopped loop spends no encoder), and Android Auto's video focus is taken
  * away, so Android Auto stops drawing. The dash's session, its telemetry, the commands, the ring and the cards go on as always, and nothing that watches the picture counts the

@@ -2,7 +2,7 @@ package com.reau.app.dash
 
 /**
  * Rules of the Wi-Fi manager for a bike network that is not what it looks like (ride log of 31/10/2026, 10:06:56 to 10:11:28: the dash
- * was back on the air after 93 s and REau spent 4.5 minutes binding to a `Network` that did not exist any more, ten times, with EPERM).
+ * was back on the air after 93 s and Undos spent 4.5 minutes binding to a `Network` that did not exist any more, ten times, with EPERM).
  * Pure, so the JVM tests cover them (DashRecoveryTest).
  */
 internal object JoinedNetwork {
@@ -23,13 +23,13 @@ internal object JoinedNetwork {
 
 /**
  * Whose a network is, for the ride log at the moment a socket is bound to it (ride log of 06/11/2026, 17:47:21: the network that was refused
- * was the one the phone had joined by itself through the suggestion, not an answer to REau's request, and nothing in the log said so).
+ * was the one the phone had joined by itself through the suggestion, not an answer to Undos's request, and nothing in the log said so).
  */
 internal object NetworkOwner {
     /** [joinedByPhone]: taken as "already connected" (the system's own join: a suggestion or a saved network); else the answer to request [request]. */
     fun words(joinedByPhone: Boolean, request: Int, notRestricted: Boolean? = null, validated: Boolean? = null): String {
-        val whose = if (joinedByPhone) "joined by the phone itself (a suggestion or a saved network), not the answer to REau's request #$request"
-        else "the answer to REau's request #$request"
+        val whose = if (joinedByPhone) "joined by the phone itself (a suggestion or a saved network), not the answer to Undos's request #$request"
+        else "the answer to Undos's request #$request"
         return "$whose; not-restricted=${notRestricted ?: "?"}, validated=${validated ?: "?"}"
     }
 }
@@ -61,9 +61,9 @@ internal object RefusalRetry {
  * request until [Verdict.backoffMs] has passed, longer at each refusal in a row. A bind that works ([bound]) starts the count over.
  * Never the same network again: the manager keeps the refused ones out of "already connected".
  *
- * A network the phone joined by itself (a suggestion; not REau's to keep) is not REau's own request going wrong: when one is refused
+ * A network the phone joined by itself (a suggestion; not Undos's to keep) is not Undos's own request going wrong: when one is refused
  * and the one asked for in its place is a **different** network the phone joined again ([phoneJoined], not the same network), it earns
- * one more quick try ([PHONE_QUICK_MAX]) instead of the 15 s. The same network twice, or a refusal of REau's own request, backs off as before.
+ * one more quick try ([PHONE_QUICK_MAX]) instead of the 15 s. The same network twice, or a refusal of Undos's own request, backs off as before.
  */
 internal class BindRefusals {
     enum class Step { ASK_AGAIN, BACK_OFF }
@@ -73,7 +73,7 @@ internal class BindRefusals {
      * is the refusal at which the rider is told (the [TELL_AT]th in a row, once per run: the next ones in the same run are not told again).
      */
     data class Verdict(val step: Step, val inARow: Int, val sameNetwork: Boolean, val backoffMs: Long, val tell: Boolean = false) {
-        /** The log line: what was refused, whose the network was ([owner], [NetworkOwner.words]), what REau does about it. */
+        /** The log line: what was refused, whose the network was ([owner], [NetworkOwner.words]), what Undos does about it. */
         fun line(network: Any?, owner: String? = null): String = "binding the socket to network $network was refused (EPERM, #$inARow in a row" +
             (if (sameNetwork) ", the same network again" else "") + (if (owner != null) ", $owner" else "") + "): the network is dropped and " +
             when (step) {
@@ -128,7 +128,7 @@ internal class BindRefusals {
         }
         if (wasTold) {
             com.reau.app.data.RideDiagnostics.log(
-                "wifi", "a socket was bound again (or REau was switched off): the notice of the refused network is taken away",
+                "wifi", "a socket was bound again (or Undos was switched off): the notice of the refused network is taken away",
             )
             onTold?.invoke(false)
         }

@@ -158,8 +158,8 @@ class ProjectionService : Service() {
 
         /**
          * Gemini on and the permission to record. The location type is asked for whenever the precise location permission is given, whatever the
-         * ring, its GPS card or the rider's "Usar a localização": it is what lets REau read the dash's network in the Wi-Fi list with the app
-         * behind another one, and it makes REau read no position (the GPS and the weather have their own switches).
+         * ring, its GPS card or the rider's "Usar a localização": it is what lets Undos read the dash's network in the Wi-Fi list with the app
+         * behind another one, and it makes Undos read no position (the GPS and the weather have their own switches).
          */
         internal fun foregroundNeeds(settings: REauSettings, recordAudioGranted: Boolean, fineLocationGranted: Boolean) = ForegroundNeeds(
             microphone = settings.gemini && recordAudioGranted,
@@ -180,9 +180,9 @@ class ProjectionService : Service() {
             if (location) {
                 add("projection: foreground with the location, for the dash's Wi-Fi list" + if (needs.gps) " and the info ring's GPS" else "")
             } else if (!fineLocationGranted) {
-                add("${RideDiagnostics.WARN}projection: no precise location permission: the Wi-Fi list will be empty while REau is behind another app")
+                add("${RideDiagnostics.WARN}projection: no precise location permission: the Wi-Fi list will be empty while Undos is behind another app")
             } else {
-                add("${RideDiagnostics.WARN}projection: the location type was not accepted: the Wi-Fi list will be empty while REau is behind another app")
+                add("${RideDiagnostics.WARN}projection: the location type was not accepted: the Wi-Fi list will be empty while Undos is behind another app")
             }
         }
 
@@ -567,8 +567,8 @@ class ProjectionService : Service() {
     }
 
     /**
-     * Whether REau is exempt from the battery optimization (what the rider granted with "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"); null when Android does not say.
-     * It is the one exemption Android lists for a foreground start from the background that REau can have, so the resume's log line says it (25/11/2026): the next
+     * Whether Undos is exempt from the battery optimization (what the rider granted with "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"); null when Android does not say.
+     * It is the one exemption Android lists for a foreground start from the background that Undos can have, so the resume's log line says it (25/11/2026): the next
      * log tells whether a refused or a late resume had it.
      */
     private fun batteryExemption(): Boolean? =
@@ -624,7 +624,7 @@ class ProjectionService : Service() {
         runCatching {
             val failed = { e: Throwable ->
                 log("${RideDiagnostics.WARN}projection: releasing in onDestroy failed: ${com.reau.app.util.FailureText.of(e)}")
-                // An Error that ended the release half-way does not keep the other REau app out: the lock goes (it is idempotent).
+                // An Error that ended the release half-way does not keep the other Undos app out: the lock goes (it is idempotent).
                 releaseProjectionLock()
             }
             BackgroundRelease.run("projection-release", failed) {
@@ -665,7 +665,7 @@ class ProjectionService : Service() {
                     log("projection: the sides were let go in ${SystemClock.elapsedRealtime() - begun} ms, off the main thread")
                 },
                 "locks" to { locks.release() },
-                // The lock that keeps the other REau app out while this one projects: after the sides (the dash's Wi-Fi and the ports are free by now), never before.
+                // The lock that keeps the other Undos app out while this one projects: after the sides (the dash's Wi-Fi and the ports are free by now), never before.
                 "projection-lock" to { releaseProjectionLock() },
                 "screen-keep" to { screenKeeper.stop() },
                 // Also a stop left half-way ("Desligando"): the screen never stays on it once the service is gone. What went wrong with a
@@ -696,7 +696,7 @@ class ProjectionService : Service() {
      */
     private fun handle(commandId: Int, event: ProjectionEvent, sidesFor: Boolean? = null, fresh: Boolean = true) = worker.execute {
         command = commandId
-        // The rider's Ligar always leaves the mark, release included: it is the plan B of [com.reau.app.data.SystemClosedRide.projectionWasOn] for the notice that the system closed REau
+        // The rider's Ligar always leaves the mark, release included: it is the plan B of [com.reau.app.data.SystemClosedRide.projectionWasOn] for the notice that the system closed Undos
         // when the process left no state summary. Whether the service is sticky and resumes is [resumable]'s business, and a release never is ([resumeSwitchOn]).
         val marks = fresh && sidesFor != null
         val builds = sidesFor != null && buildsSides(sidesFor, controller.state.phase)
@@ -836,7 +836,7 @@ class ProjectionService : Service() {
         }
 
         /**
-         * Why this start cannot go on because the other REau app on the phone (the published one and the Dev build beside it) is projecting, said to the rider; null
+         * Why this start cannot go on because the other Undos app on the phone (the published one and the Dev build beside it) is projecting, said to the rider; null
          * when it can. Taken here, before the sides touch the dash's Wi-Fi or Android Auto, and let go only when the service is destroyed, after the sides ([releaseAll]): not in
          * [release], which comes while the sides still hold the dash's Wi-Fi and the ports, and the other app would start taking them. A start that comes before the destroy
          * (a Ligar right after a Desligar, in the same instance) finds the lock still held and goes on with it ([ProjectionLock.acquire]).
@@ -853,7 +853,7 @@ class ProjectionService : Service() {
                     null
                 }
                 ProjectionLock.Outcome.OTHER_HOLDS -> {
-                    log("${RideDiagnostics.WARN}projection: refused, the other REau app on this phone is projecting (the lock is held)")
+                    log("${RideDiagnostics.WARN}projection: refused, the other Undos app on this phone is projecting (the lock is held)")
                     getString(R.string.problem_other_version)
                 }
                 ProjectionLock.Outcome.UNAVAILABLE -> {
@@ -864,7 +864,7 @@ class ProjectionService : Service() {
             }
         }
 
-        /** Why this start cannot go on, said to the rider; null when it can: the other REau app projecting first, then the sides. */
+        /** Why this start cannot go on, said to the rider; null when it can: the other Undos app projecting first, then the sides. */
         private fun refusal(): String? = otherVersionRefusal() ?: when {
             sidesFailure != null -> sidesFailure.also {
                 sidesFailure = null
@@ -986,7 +986,7 @@ class ProjectionService : Service() {
         val told = runCatching { resumeBook.batteryTold() }.getOrDefault(false)
         val low = BatteryLowWatch(alreadyTold = told)
         batteryLow = low
-        if (told) RideDiagnostics.log("battery", "the low-battery notice was given before the system closed REau: not given again in this ride")
+        if (told) RideDiagnostics.log("battery", "the low-battery notice was given before the system closed Undos: not given again in this ride")
         // Said once for this projection: the reader does not ask for the thermal headroom in this build (the lines have no headroom=).
         RideDiagnostics.log("device", com.reau.app.data.ThermalHeadroomNote.LINE)
         // Said once for this projection: the alert channel muted or blocked in Android (the main screen says it too).
@@ -1122,7 +1122,7 @@ class ProjectionService : Service() {
                 StateAlerts.Alert.AA_REPAIR_CLEAR -> ProjectionNotification.clearAaRepair(this)
             }
         }
-        // Another app holding the dash's port: told once for the episode, in the alert channel, and taken away when REau connects ([TakenNotice]).
+        // Another app holding the dash's port: told once for the episode, in the alert channel, and taken away when Undos connects ([TakenNotice]).
         val running = after.phase == Phase.RUNNING
         when (taken.link(taken = running && after.dash == DashLink.TAKEN, ready = running && after.dash == DashLink.READY)) {
             com.reau.app.dash.TakenNotice.Edge.SHOW -> {

@@ -7,10 +7,10 @@ package com.reau.app.aa
  * With its battery use restricted, Android freezes Android Auto's projection process about 10 s after each session and keeps it frozen for
  * 1 to 44 minutes (measured in the logs of 04 to 14/11/2026). In that time the phone's kernel still accepts the connection to the head unit
  * server and nobody answers it; when Android Auto thaws, it calls its frozen car process and falls over. A dial made inside that window is
- * the one that finds Android Auto frozen, and REau was the trigger of the fall in 2 of 23 starts that had a log. Opening Android Auto's own
+ * the one that finds Android Auto frozen, and Undos was the trigger of the fall in 2 of 23 starts that had a log. Opening Android Auto's own
  * settings (what the app already does when the server is off) brings its process out of the freeze; the dial then waits [WAIT_MS] for it.
  *
- * [due] is the window: a session that ended more than [SETTLE_MS] ago (before that Android has not frozen it, and REau's own second before a
+ * [due] is the window: a session that ended more than [SETTLE_MS] ago (before that Android has not frozen it, and Undos's own second before a
  * dial, [AaRestartGap.GAP_MS], is the only wait) and less than [WINDOW_MS] ago (past that, the freezes seen were over). The wake is made at most
  * twice in a projection: once before the first dial, if [due], and once, whatever the clock says, after a negotiation that got no answer at all
  * ([muteNegotiation]); both come right before a dial ([dialing]), which then follows at once.

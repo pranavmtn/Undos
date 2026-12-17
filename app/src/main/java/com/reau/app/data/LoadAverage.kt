@@ -5,7 +5,7 @@ import java.util.Locale
 
 /**
  * The phone's load average (`/proc/loadavg`: the runnable tasks over the last 1, 5 and 15 minutes) for the `device …` line, to say whether the whole
- * phone was heavily loaded when Android closed REau for "the system loading is too high" (a report of 25/11/2026). In many Android versions an app is
+ * phone was heavily loaded when Android closed Undos for "the system loading is too high" (a report of 25/11/2026). In many Android versions an app is
  * not allowed to read that file: it is tried at the first look, and a file that cannot be read (or says something that is not three numbers) is never tried
  * again, with one note saying so ([onUnreadable]) so that the log's reader knows why the line has no `load=`. It reads only that file: nothing of other
  * processes (no `/proc/stat`, no `/proc/<pid>`).

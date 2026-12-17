@@ -7,7 +7,7 @@ package com.reau.app.aa
  * the page (the wheel, home, confirm); in the map mode, the sides move the focus, down is the info ring's switch and the rest does nothing. That is not the
  * page the app starts with: that one is [com.reau.app.settings.REauSettings.DEFAULT_JOYSTICK] (the app menu and Gemini in the media
  * mode, zoom out and zoom in on the map mode's sides, the info ring below them), which a new install starts with. The calls act above the page
- * ([JoystickMap]): with REau's own call card on, a call going on takes the sides for its volume and leaves up and down doing nothing, whatever the page says.
+ * ([JoystickMap]): with Undos's own call card on, a call going on takes the sides for its volume and leaves up and down doing nothing, whatever the page says.
  *
  * No "twice": a double tap does not work well on the dash's joystick; a "twice" choice saved before
  * is left out when read. "Held" is kept but never fires: as far as is known the dash sends one code per press,
@@ -67,7 +67,7 @@ data class JoystickBindings(private val chosen: Map<Slot, Action> = emptyMap()) 
         OPEN_MUSIC({ AaCommand.Key(ServiceDiscoveryResponse.KEY_MEDIA) }),
 
         /**
-         * The info ring's own switch: it sends Android Auto nothing, the dash's down button in its map mode (0x15) shows and hides REau's
+         * The info ring's own switch: it sends Android Auto nothing, the dash's down button in its map mode (0x15) shows and hides Undos's
          * ring on the video ([com.reau.app.dash.RingCycle]). Only that button sends that code, so only that slot can have it ([allowedAt]).
          */
         INFO_RING({ null }),
@@ -143,7 +143,7 @@ data class JoystickBindings(private val chosen: Map<Slot, Action> = emptyMap()) 
             // In the dash's map mode only the sides move the focus.
             Slot(Mode.MAP, Control.LEFT, Gesture.ONCE) to Action.WHEEL_PREVIOUS,
             Slot(Mode.MAP, Control.RIGHT, Gesture.ONCE) to Action.WHEEL_NEXT,
-            // Down is REau's: the info ring's switch (the rider can give the button another action).
+            // Down is Undos's: the info ring's switch (the rider can give the button another action).
             INFO_RING_SLOT to Action.INFO_RING,
         )
 
@@ -151,7 +151,7 @@ data class JoystickBindings(private val chosen: Map<Slot, Action> = emptyMap()) 
 
         /**
          * The controls kept in its map mode: up is the dash's own back and the centre puts it in the media mode. They take no action, whatever
-         * was saved for them. Down is REau's by default, for switching the info ring ([com.reau.app.dash.RingCycle.RING_PRESS]), and can be
+         * was saved for them. Down is Undos's by default, for switching the info ring ([com.reau.app.dash.RingCycle.RING_PRESS]), and can be
          * given another action.
          */
         val LOCKED: Set<Pair<Mode, Control>> = setOf(Mode.MAP to Control.UP, Mode.MAP to Control.CENTER)

@@ -33,7 +33,7 @@ class DashPairing(private val prefs: SharedPreferences) : JoinMemory {
         set(v) = prefs.edit { putString(KEY_PASSWORD, v) }
 
     /**
-     * The name of the dash network this phone last joined from REau, or empty if it never has. Android asks the rider
+     * The name of the dash network this phone last joined from Undos, or empty if it never has. Android asks the rider
      * once, in its own dialog, whether the app may join that network; having joined it is the sign that the question was
      * answered (see [DashJoin]). Kept apart from [ssid]: a name learned from the Wi-Fi list, or typed, was never approved.
      */

@@ -39,7 +39,7 @@ object MediaTekPhone {
     internal fun mediaTekEncoder(avcEncoders: Collection<String>): Boolean =
         avcEncoders.any { name -> name.trim().lowercase().let { lower -> ENCODER_PREFIXES.any { lower.startsWith(it) } } }
 
-    /** The encoder REau uses when the rider never chose one: Android's software encoder on a MediaTek phone, the phone's own on any other. */
+    /** The encoder Undos uses when the rider never chose one: Android's software encoder on a MediaTek phone, the phone's own on any other. */
     fun encoderDefault(mediaTek: Boolean): VideoEncoder = if (mediaTek) VideoEncoder.SOFTWARE else VideoEncoder.PHONE
 
     /** What the ride log says after the encoder that came from the default of a MediaTek phone, so a log never leaves the doubt of a choice. */

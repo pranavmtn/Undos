@@ -8,11 +8,11 @@ import android.content.pm.PackageManager
 import com.reau.app.settings.LocationUse
 
 /**
- * The phone's location permission as REau uses it: to read the Wi-Fi list (the dash's full name, [LocationUse], whatever the switch)
+ * The phone's location permission as Undos uses it: to read the Wi-Fi list (the dash's full name, [LocationUse], whatever the switch)
  * and, with the rider's switch "Usar a localização" on (the default) and the permission given, the place for the sun ([SunPlace], for the
- * theme by the sunrise and the sunset), learned while REau is on the screen from the last position Android has, and refreshed by a fix of its own
+ * theme by the sunrise and the sunset), learned while Undos is on the screen from the last position Android has, and refreshed by a fix of its own
  * ([PlaceNow]) before each weather fetch, also while the projection runs (its foreground service carries the location type). Android hands no
- * position to an app in the background otherwise, and REau has no background-location permission.
+ * position to an app in the background otherwise, and Undos has no background-location permission.
  */
 object PhonePlace {
     /**
@@ -30,7 +30,7 @@ object PhonePlace {
             ?.let { SunPlace.save(context, SunPlace.rounded(it.latitude, it.longitude)) }
     }
 
-    /** Whether REau may read the Wi-Fi list (to learn the dash's whole name): the location permission (LocationUse). */
+    /** Whether Undos may read the Wi-Fi list (to learn the dash's whole name): the location permission (LocationUse). */
     fun mayScan(context: Context): Boolean =
         LocationUse.mayScan(locationGranted = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED)
 }

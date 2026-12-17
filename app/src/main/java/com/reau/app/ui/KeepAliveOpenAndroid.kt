@@ -14,7 +14,7 @@ import com.reau.app.data.RideDiagnostics
  * Android in it.
  */
 object KeepAliveOpenAndroid {
-    /** The intent that starts [target] for this app; an activity of another app is started inside the task REau is in, so Back returns to REau. */
+    /** The intent that starts [target] for this app; an activity of another app is started inside the task Undos is in, so Back returns to Undos. */
     internal fun intentFor(context: Context, target: KeepAliveOpen.Target): Intent = when (target) {
         is KeepAliveOpen.Target.Component -> Intent().setComponent(ComponentName(target.packageName, target.className)).also { intent ->
             target.packageExtra?.let { intent.putExtra(it, context.packageName) }

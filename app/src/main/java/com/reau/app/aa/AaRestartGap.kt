@@ -11,9 +11,9 @@ import androidx.core.content.edit
  *
  * The instant of the stop also counts the window of [PreviousSessionClosing]. It lives in memory (elapsed realtime) and, as
  * two numbers in a private file, for a process that dies and comes back inside the window: Android Auto goes on closing
- * the old session whatever happens to REau's process.
+ * the old session whatever happens to Undos's process.
  *
- * The end of the last session, whoever ended it ([lastEndedAtMs]: REau's stop, or Android Auto leaving with no stop of REau's), is kept the same
+ * The end of the last session, whoever ended it ([lastEndedAtMs]: Undos's stop, or Android Auto leaving with no stop of Undos's), is kept the same
  * way, in two numbers of its own: [AaWake] counts from it how long Android Auto has been left alone. It is not the stop, and nothing above
  * (the second before a dial, the closing window) counts from it.
  */
@@ -32,14 +32,14 @@ object AaRestartGap {
     @Volatile var lastStoppedAtMs: Long? = null
 
     /**
-     * When the last session ended, with REau's stop or without it (elapsed realtime); process-wide like [lastStoppedAtMs], and restored from the
+     * When the last session ended, with Undos's stop or without it (elapsed realtime); process-wide like [lastStoppedAtMs], and restored from the
      * file by the first receiver of a process. Null: not known. It is the instant [AaWake] counts from.
      */
     @Volatile var lastEndedAtMs: Long? = null
 
     /**
      * Where the doubt of [PreviousSessionClosing.maybeClosing] counts from (elapsed realtime): the first receiver of this
-     * process to start dialling since a handshake was last answered or the port last refused a dial. A session REau did not
+     * process to start dialling since a handshake was last answered or the port last refused a dial. A session Undos did not
      * see end (the other edition's) may have ended just before it, and nothing in the private file above can say so, as
      * each edition has its own. Process-wide so that a receiver started again inside the same mute stretch does not
      * renew the doubt: a server that stays mute past the window is stuck.
@@ -68,8 +68,8 @@ object AaRestartGap {
     }
 
     /**
-     * A session whose handshake was answered ended now without REau's stop (Android Auto left, its socket broke): kept in memory and in the file as
-     * the last end. The stop above is not touched: the second before a dial and the closing window count from REau's own stops only.
+     * A session whose handshake was answered ended now without Undos's stop (Android Auto left, its socket broke): kept in memory and in the file as
+     * the last end. The stop above is not touched: the second before a dial and the closing window count from Undos's own stops only.
      */
     fun sessionEnded(context: Context, nowElapsedMs: Long, nowWallMs: Long) = sessionEnded(prefs(context), nowElapsedMs, nowWallMs)
 

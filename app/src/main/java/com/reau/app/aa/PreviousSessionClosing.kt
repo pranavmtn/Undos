@@ -1,11 +1,11 @@
 package com.reau.app.aa
 
 /**
- * Right after REau's own clean stop, Android Auto's head unit server keeps listening for about 70 s (measured on a
+ * Right after Undos's own clean stop, Android Auto's head unit server keeps listening for about 70 s (measured on a
  * phone, Android Auto 17.8) and accepts the next connection without answering the handshake: it is still closing the
  * session the stop ended. Three unanswered handshakes there are not a stuck Android Auto and do not call for a force
  * stop: it clears by itself, and the receiver keeps dialling. Inside [WINDOW_MS] of the stop the receiver says
- * [AaLinkState.CLOSING_PREVIOUS] where it would say [AaLinkState.UNRESPONSIVE]. The same goes for a stop REau did not see
+ * [AaLinkState.CLOSING_PREVIOUS] where it would say [AaLinkState.UNRESPONSIVE]. The same goes for a stop Undos did not see
  * (the other edition's, [maybeClosing]), counted from where this process began to dial.
  */
 object PreviousSessionClosing {
@@ -33,9 +33,9 @@ object PreviousSessionClosing {
     }
 
     /**
-     * Whether Android Auto may still be closing a session REau did not see end, counted from [maybeSinceMs]: the start of
+     * Whether Android Auto may still be closing a session Undos did not see end, counted from [maybeSinceMs]: the start of
      * the first receiver of this process that has had no handshake answered since (see [AaRestartGap.maybeClosingSinceMs]).
-     * Another app can end a session on the same server just before REau starts: a REau that was
+     * Another app can end a session on the same server just before Undos starts: a Undos that was
      * turned off a moment before this one was turned on (seen 18/10, with the two editions of that time: one came up a second after the
      * other's Desligar and had three mute rounds with no stop of its own to count from). Not an answer, only a doubt: it
      * ends after [WINDOW_MS] like the other, so a server that stays mute is still called stuck, and it is not renewed by
@@ -47,7 +47,7 @@ object PreviousSessionClosing {
      * What to say when the handshakes in a row went unanswered: [AaLinkState.CLOSING_PREVIOUS] inside the window of
      * the last stop ([stoppedAtMs]) or of the doubt of [maybeClosing] ([maybeSinceMs]), as long as this receiver has not had a
      * handshake answered ([answeredSinceStart]: an Android Auto that answered and then stopped answering is stuck, not
-     * closing), else [AaLinkState.UNRESPONSIVE]. A REau ended in the middle of a session (a new process, [maybeSinceMs]
+     * closing), else [AaLinkState.UNRESPONSIVE]. A Undos ended in the middle of a session (a new process, [maybeSinceMs]
      * null) has no stop to count from, so it is the second.
      */
     fun unansweredState(nowMs: Long, stoppedAtMs: Long?, answeredSinceStart: Boolean, maybeSinceMs: Long? = null): AaLinkState =

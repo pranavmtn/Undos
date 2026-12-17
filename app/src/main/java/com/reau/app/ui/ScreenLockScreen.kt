@@ -120,7 +120,7 @@ internal val LockTrackText = Marfim.copy(alpha = 0.85f)
 private val TRACK_OUTLINE = 2.dp
 
 /**
- * The screen of the "Bloquear a tela" mode (0.3.95, in the style of the 0.4.0 prototype's lock screen): a small "REau", the time and the date, the seal "Projetando no
+ * The screen of the "Bloquear a tela" mode (0.3.95, in the style of the 0.4.0 prototype's lock screen): a small "Undos", the time and the date, the seal "Projetando no
  * painel" (or, with the dash not receiving, "Reconectando ao painel": [ScreenLock.seal]), a card of three lines (Painel, Projeção, Bateria) with an outline and no fill, the
  * warning "Pare a moto antes de desbloquear" and, at the bottom, the track with the round thumb. Absolute black ground ([LockBlack]), no animation but the thumb's own.
  * Every touch is swallowed; only the thumb, dragged past [ScreenLock.UNLOCK_AT] of the track and let go, leaves the mode. The texts have their one look ([LockInk])
@@ -139,7 +139,7 @@ private val TRACK_OUTLINE = 2.dp
  *    track's strip, where it is though it cannot be seen, lights it, and the thumb dragged past [ScreenLock.UNLOCK_AT] unlocks as always. While the notice of the guided repair of
  *    Android Auto is up ([ScreenLockMode.repairNotice]) it never goes dark and the brightness stays the phone's own: it is the one line the rider has to read. The notice going up
  *    lights the screen at once (the phone's own brightness, all the texts, the times begin again) and going out it begins them again from zero ([ScreenLock.BrightnessRule.notice]).
- * The screen lit again out of a pocket ([ScreenLockMode.litCount]) and REau coming back to the front with the mode on ([ScreenLockMode.frontCount]) bring the normal look back too,
+ * The screen lit again out of a pocket ([ScreenLockMode.litCount]) and Undos coming back to the front with the mode on ([ScreenLockMode.frontCount]) bring the normal look back too,
  * and begin the times again. The brightness comes back to normal when this leaves the screen. One small line says not to use the power button.
  *
  * While the pocket's plan B is in ([ScreenLockMode.pocketDark]) none of it is drawn: the screen is absolute black and every touch is swallowed, the track's too.
@@ -266,7 +266,7 @@ private fun rememberLockRule(mode: ScreenLockMode): ScreenLock.BrightnessRule = 
 
 /**
  * The room the texts have: what the screen leaves over the track's strip (the weight of the screen's column; the strip is of a fixed height, so a text that does not fit can never
- * squeeze the track out of the screen, 01/12/2026). [show] false leaves the room empty (the 5 s: only the track). The texts are the header (the small "REau", the time, the date, the
+ * squeeze the track out of the screen, 01/12/2026). [show] false leaves the room empty (the 5 s: only the track). The texts are the header (the small "Undos", the time, the date, the
  * seal, the repair notice) at the top and the card with the warning and the two small paragraphs half way between it and the track, as when the three were the column's children.
  *
  * The spaces (the top margin, the gaps, the blank line) give way by the HEIGHT there is, not by the font alone: the texts are laid out roomy and, if they come out taller than the room
@@ -403,7 +403,7 @@ private fun Modifier.pocketSwipe(swipe: PocketSwipe, onSwiped: () -> Unit): Modi
 
 /**
  * The two small paragraphs under "Stop the bike before unlocking", taking nothing away: the power button ends the lock (and on some phones is what lets the system close
- * REau), so the first says not to use it and the second says the screen will go off in a pocket. A blank line (one line of the text above) sits between that sentence and
+ * Undos), so the first says not to use it and the second says the screen will go off in a pocket. A blank line (one line of the text above) sits between that sentence and
  * these two; the paragraphs are each their own [LockHintText], so each one is whole by itself, and both go with the other texts at the 5 s (same [LockInk]).
  */
 @Composable
@@ -450,7 +450,7 @@ internal fun LockHintText(
     )
 }
 
-/** The small "REau", the time, the date and the seal, and under them the one line of the guided repair while it is up ([RepairNotice]). */
+/** The small "Undos", the time, the date and the seal, and under them the one line of the guided repair while it is up ([RepairNotice]). */
 @Composable
 private fun LockHeader(mode: ScreenLockMode, gaps: ScreenLock.TextGaps, kept: LockKept) {
     var now by remember { mutableStateOf(Date()) }

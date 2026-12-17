@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * One thing the dash said, as the screen "Dados da moto" keeps it: the last [hex] value of one code, when it came
- * ([atMs], the phone's clock) and how many times it came since REau started. The 0F values (the firmware parts)
+ * ([atMs], the phone's clock) and how many times it came since Undos started. The 0F values (the firmware parts)
  * come to it already decrypted; see [DashReadings.onValue].
  */
 data class DashReading(val hex: String, val atMs: Long, val count: Int)
@@ -22,7 +22,7 @@ interface DashReadingSink {
 }
 
 /**
- * What the dash has told REau, by code (`"0303"` is TLV type 03, sub 03): the live end of the screen "Dados da moto".
+ * What the dash has told Undos, by code (`"0303"` is TLV type 03, sub 03): the live end of the screen "Dados da moto".
  * [DashSession] hands every TLV it hears to [onValue]; the screen reads [all], and [DashReport] turns the hex into words.
  * Kept in the phone between runs ([attach]), so the screen shows the last reading, with its time, while the dash is off.
  *

@@ -20,7 +20,7 @@ enum class AppLanguage(val tag: String) {
 
 /**
  * Where the rider's choice of language lives. From Android 13 the system keeps it (the app's own language of the system
- * settings and this choice are the same one, and the system recreates the screens); before that REau keeps it in its
+ * settings and this choice are the same one, and the system recreates the screens); before that Undos keeps it in its
  * preferences and puts the language on the context of its screens and its service ([wrap]).
  */
 object AppLanguages {

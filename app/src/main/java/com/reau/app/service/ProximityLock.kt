@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * What REau's proximity lock (0.3.99 test build) shares between the activity that holds `PROXIMITY_SCREEN_OFF_WAKE_LOCK` ([com.reau.app.ui.ProximityHold]) and the two
+ * What Undos's proximity lock (0.3.99 test build) shares between the activity that holds `PROXIMITY_SCREEN_OFF_WAKE_LOCK` ([com.reau.app.ui.ProximityHold]) and the two
  * things that watch the display going off: [ScreenKeeper] (which would light it again) and [com.reau.app.ui.ScreenLockMode] (which would end the mode). With the lock held and the
  * sensor covered (a pocket) the display goes off and the phone does not lock; that off is the lock's own, and neither of them is to answer it. [ScreenKeepPolicy.proximityCovers]
  * decides, with no Android in it; this holds only the state it is given. Written and read on the main thread, `@Volatile` for the odd reader.

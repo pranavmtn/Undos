@@ -49,10 +49,10 @@ internal class DialPace(private val baseMs: Long = BASE_MS, private val capMs: L
 }
 
 /**
- * Whether a mute that Android Auto gives comes from a change of the USB, as far as REau can tell: the USB changed since the last handshake that
- * Android Auto answered, or, with none answered yet, within [windowMs] before the receiver was made (an ignition: the charger comes in, then REau starts).
+ * Whether a mute that Android Auto gives comes from a change of the USB, as far as Undos can tell: the USB changed since the last handshake that
+ * Android Auto answered, or, with none answered yet, within [windowMs] before the receiver was made (an ignition: the charger comes in, then Undos starts).
  * Only then do the USB-specific measures apply (no wake by opening Android Auto's settings, which cured nothing, and the guided repair of
- * [GuidedRepair]); a mute that no USB change explains keeps what REau always did about it. Only the dialling thread uses it.
+ * [GuidedRepair]); a mute that no USB change explains keeps what Undos always did about it. Only the dialling thread uses it.
  */
 internal class UsbOrigin(private val usb: UsbSessionEnd, windowMs: Long = WINDOW_MS) {
     private var baseline: Int =
@@ -67,7 +67,7 @@ internal class UsbOrigin(private val usb: UsbSessionEnd, windowMs: Long = WINDOW
     val fromUsb: Boolean get() = usb.changeCount > baseline
 
     companion object {
-        /** An ignition's charger is heard a moment before REau's dialling thread starts; a change this recent is the one that caused what follows. */
+        /** An ignition's charger is heard a moment before Undos's dialling thread starts; a change this recent is the one that caused what follows. */
         const val WINDOW_MS = 120_000L
     }
 }

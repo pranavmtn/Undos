@@ -7,7 +7,7 @@ import androidx.core.graphics.createBitmap
 /**
  * How [ButtonOverlay]'s text is inked, one way for both places that show it: the video to the dash (a bitmap the compositor lays over
  * the frame) and the preview on the "Tela do Android Auto" (drawn on the screen's canvas, scaled by `scale`): orange letters with a black
- * border, bold, like [StatsOverlayInk] (which does the drawing), the code and its name first and, smaller, what REau did with the press.
+ * border, bold, like [StatsOverlayInk] (which does the drawing), the code and its name first and, smaller, what Undos did with the press.
  */
 object ButtonOverlayInk {
     const val ORANGE = 0xFFFF8C00.toInt()

@@ -1,5 +1,5 @@
 // The request goes through a network that really has the internet (never the dash's Wi-Fi, which has none);
-// the place is the rounded one REau already keeps for the sun; the answer is kept on the phone; no personal text in the User-Agent.
+// the place is the rounded one Undos already keeps for the sun; the answer is kept on the phone; no personal text in the User-Agent.
 package com.reau.app.weather
 
 import android.content.Context
@@ -65,7 +65,7 @@ object WeatherKeeper {
     private const val KEY_LAT = "lat"
     private const val KEY_LNG = "lng"
     private const val ENDPOINT = "https://api.open-meteo.com/v1/forecast"
-    private const val UA = "REau/1"
+    private const val UA = "Undos/1"
 
     /** The forecast and the air quality are some hundreds of KB; an answer over this is not one of theirs and is dropped. */
     private const val MAX_ANSWER_BYTES = 2_000_000
@@ -89,7 +89,7 @@ object WeatherKeeper {
      */
     const val REFRESH_MS = 10 * 60_000L
 
-    /** On opening REau the weather is fetched again unless it was fetched less than this ago (a minute: reopening is not spam). */
+    /** On opening Undos the weather is fetched again unless it was fetched less than this ago (a minute: reopening is not spam). */
     const val OPEN_GAP_MS = 60_000L
 
     /** Older than this the weather is not told to the dash any more (three hours): better none than an old one. */
@@ -157,12 +157,12 @@ object WeatherKeeper {
     }
 
     /**
-     * Fetches when the weather kept is older than [maxAgeMs] ([REFRESH_MS]; [OPEN_GAP_MS] when REau was just opened) or from
+     * Fetches when the weather kept is older than [maxAgeMs] ([REFRESH_MS]; [OPEN_GAP_MS] when Undos was just opened) or from
      * another place, after asking Android for a current place ([WeatherPlaceStep]: [PlaceNow], at most once in [PlaceAskPacing.GAP_MS], and only when a fetch is
      * about to go out or there is no place at all). With "Clima no painel" and the info ring both off it does nothing at all: never a request, never a trace. With "Usar a
      * localização" off, or no place learned yet (or the location permission revoked: [SunPlace.saved] gives none), it says so ([why]) and fetches nothing.
      * After a request that failed it waits longer each time ([WeatherBackoff]: 1, 2, 4, 8, then 15 minutes) when [respectBackoff] is set, as the
-     * projection's minute-by-minute look sets it; opening REau or its Clima screen asks at once, and its failure counts too.
+     * projection's minute-by-minute look sets it; opening Undos or its Clima screen asks at once, and its failure counts too.
      */
     @Suppress("CyclomaticComplexMethod") // one branch per field or case of the format it reads or writes
     suspend fun refreshIfStale(
@@ -186,7 +186,7 @@ object WeatherKeeper {
             RideDiagnostics.log("weather", "no network with the internet: weather not updated")
             return@withLock
         }
-        // The system's own choice first (it knows which VPN REau is inside of and which not: a VPN may leave REau out,
+        // The system's own choice first (it knows which VPN Undos is inside of and which not: a VPN may leave Undos out,
         // and asking through the VPN's network gave "unable to resolve host"), then the others, one by one.
         var json: String? = null
         var reached: Network? = null

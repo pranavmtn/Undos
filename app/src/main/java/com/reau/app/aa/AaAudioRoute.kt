@@ -2,10 +2,10 @@ package com.reau.app.aa
 
 /**
  * Where the phone's own sound goes. With the sinks announced, Android Auto registers an audio policy that loops back
- * every player of usage MEDIA or GAME on the phone (`dumpsys audio`: `match usage USAGE_MEDIA`, `USAGE_GAME`), and REau's own track,
- * played as media, was captured and sent back to REau, round and round. Asking not to be captured (`ALLOW_CAPTURE_BY_NONE`) was not
+ * every player of usage MEDIA or GAME on the phone (`dumpsys audio`: `match usage USAGE_MEDIA`, `USAGE_GAME`), and Undos's own track,
+ * played as media, was captured and sent back to Undos, round and round. Asking not to be captured (`ALLOW_CAPTURE_BY_NONE`) was not
  * honoured by that mix (the track still went to its "Remote Submix Out"), so the phone's sound plays with a usage the mix does not match,
- * and REau checks where the system routed the track and does not play it on the phone if it went to the loop.
+ * and Undos checks where the system routed the track and does not play it on the phone if it went to the loop.
  */
 object AaAudioRoute {
     /** `AudioDeviceInfo.TYPE_REMOTE_SUBMIX` (a hidden constant): the device Android Auto's capture is. */

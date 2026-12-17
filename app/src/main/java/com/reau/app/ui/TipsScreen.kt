@@ -43,7 +43,7 @@ object Tips {
 }
 
 /**
- * "Dicas": recommendations for using REau, one card for each tip of [Tips.ALL], with the lightbulb button of the main
+ * "Dicas": recommendations for using Undos, one card for each tip of [Tips.ALL], with the lightbulb button of the main
  * screen's bar as the way in.
  */
 @Composable

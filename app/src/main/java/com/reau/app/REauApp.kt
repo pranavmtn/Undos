@@ -16,7 +16,7 @@ class REauApp : Application() {
         create()
     }
 
-    // Android's signs that memory is short, written to the ride log with the level's name, and a look at the phone at once (plan 35: the system closed REau for low
+    // Android's signs that memory is short, written to the ride log with the level's name, and a look at the phone at once (plan 35: the system closed Undos for low
     // memory on 25/11/2026 and nothing in the log said whether it had warned first). Called on the main thread: only a line and a hand-off to the projection's worker.
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
@@ -64,7 +64,7 @@ class REauApp : Application() {
         }
         // The detailed log as the rider left it (on by default in a debug build, off in a release).
         DetailedLog.enabled = settings.detailedLog
-        // What the dash told REau the last times, for the screen "Dados da moto" (decrypts, so off the main thread).
+        // What the dash told Undos the last times, for the screen "Dados da moto" (decrypts, so off the main thread).
         kotlin.concurrent.thread(name = "dash-readings") {
             com.reau.app.dash.DashReadings.attach(com.reau.app.dash.DashReadingsStore.open(this))
         }

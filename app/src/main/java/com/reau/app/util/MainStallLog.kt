@@ -3,8 +3,8 @@ package com.reau.app.util
 import java.util.Locale
 
 /**
- * What the ride log says when the app's main thread stops answering (a report of 25/11/2026: Android closed REau in the middle of a ride with
- * `The system loading is too high and ANR is occurring`, and nothing in the log said whether it was REau's main thread that was stuck). The decisions
+ * What the ride log says when the app's main thread stops answering (a report of 25/11/2026: Android closed Undos in the middle of a ride with
+ * `The system loading is too high and ANR is occurring`, and nothing in the log said whether it was Undos's main thread that was stuck). The decisions
  * are pure, so the JVM tests cover them: [MainThreadWatch] measures how late the main thread answers and feeds the numbers here.
  *
  * One stall is a few lines: one when the main thread has not answered for [LEVELS_MS]'s first level, one more at each further level (3 s, 5 s: where

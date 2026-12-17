@@ -17,10 +17,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * The Android side of the idle lock (0.3.97 test build, rules in [IdleLock]): while the switch is on, the dash is ready and REau is in front, the window keeps the screen on
+ * The Android side of the idle lock (0.3.97 test build, rules in [IdleLock]): while the switch is on, the dash is ready and Undos is in front, the window keeps the screen on
  * ([KeepScreenOn]) and a count of the phone's own screen timeout (`SCREEN_OFF_TIMEOUT`, between 15 s and 10 min) runs from the last touch ([onUserInteraction][touched]);
- * when it runs out REau's lock takes the screen ([ScreenLockMode.enter] by [ScreenLock.Entry.IDLE]) instead of Android turning it off. Anything that stops the conditions
- * (the dash out of "Pronto", the projection off, the switch off, REau out of the front, the lock already on) stops the count and gives the flag back. Main thread.
+ * when it runs out Undos's lock takes the screen ([ScreenLockMode.enter] by [ScreenLock.Entry.IDLE]) instead of Android turning it off. Anything that stops the conditions
+ * (the dash out of "Pronto", the projection off, the switch off, Undos out of the front, the lock already on) stops the count and gives the flag back. Main thread.
  */
 @Suppress("TooManyFunctions") // one small entry per thing the activity tells it (switch, front, touch, notice) and one per step of the count
 internal class IdleLockWatch(private val activity: ComponentActivity, private val mode: ScreenLockMode, private val keep: KeepScreenOn) {
@@ -47,14 +47,14 @@ internal class IdleLockWatch(private val activity: ComponentActivity, private va
         evaluate()
     }
 
-    /** REau came to the front, or left it. */
+    /** Undos came to the front, or left it. */
     fun resumed(front: Boolean) {
         resumed = front
         evaluate()
     }
 
     /**
-     * A notice of REau opened over the screen, or was answered (the lock mode's dialog): while it is up the count does not run out (the lock would take the screen under it);
+     * A notice of Undos opened over the screen, or was answered (the lock mode's dialog): while it is up the count does not run out (the lock would take the screen under it);
      * when it goes the count begins again from that moment.
      */
     fun noticeUp(up: Boolean) {
@@ -117,7 +117,7 @@ internal class IdleLockWatch(private val activity: ComponentActivity, private va
         main.postDelayed(next, running.msUntilExpiry(SystemClock.elapsedRealtime()))
     }
 
-    /** The count ran out: REau's lock takes the screen (which stops the count, as `locked`). Not yet, if a touch moved it. */
+    /** The count ran out: Undos's lock takes the screen (which stops the count, as `locked`). Not yet, if a touch moved it. */
     private fun fire() {
         expiry = null
         val running = count ?: return

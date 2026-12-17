@@ -16,7 +16,7 @@ internal class AapMessageHandlerType(
     microphone: AaMicrophone? = null,
     /** The music and phone status channels, when announced; null, neither is read. */
     private val cards: AapCards? = null,
-    /** The web server's sound: the media and guidance PCM, when REau announced those sinks; null, thrown away. */
+    /** The web server's sound: the media and guidance PCM, when Undos announced those sinks; null, thrown away. */
     private val audio: ((AaAudioFeed.Pcm) -> Unit)? = null,
 ) : AapMessageHandler {
 

@@ -36,7 +36,7 @@ object CodecErrors {
 
     /**
      * What Android's documentation says each kind of codec failure calls for: a transient one, to try again later; a recoverable one, to
-     * stop, configure and start the codec again; any other, to release it and make a new one. REau rebuilds the codec for all three; the
+     * stop, configure and start the codec again; any other, to release it and make a new one. Undos rebuilds the codec for all three; the
      * word in the log says which kind it was.
      */
     internal fun kind(detail: Detail): String = when {

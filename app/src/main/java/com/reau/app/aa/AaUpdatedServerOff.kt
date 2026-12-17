@@ -7,12 +7,12 @@ import androidx.core.content.edit
 
 /**
  * Why the head unit server is off, when Android Auto was updated: an update of Android Auto turns its developer option "Start head unit server" off, and
- * the rider who switched it on once does not see why it "turned off by itself". REau keeps, on the phone, the update time of Android Auto at the last
+ * the rider who switched it on once does not see why it "turned off by itself". Undos keeps, on the phone, the update time of Android Auto at the last
  * moment it saw the server on (a dial accepted); with the server off and Android Auto updated after that, the main screen says so.
  */
 object AaUpdatedServerOff {
     /**
-     * Whether the server being off is the work of an update of Android Auto: the link says it is off ([link]), REau saw it on at some time
+     * Whether the server being off is the work of an update of Android Auto: the link says it is off ([link]), Undos saw it on at some time
      * ([seenOnAt], the update time of Android Auto then; null when never) and Android Auto was updated since ([updatedAt] now; null with none installed).
      * With no value kept (the first time) it is not known, and the answer is no.
      */

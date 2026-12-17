@@ -120,7 +120,7 @@ private fun SubLine(sub: () -> String) {
 }
 
 /**
- * One side of the bridge (REau's own): the [device] in a Carvão circle, the [label] in capitals and the [value] with
+ * One side of the bridge (Undos's own): the [device] in a Carvão circle, the [label] in capitals and the [value] with
  * the state's icon; the state's colour is on the icon and the border, always with the text.
  */
 @Composable

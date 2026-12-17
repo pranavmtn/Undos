@@ -3,9 +3,9 @@ package com.reau.app.aa
 import com.reau.app.aa.proto.Common
 
 /**
- * Android Auto asks to open a channel ([com.reau.app.aa.proto.Control.ChannelOpenRequest]); REau accepts only the channels its own service discovery response announced in this
+ * Android Auto asks to open a channel ([com.reau.app.aa.proto.Control.ChannelOpenRequest]); Undos accepts only the channels its own service discovery response announced in this
  * session ([ServiceDiscoveryResponse.announcedChannels]). With the sound sinks left out of the announcement ([AaConfig.audio] off, the default), a request for the music (6), the
- * guidance (4) or the voice (14) channel is not one REau may say yes to: Android Auto could then send the phone's music to REau and cut it off the rider's headset. Pure: the
+ * guidance (4) or the voice (14) channel is not one Undos may say yes to: Android Auto could then send the phone's music to Undos and cut it off the rider's headset. Pure: the
  * answer is a function of the channel and of what was announced.
  */
 internal object ChannelOpen {

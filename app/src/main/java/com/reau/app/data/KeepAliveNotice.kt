@@ -9,16 +9,16 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * The one notice, before the first ride, that tells the rider of a Xiaomi (Redmi, POCO) or a realme (OPPO, OnePlus) phone to do the maker's own settings that
- * keep the system from closing REau (26/11/2026, A3 of the Xiaomi and realme plan). The rule, pure ([due]): only on the two families, only once the phone has
- * joined the dash for the first time (not at the first opening: a rider who has not seen REau work does not yet know why he would need it), once, and once more
- * after the system closed REau in a ride ([SystemClosedRide] told it). It is not a second card for that case: when the card of the system closing REau is
+ * keep the system from closing Undos (26/11/2026, A3 of the Xiaomi and realme plan). The rule, pure ([due]): only on the two families, only once the phone has
+ * joined the dash for the first time (not at the first opening: a rider who has not seen Undos work does not yet know why he would need it), once, and once more
+ * after the system closed Undos in a ride ([SystemClosedRide] told it). It is not a second card for that case: when the card of the system closing Undos is
  * pending, it is the one shown, and its button leads to the same page ([com.reau.app.ui.MainLook.keepAliveWarnings]). What is kept on the phone is the time
  * the notice was answered and the time of the last closing that was told by then.
  */
 object KeepAliveNotice {
     /**
      * Whether the notice is due: [eligible] (the phone's family has steps of its own), [paired] (the phone has joined the dash once), and either it was not answered
-     * yet ([answeredAtMs] 0) or the system closed REau ([lastClosedMs], as [SystemClosedRide] kept it) after the closing the answer knew of ([answeredClosedMs]).
+     * yet ([answeredAtMs] 0) or the system closed Undos ([lastClosedMs], as [SystemClosedRide] kept it) after the closing the answer knew of ([answeredClosedMs]).
      */
     fun due(eligible: Boolean, paired: Boolean, answeredAtMs: Long, lastClosedMs: Long, answeredClosedMs: Long): Boolean {
         if (!eligible || !paired) return false

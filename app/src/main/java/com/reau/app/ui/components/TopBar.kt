@@ -48,11 +48,11 @@ import com.reau.app.R
 import com.reau.app.ui.theme.LocalREauDark
 import com.reau.app.ui.theme.LocalREauStatus
 
-/** The top bar's height, the same on every screen: the main screen's ("REau" centred), which the inner screens' bars match. */
+/** The top bar's height, the same on every screen: the main screen's ("Undos" centred), which the inner screens' bars match. */
 val TopBarHeight = 56.dp
 
 /**
- * The fixed top bar (only the content under it scrolls). Without [title], the main screen's: "REau" centred (with the
+ * The fixed top bar (only the content under it scrolls). Without [title], the main screen's: "Undos" centred (with the
  * launcher mark beside it when [markBesideName], a back button at the start when [onBack] is given and [actions] at the end). With it,
  * an inner screen's: back ([onBack], tag [backTag]) and the title in Fraunces ([titleTag], [titleStyle]), then [actions]. Dark, it sits
  * on Grafite over a thin Ouro suave line; light, on the Carvão chrome with Marfim text.
@@ -112,7 +112,7 @@ fun REauTopBar(
     }
 }
 
-/** A title with the app's name in it ("O REau e os seus dados"): the "au" of every "REau" in [gold], as on the main screen. */
+/** A title with the app's name in it ("O Undos e os seus dados"): the "au" of every "Undos" in [gold], as on the main screen. */
 internal fun brandTitle(title: String, gold: Color): AnnotatedString = buildAnnotatedString {
     var from = 0
     while (true) {
@@ -166,7 +166,7 @@ fun BrandIcon(
     }
 }
 
-/** "REau" in Fraunces 600: "RE" in [re], "au" in [au] (Ouro). Gold text only where the background is dark. */
+/** "Undos" in Fraunces 600: "RE" in [re], "au" in [au] (Ouro). Gold text only where the background is dark. */
 @Composable
 fun BrandName(
     size: TextUnit,

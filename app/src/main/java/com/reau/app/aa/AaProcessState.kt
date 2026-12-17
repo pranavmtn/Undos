@@ -8,7 +8,7 @@ import android.content.pm.ApplicationInfo
 import android.os.PowerManager
 
 /**
- * What REau can read of Android Auto's state at the moment a handshake goes unanswered (the server accepts the connection and answers nothing:
+ * What Undos can read of Android Auto's state at the moment a handshake goes unanswered (the server accepts the connection and answers nothing:
  * stuck, frozen by Android, or still closing the previous session), written to the ride log so that a frozen Android Auto can be proved or ruled
  * out after the ride. Nothing here needs a permission; whatever Android hides is said as such, never guessed.
  *
@@ -41,7 +41,7 @@ internal object AaProcessState {
         val batteryExempt: Boolean? = null,
         /** The app-ops mode of RUN_ANY_IN_BACKGROUND (see [backgroundWords]). */
         val backgroundMode: Int? = null,
-        /** The processes Android lists to REau; null when the list could not be asked. */
+        /** The processes Android lists to Undos; null when the list could not be asked. */
         val processes: List<Proc>? = null,
         val interactive: Boolean? = null,
         val locked: Boolean? = null,
@@ -51,7 +51,7 @@ internal object AaProcessState {
 
     /**
      * The handshake that went unanswered: [inARow] of them so far, [mutedMs] since the connection was accepted, [sinceGoodEndMs] since the last
-     * answered session ended (null: none known), [port] of the head unit server, [ownPackage] REau's, to tell its processes from the others'.
+     * answered session ended (null: none known), [port] of the head unit server, [ownPackage] Undos's, to tell its processes from the others'.
      */
     data class Mute(val inARow: Int, val mutedMs: Long, val sinceGoodEndMs: Long?, val port: Int, val ownPackage: String)
 
@@ -99,7 +99,7 @@ internal object AaProcessState {
         )
     }
 
-    // The form that is not deprecated asks for the other app's AttributionSource, which REau cannot build for Android Auto; this one still answers
+    // The form that is not deprecated asks for the other app's AttributionSource, which Undos cannot build for Android Auto; this one still answers
     // with no permission, and a failure is read as "not readable".
     @Suppress("DEPRECATION")
     private fun backgroundMode(context: Context, uid: Int): Int? = runCatching {
@@ -120,7 +120,7 @@ internal object AaProcessState {
     }
 
     /**
-     * The process list as REau gets it. Android hides other apps' processes from an ordinary app: a list that holds only REau's own says nothing
+     * The process list as Undos gets it. Android hides other apps' processes from an ordinary app: a list that holds only Undos's own says nothing
      * of Android Auto, and is said so, instead of "not running".
      */
     internal fun processes(list: List<Proc>?, ownPackage: String): String {
@@ -131,7 +131,7 @@ internal object AaProcessState {
         }
         val others = list.count { it.name != ownPackage && !it.name.startsWith("$ownPackage:") }
         return if (others == 0) {
-            "processes: Android Auto's not listed, and the list holds only REau's own ${list.size} " +
+            "processes: Android Auto's not listed, and the list holds only Undos's own ${list.size} " +
                 "(Android hides the other apps': this does not say it is not running)"
         } else {
             "processes: Android Auto has none among the $others other processes listed"

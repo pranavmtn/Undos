@@ -15,8 +15,8 @@ import androidx.core.content.ContextCompat
 import com.reau.app.settings.REauSettings
 
 /**
- * "Modo de bloqueio do REau (teste)": while the projection runs and the rider's switch is on, the screen is lit again when it goes off
- * (a bright screen wake lock that wakes it up, for 10 s), so the phone's own task killer (realme, Xiaomi) never finds REau in the background with the screen off.
+ * "Modo de bloqueio do Undos (teste)": while the projection runs and the rider's switch is on, the screen is lit again when it goes off
+ * (a bright screen wake lock that wakes it up, for 10 s), so the phone's own task killer (realme, Xiaomi) never finds Undos in the background with the screen off.
  * The decisions are [ScreenKeepPolicy]'s; this holds the Android parts: the default display's listener (the screen going off or on is read from its state:
  * during a projection of Android Auto the phone stays "interactive" and no SCREEN_OFF broadcast comes), the broadcast as a second source, a safety tick of
  * [ScreenKeepPolicy.TICK_MS], the wake lock and, if the
@@ -24,13 +24,13 @@ import com.reau.app.settings.REauSettings
  * Every call and every callback is on the main thread, so nothing here needs a lock.
  *
  * It lights with a wake lock that always has a timeout and is never held past it, and it never asks for KEEP_SCREEN_ON. It lights in a pocket too: the rider
- * wanted the function to hold the phone awake wherever it is, so it reads no sensor of its own. The one exception (0.3.99): while REau's lock mode holds the proximity
+ * wanted the function to hold the phone awake wherever it is, so it reads no sensor of its own. The one exception (0.3.99): while Undos's lock mode holds the proximity
  * wake lock ([ProximityLock]) the display goes off on purpose with the sensor covered, the phone still awake, and lighting it would only fight the sensor and spend the
  * battery. A display off while the lock is held and the phone interactive is then not lit ([ScreenKeepPolicy.proximityCovers], with the sensor's reading to tell a real off
  * during a projection of Android Auto, where `isInteractive` stays true); it counts no gap and no dark retry, and a real off is lit as before.
  *
  * Since 0.3.99 it is also the watch on the phone's real lock: its receiver (SCREEN_OFF, SCREEN_ON, USER_PRESENT), its display listener and its 5 s tick tell [ScreenWatch], which
- * writes the display's changes, the lock screen coming up or going away (with the likely cause) and a snapshot every minute ([LockLog]), whether REau's lock mode is on or not.
+ * writes the display's changes, the lock screen coming up or going away (with the likely cause) and a snapshot every minute ([LockLog]), whether Undos's lock mode is on or not.
  * A failure of the wake lock or of a listener is a warning in the log.
  */
 @Suppress("TooManyFunctions") // one small function per case; splitting them would only scatter the same thing
@@ -91,7 +91,7 @@ internal class ScreenKeeper(
         runCatching { ContextCompat.registerReceiver(app, heard, filter, ContextCompat.RECEIVER_NOT_EXPORTED) }
             .onFailure { log(LockLog.warnLine("listening to the screen", it)) }
         log(ScreenKeepPolicy.ON_LINE)
-        // The state lines (the lock screen, the display, the minute's snapshot) are on for as long as the keeper is, with REau's own lock mode or without it.
+        // The state lines (the lock screen, the display, the minute's snapshot) are on for as long as the keeper is, with Undos's own lock mode or without it.
         ScreenWatch.begin(app, ScreenWatch.SOURCE_KEEPER)
         edge.reset(displayOff())
         watchTheDisplay()
@@ -202,7 +202,7 @@ internal class ScreenKeeper(
         proximityNoted = false
     }
 
-    /** Whether the display that is off now is off because REau's proximity lock holds it so ([ScreenKeepPolicy.proximityCovers], read from [ProximityLock] and from the phone's interactive state). */
+    /** Whether the display that is off now is off because Undos's proximity lock holds it so ([ScreenKeepPolicy.proximityCovers], read from [ProximityLock] and from the phone's interactive state). */
     private fun proximityNow(): Boolean =
         ProximityLock.held.value && ProximityLock.covers(power().isInteractive, offSinceMs, now())
 

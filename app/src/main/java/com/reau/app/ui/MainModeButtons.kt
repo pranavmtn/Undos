@@ -21,7 +21,7 @@ import com.reau.app.ui.components.GhostButton
 import com.reau.app.ui.components.GoldBigButton
 
 /**
- * Under the bridge card. Stopped: the card mode's outlined "Mandar o wallpaper". With the switch "Modo de bloqueio do REau (teste)" on, the projection running and the dash
+ * Under the bridge card. Stopped: the card mode's outlined "Mandar o wallpaper". With the switch "Modo de bloqueio do Undos (teste)" on, the projection running and the dash
  * ready ([ScreenLock.buttonShown]): "Bloquear a tela", the gold button of the screen (Desligar is the outlined one then), Ligar's own component a size smaller. The wallpaper
  * is NOT offered with the projection on: the card mode replaces Android Auto, and a start of it while a projection runs is ignored by the machine
  * ([com.reau.app.service.ProjectionMachine]: a start that finds the phase not stopped changes nothing), so the button would do nothing.

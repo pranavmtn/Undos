@@ -4,7 +4,7 @@ import com.reau.app.dash.BitrateMode
 import java.util.Locale
 
 /**
- * REau writes the stream's FPS and bitrate on the dash's own video, red with a black
+ * Undos writes the stream's FPS and bitrate on the dash's own video, red with a black
  * border, behind a switch in the debug settings. [x] and [y] are the top-left corner of the text's box and [size]
  * the height of its letters, all in pixels of the dash's 526×300 frame ([DashGlass]); the user sets them on the
  * "Tela do Android Auto", where the box is drawn at the place it lands. No Android in it: tested on the JVM.
@@ -60,7 +60,7 @@ data class StatsOverlay(
         fun keyframe(seconds: Int, fixed: Boolean, words: StatsWords): String =
             if (fixed) "${words.keyframe} ${seconds}s" else "${words.keyframe} auto ${seconds}s"
 
-        /** The route's speed, whole km/h; null when REau has none. */
+        /** The route's speed, whole km/h; null when Undos has none. */
         fun speed(kmh: Double?): String? = kmh?.let { "${Math.round(it)} km/h" }
 
         private const val MS_PER_S = 1000.0
@@ -81,7 +81,7 @@ data class Reading(val fps: Double, val kbps: Double)
 /**
  * What is written: the [numbers]; under them the [label] saying whose they are ("app" or [StatsWords.panel]), with the [extra]
  * after it (the bitrate mode and the keyframe, of the stream to the dash); and, last, the [detail] (the average frame
- * size and, when REau has it, the speed).
+ * size and, when Undos has it, the speed).
  */
 data class StatsText(val numbers: String, val label: String, val extra: String = "", val detail: String = "")
 
@@ -118,7 +118,7 @@ class StatsFeed(private val words: StatsWords, private val publish: (StatsText) 
         show()
     }
 
-    /** The route's speed in km/h when REau has it (null when it has none): written in both modes. */
+    /** The route's speed in km/h when Undos has it (null when it has none): written in both modes. */
     @Synchronized fun speed(kmh: Double?) {
         speed = StatsOverlay.speed(kmh)
         show()

@@ -1,7 +1,7 @@
 package com.reau.app.dash
 
 /**
- * What REau does on screen about the dash's whole Wi-Fi name, so the app finds and fills it in by itself with as few
+ * What Undos does on screen about the dash's whole Wi-Fi name, so the app finds and fills it in by itself with as few
  * steps as possible: nothing once it is known; search the Wi-Fi list by itself while it may read it; else ask Android
  * once for the location, only to read that list; else nothing (the Wi-Fi screen offers the question again, and a
  * field).

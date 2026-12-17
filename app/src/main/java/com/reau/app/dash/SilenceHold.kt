@@ -2,7 +2,7 @@ package com.reau.app.dash
 
 /**
  * What the session does while the dash is quiet and still joined, before the RX watchdog calls it lost. Ride log of 04/12/2026 (08:56:44 to 08:57:03): the dash went quiet
- * with its Wi-Fi joined, REau went on sending 150 to 170 datagrams of video (about 40 kB/s) to it for the 4.9 s of the old watchdog, then reconnected with the whole
+ * with its Wi-Fi joined, Undos went on sending 150 to 170 datagrams of video (about 40 kB/s) to it for the 4.9 s of the old watchdog, then reconnected with the whole
  * authentication burst, a new encoder and a keyframe of about 15 kB, and the dash went quiet again 5.4 s after the picture came back. The dash that is quiet, measured in
  * the dash's behaviour, takes the traffic it cannot answer badly; what it asks of the phone is a datagram now and then (the heartbeat and the state fields, sent every
  * 2 s: the dash drops its own Wi-Fi after 10 s with none accepted).

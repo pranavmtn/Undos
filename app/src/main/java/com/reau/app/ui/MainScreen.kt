@@ -64,7 +64,7 @@ fun AppTheme(content: @Composable () -> Unit) {
 
 /**
  * The main screen: the warnings while something is wrong, the bridge card with both sides and Ligar/Desligar, the
- * card mode's link while stopped ([MainExtras.onCard]), the shortcuts, the installed Android Auto and REau's version.
+ * card mode's link while stopped ([MainExtras.onCard]), the shortcuts, the installed Android Auto and Undos's version.
  * Only the content under the fixed top bar scrolls, and Ligar/Desligar stays pinned under it, in sight however many warnings there are. [clock] is
  * SystemClock.elapsedRealtime, for the time on Desligar.
  */

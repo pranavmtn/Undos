@@ -4,10 +4,10 @@ import android.os.SystemClock
 
 /**
  * Android Auto closes the session of its head unit server at every change of the phone's USB (a cable plugged or unplugged, the data
- * link configured): the log of 11/11/2026 shows `Closing 1 FDs due to USB disconnect` on its side and, on REau's, `Connection closed (EOF)`
- * 15 to 50 ms after the `[system] usb …` line. Nothing REau did ended it, so this end is said for what it is ([line]).
+ * link configured): the log of 11/11/2026 shows `Closing 1 FDs due to USB disconnect` on its side and, on Undos's, `Connection closed (EOF)`
+ * 15 to 50 ms after the `[system] usb …` line. Nothing Undos did ended it, so this end is said for what it is ([line]).
  *
- * The server is NOT ready again at once, not with the Android Auto of 28/11/2026 (18.1): a dial made 150 to 450 ms after the close (what REau
+ * The server is NOT ready again at once, not with the Android Auto of 28/11/2026 (18.1): a dial made 150 to 450 ms after the close (what Undos
  * did until 0.4.0) is accepted while Android Auto is still tearing the old session down, and its server stays mute until the rider stops and starts it
  * by hand (3 of 3 in that ride, against 14 of 14 dials that worked with the older versions). So the first dial after the end waits for the port to
  * settle ([waitAfterDropMs], [SETTLE_MS] counted from the change), and no dial at all is made until the USB has been quiet that long ([awaitSettled]):

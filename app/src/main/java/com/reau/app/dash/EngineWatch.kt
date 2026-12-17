@@ -2,7 +2,7 @@ package com.reau.app.dash
 
 /**
  * The engine, told from the dash's telemetry field `0C26` (one byte, sent about every 5 s), for the ride log only: it changes nothing
- * REau does. The meaning is deduced from the logs (strong for "engine running"); the physical quantity itself is not known. Pure, so the
+ * Undos does. The meaning is deduced from the logs (strong for "engine running"); the physical quantity itself is not known. Pure, so the
  * JVM tests cover it; one instance per connection ([reset] at the start of each).
  *
  * The state starts unknown and the first reading of a connection sets it ([RUNNING_FROM] or more is running, below [STOPPED_BELOW]

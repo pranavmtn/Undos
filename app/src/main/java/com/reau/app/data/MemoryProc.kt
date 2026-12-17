@@ -5,7 +5,7 @@ import java.util.Locale
 
 /**
  * What `/proc/meminfo` (`MemAvailable`) and `/proc/pressure/memory` (the kernel's pressure stall information, PSI) say, for the `device …` line's `memavail=` and
- * `psi=` (plan 35, a report of 25/11/2026: Android closed REau for low memory and the log had nothing before it). `phone=` is what Android's own
+ * `psi=` (plan 35, a report of 25/11/2026: Android closed Undos for low memory and the log had nothing before it). `phone=` is what Android's own
  * `ActivityManager.MemoryInfo.availMem` says, which is not the kernel's `MemAvailable`; PSI is what says the phone was stalling for memory before the kill. Both are one
  * short read of a file, on the thread that already looks at the phone; no new thread and nothing of other processes.
  *

@@ -1,9 +1,9 @@
 package com.reau.app.service
 
 /**
- * The idle lock of the 0.3.97 test build, with no Android in it: with the "Modo de bloqueio do REau (teste)" on and the dash ready (the button's own condition), REau does not let
- * the phone's screen go off by itself. While REau is in front it keeps the screen on and counts the phone's own screen timeout from the last touch; when the count runs out it takes
- * the screen into REau's lock ([ScreenLock], the same as the button) instead of letting Android turn it off (and lock it, and ask for the PIN). [com.reau.app.ui.IdleLockWatch]
+ * The idle lock of the 0.3.97 test build, with no Android in it: with the "Modo de bloqueio do Undos (teste)" on and the dash ready (the button's own condition), Undos does not let
+ * the phone's screen go off by itself. While Undos is in front it keeps the screen on and counts the phone's own screen timeout from the last touch; when the count runs out it takes
+ * the screen into Undos's lock ([ScreenLock], the same as the button) instead of letting Android turn it off (and lock it, and ask for the PIN). [com.reau.app.ui.IdleLockWatch]
  * does the Android parts. The ride log lines are under the tag `lock`.
  */
 internal object IdleLock {
@@ -20,7 +20,7 @@ internal object IdleLock {
      */
     fun timeoutMs(systemMs: Int): Long = if (systemMs <= 0) MAX_TIMEOUT_MS else systemMs.toLong().coerceIn(MIN_TIMEOUT_MS, MAX_TIMEOUT_MS)
 
-    /** Whether the idle count runs: the switch on, the projection running, the dash ready, REau resumed (in front) and REau's lock not yet on. */
+    /** Whether the idle count runs: the switch on, the projection running, the dash ready, Undos resumed (in front) and Undos's lock not yet on. */
     fun active(switchOn: Boolean, phase: Phase, dash: DashLink, resumed: Boolean, lockActive: Boolean): Boolean =
         offReason(switchOn, phase, dash, resumed, lockActive) == null
 
@@ -41,7 +41,7 @@ internal object IdleLock {
     fun offLine(reason: String) = "idle timer off reason=$reason"
 
     /**
-     * The count: it begins at [startMs] and a touch restarts it; it runs out [timeoutMs] after the last one. While a notice of REau is open over the screen ([hold]) it does
+     * The count: it begins at [startMs] and a touch restarts it; it runs out [timeoutMs] after the last one. While a notice of Undos is open over the screen ([hold]) it does
      * not run out, however long it has been (30/11/2026: the lock would take the screen under the notice and leave it over the black); when the notice is answered
      * ([release]) it begins again from that moment.
      */
@@ -52,7 +52,7 @@ internal object IdleLock {
         var held = false
             private set
 
-        /** A notice of REau opened over the screen: the count stops running out. */
+        /** A notice of Undos opened over the screen: the count stops running out. */
         fun hold() {
             held = true
         }

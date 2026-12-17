@@ -11,7 +11,7 @@ data class MainUiState(
     val cardName: String? = null,
     /** What the main screen shows of the servers (the network server's icon). */
     val server: ServerUi = ServerUi(),
-    /** Battery saver and REau's battery-optimization exemption. */
+    /** Battery saver and Undos's battery-optimization exemption. */
     val battery: BatteryUi = BatteryUi(),
     /** When the projection started (SystemClock.elapsedRealtime), for the time on Desligar; null while stopped. */
     val startedAtMs: Long? = null,
@@ -19,9 +19,9 @@ data class MainUiState(
     val dashName: String = "",
     /** How many of the permissions page's rows are still missing, for its shortcut. */
     val permissionsMissing: Int = 0,
-    /** REau's traffic goes into a VPN, which keeps it off the bike's Wi-Fi. */
+    /** Undos's traffic goes into a VPN, which keeps it off the bike's Wi-Fi. */
     val vpnHoldsREau: Boolean = false,
-    /** Android's Location switch is off although REau has the permission. */
+    /** Android's Location switch is off although Undos has the permission. */
     val locationOff: Boolean = false,
     /** The phone's Wi-Fi radio is off (as read when the screen came back and as the broadcast told it since): the card says so with the projection stopped too. */
     val wifiRadioOff: Boolean = false,
@@ -29,17 +29,17 @@ data class MainUiState(
     val alertLevel: com.reau.app.service.AlertChannelState.Level = com.reau.app.service.AlertChannelState.Level.LOUD,
     /** What the alert card's button does ([AlertRoute]): asking for the notification permission changes its words. */
     val alertRoute: AlertRoute.Route = AlertRoute.Route.NONE,
-    /** REau's own version, under Android Auto's at the foot. */
+    /** Undos's own version, under Android Auto's at the foot. */
     val reauVersion: String = com.reau.app.BuildConfig.VERSION_NAME,
     /** The switch "Clima no painel", which the weather section of the main screen shows. */
     val weatherOn: Boolean = false,
     /** The head unit server is off because Android Auto was updated since it last worked ([com.reau.app.aa.AaUpdatedServerOff]): the card of the server says so. */
     val aaUpdatedServerOff: Boolean = false,
-    /** When the system closed REau during the last ride, until the rider dismisses the notice ([com.reau.app.data.SystemClosedRide]); null with none to tell. */
+    /** When the system closed Undos during the last ride, until the rider dismisses the notice ([com.reau.app.data.SystemClosedRide]); null with none to tell. */
     val systemClosedAtMs: Long? = null,
     /** The one notice before the first ride, on a Xiaomi or realme phone, is due ([com.reau.app.data.KeepAliveNotice]). */
     val keepAliveDue: Boolean = false,
-    /** The switch "Modo de bloqueio do REau (teste)": it shows the button "Bloquear a tela" (with the dash ready). */
+    /** The switch "Modo de bloqueio do Undos (teste)": it shows the button "Bloquear a tela" (with the dash ready). */
     val lockModeOn: Boolean = false,
 ) {
     /** Whether Android Auto is installed; when not, its buttons lead to the store instead of to its settings. */
@@ -47,7 +47,7 @@ data class MainUiState(
 }
 
 /**
- * Battery saver and REau's exemption from battery optimization, as the main screen shows them: both matter, since
+ * Battery saver and Undos's exemption from battery optimization, as the main screen shows them: both matter, since
  * battery optimization can kill a long-running projection.
  */
 data class BatteryUi(val saverOn: Boolean = false, val exempt: Boolean = true) {
@@ -76,14 +76,14 @@ data class ServerUi(
 data class MainExtras(
     val onCard: () -> Unit = {},
     val onShowAndroidAuto: () -> Unit = {},
-    /** Android's dialog to leave REau out of battery optimization, and battery saver's settings. */
+    /** Android's dialog to leave Undos out of battery optimization, and battery saver's settings. */
     val onAskBatteryExemption: () -> Unit = {},
     val onOpenBatterySaver: () -> Unit = {},
     /** Android's settings page of the alert channel (or of the app's notifications), when the alerts are muted or blocked. */
     val onOpenAlertSettings: () -> Unit = {},
     /** Android's Wi-Fi panel, to switch the phone's Wi-Fi on (the app cannot do it since Android 10). */
     val onOpenWifiPanel: () -> Unit = {},
-    /** The permissions page and "O REau e os seus dados", from the main screen. */
+    /** The permissions page and "O Undos e os seus dados", from the main screen. */
     val onOpenPermissions: () -> Unit = {},
     val onOpenAboutData: () -> Unit = {},
     /** The "Wi-Fi da moto" shortcut opens the Wi-Fi's own screen. */
@@ -94,12 +94,12 @@ data class MainExtras(
     val onOpenServer: () -> Unit = {},
     /** The tips page, from the lightbulb in the main screen's bar. */
     val onOpenTips: () -> Unit = {},
-    /** The guide of what keeps REau from being closed by the system, and the dismissing of the notice that the system closed it. */
+    /** The guide of what keeps Undos from being closed by the system, and the dismissing of the notice that the system closed it. */
     val onOpenKeepAlive: () -> Unit = {},
     val onDismissSystemClosed: () -> Unit = {},
     /** The one notice before the first ride: "Entendi" (the other button, "Ver os passos", is [onOpenKeepAlive]). */
     val onDismissKeepAliveAdvice: () -> Unit = {},
-    /** "Bloquear a tela" (0.3.93 test build): REau's own dark screen in front, the screen kept lit by the window at the minimum; only shown with the projection on. */
+    /** "Bloquear a tela" (0.3.93 test build): Undos's own dark screen in front, the screen kept lit by the window at the minimum; only shown with the projection on. */
     val onLockScreen: () -> Unit = {},
     /** "Recuperar imagem do painel" (a debug build's tool, [com.reau.app.dash.PanelRecovery]): the button is only shown in a debug build, with the projection streaming. */
     val onRecoverPicture: () -> Unit = {},
@@ -142,6 +142,6 @@ data class PermissionsActions(
     val onAsk: (com.reau.app.settings.AppPermissions.Ask) -> Unit = {},
     /** "Pedir as que faltam": the runtime permissions still missing, in one dialog. */
     val onAskAll: (List<String>) -> Unit = {},
-    /** The guide of what keeps REau from being closed by the system, from the special access group (near the battery line). */
+    /** The guide of what keeps Undos from being closed by the system, from the special access group (near the battery line). */
     val onOpenKeepAlive: () -> Unit = {},
 )

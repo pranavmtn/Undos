@@ -6,13 +6,13 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 
 /**
- * Plays Android Auto's sound on the phone itself (as well as in the browser): when REau announces the media and
- * guidance sinks, Android Auto stops playing them on the phone and sends them here, so REau plays them again, through the phone's
+ * Plays Android Auto's sound on the phone itself (as well as in the browser): when Undos announces the media and
+ * guidance sinks, Android Auto stops playing them on the phone and sends them here, so Undos plays them again, through the phone's
  * own output (the rider's headset). One lane for each stream, each with a queue ([AaAudioQueue]) and a thread of its own: the read
  * thread that calls [play] never waits for the speaker.
  *
  * Why the track is not played as media: with the sinks announced, Android Auto registers an audio policy that captures (loops back)
- * every player of usage MEDIA or GAME on the phone and sends it to REau (see [AaAudioRoute]). REau's own track played as media was
+ * every player of usage MEDIA or GAME on the phone and sends it to Undos (see [AaAudioRoute]). Undos's own track played as media was
  * captured and sent back, round and round (old songs went on playing after the music was paused). The mix did not
  * honour `ALLOW_CAPTURE_BY_NONE`, so the phone's sound plays with a usage it does not match, and the route the system gave the track is
  * checked after a few chunks: if it went to the loop-back, the lane stops and says so, rather than howl.

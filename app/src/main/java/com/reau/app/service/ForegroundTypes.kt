@@ -9,7 +9,7 @@ import android.os.Build
  * switch "Gemini pelo joystick", with the permission given) the microphone type comes along: without it Android hands a
  * service in the background silence instead of the rider's voice. With the precise location permission given the
  * location type comes along too, whatever the info ring: without it Android gives a service in the background no location with the phone's
- * screen off, and an empty Wi-Fi list (the dash's network cannot be seen in it while REau is behind another app). If Android
+ * screen off, and an empty Wi-Fi list (the dash's network cannot be seen in it while Undos is behind another app). If Android
  * refuses a type, the ones without it are tried next, down to the connected device alone, as before: the extras are lost, never the projection.
  */
 object ForegroundTypes {

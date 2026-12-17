@@ -9,7 +9,7 @@ class FirstOfProcess {
     fun take(): Boolean = taken.compareAndSet(false, true)
 
     companion object {
-        /** The first projection of this REau process (the quick restart rule of [HandshakeStreak] is for it only). */
+        /** The first projection of this Undos process (the quick restart rule of [HandshakeStreak] is for it only). */
         val projection = FirstOfProcess()
     }
 }

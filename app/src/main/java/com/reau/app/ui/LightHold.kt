@@ -12,7 +12,7 @@ import com.reau.app.service.ScreenLock
 import com.reau.app.service.ScreenLockLog
 
 /**
- * The light sensor of REau's lock mode (0.4.1): heard only while the lock screen is in front, for the pocket's plan B ([com.reau.app.service.PocketDark]). Each reading
+ * The light sensor of Undos's lock mode (0.4.1): heard only while the lock screen is in front, for the pocket's plan B ([com.reau.app.service.PocketDark]). Each reading
  * goes to [onLux]; the sensor is described once at each registration ([ScreenLockLog.sensorInfoLine]), so every rider's log says what sensor his phone has. A phone
  * with no light sensor, or one that will not register, is a line in the log and nothing else: the plan B then never goes in. Main thread; never throws.
  */

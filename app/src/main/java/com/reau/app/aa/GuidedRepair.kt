@@ -3,7 +3,7 @@ package com.reau.app.aa
 /**
  * When the rider is asked to repair Android Auto by hand. After a change of the USB its head unit server can accept the connection and answer nothing
  * until it is stopped and started in its own menu (28/11/2026: four times in one ride, cured four times by the rider tapping "Stop head unit server" and
- * "Start head unit server"; opening Android Auto's settings by itself cured none of two). REau has no way to do that for him (no root, no accessibility),
+ * "Start head unit server"; opening Android Auto's settings by itself cured none of two). Undos has no way to do that for him (no root, no accessibility),
  * so after [threshold] negotiations in a row that Android Auto never answered and that follow a USB change ([UsbOrigin]) it says exactly that, on the
  * notification and on the screens, and the tap opens Android Auto's settings.
  *

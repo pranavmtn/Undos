@@ -209,7 +209,7 @@ internal class AapControlService(private val aapTransport: AapTransport, private
                 message.parse(Control.PingRequest.newBuilder()).build() // parsed only to validate the payload
                 return pingRequest(message.channel)
             }
-            // The answer to REau's own ping (AapTransport.pinger); arriving is all it has to do.
+            // The answer to Undos's own ping (AapTransport.pinger); arriving is all it has to do.
             Control.ControlMsgType.MESSAGE_PING_RESPONSE_VALUE -> return 0
             Control.ControlMsgType.MESSAGE_NAV_FOCUS_REQUEST_VALUE -> {
                 val navigationFocusRequest = message.parse(Control.NavFocusRequestNotification.newBuilder()).build()
@@ -358,7 +358,7 @@ internal class AapControlGateway(
 
     private fun channelOpenRequest(channel: Int): Int {
         AaLog.i("Channel Open Request on chan %d %s", channel, Channel.name(channel))
-        // Only a channel the service discovery response announced in this session opens: Android Auto may not take a sound sink REau left out of it.
+        // Only a channel the service discovery response announced in this session opens: Android Auto may not take a sound sink Undos left out of it.
         val status = ChannelOpen.status(channel, announced)
         aapTransport.send(
             AapMessage(

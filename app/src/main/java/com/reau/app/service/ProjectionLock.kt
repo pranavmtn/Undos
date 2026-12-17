@@ -12,7 +12,7 @@ import java.net.ServerSocket
 import java.net.Socket
 
 /**
- * "One projection at a time" between two REau apps installed on the same phone (the published one, `com.reau.app`, and the Dev build beside it,
+ * "One projection at a time" between two Undos apps installed on the same phone (the published one, `com.reau.app`, and the Dev build beside it,
  * `com.reau.app.dev`). Both want the same things: the dash's Wi-Fi, its UDP ports and Android Auto's head unit server, and a second one that joins
  * the dash's network while the first projects takes it from the first. So a projection holds this lock from the moment it prepares until it is released,
  * and the other app, finding it held, refuses to start and says why (the rider's problem text), before it touches the Wi-Fi, the dash or Android Auto.
@@ -21,12 +21,12 @@ import java.net.Socket
  * socket only, whichever app owns it, so the second bind fails at once with a [BindException]. And it cannot go stale: the kernel closes the socket when its process
  * ends, however it ends (a force stop, the system's kill, a crash), so a dead projection never leaves the other app locked out. Only a refusal for "address already in use"
  * ([isAddressInUse]) can mean "the other one holds it": any other failure to open it says nothing about the other app (on Android the same [BindException] also carries
- * EADDRNOTAVAIL, EPERM and EACCES, and a phone that refuses the loopback bind is not a phone with another REau projecting), and the projection goes on as it always did
+ * EADDRNOTAVAIL, EPERM and EACCES, and a phone that refuses the loopback bind is not a phone with another Undos projecting), and the projection goes on as it always did
  * ([Outcome.UNAVAILABLE]): the lock is there to avoid a clash, never to stop the rider.
  *
- * A port in use is not yet proof of the other REau: any other app that listens on that port (on the loopback or on every address) would make both REau apps refuse for good
+ * A port in use is not yet proof of the other Undos: any other app that listens on that port (on the loopback or on every address) would make both Undos apps refuse for good
  * with a text that blames a projection that does not exist. So the holder answers: a thread of its own accepts the connections and writes one short line, [TOKEN], and
- * closes; the one that lost the bind connects, reads it with a short timeout ([PROBE_TIMEOUT_MS]) and only with the token says "the other REau is projecting"
+ * closes; the one that lost the bind connects, reads it with a short timeout ([PROBE_TIMEOUT_MS]) and only with the token says "the other Undos is projecting"
  * ([Outcome.OTHER_HOLDS]). No token (a silent socket, garbage, a refused connection, a timeout) is [Outcome.UNAVAILABLE]: the projection goes on without the lock and the log says so.
  * The server closes with the lock, so the accepting thread ends with it and the port is free for the same process to take again at once.
  *
@@ -37,7 +37,7 @@ import java.net.Socket
  * lock, so it is not kept out by it, nor does it keep this one out.
  */
 class ProjectionLock(
-    /** Whether whoever holds the port answers with the [TOKEN] (it is the other REau). Asked only after a bind refused for "address in use", off the main thread: it may wait up to [PROBE_DEADLINE_MS] in all. */
+    /** Whether whoever holds the port answers with the [TOKEN] (it is the other Undos). Asked only after a bind refused for "address in use", off the main thread: it may wait up to [PROBE_DEADLINE_MS] in all. */
     private val probe: () -> Boolean = { probeLoopback(PORT) },
     private val open: () -> Closeable = { openLoopback(PORT) },
 ) {
@@ -49,10 +49,10 @@ class ProjectionLock(
         /** This app already held it (a start right after a stop, in the same process) and keeps it for this start: the projection may go on. */
         KEPT,
 
-        /** Another app holds it, and answered with the token: the other REau is projecting. */
+        /** Another app holds it, and answered with the token: the other Undos is projecting. */
         OTHER_HOLDS,
 
-        /** The lock could not be opened for a reason that is not "the other REau holds it" (an error, or a port held by something that is not REau): the projection goes on without it. */
+        /** The lock could not be opened for a reason that is not "the other Undos holds it" (an error, or a port held by something that is not Undos): the projection goes on without it. */
         UNAVAILABLE,
     }
 
@@ -67,13 +67,13 @@ class ProjectionLock(
     fun acquire(owner: Any): Outcome = openOrKeep(owner) ?: whoHolds(owner)
 
     /**
-     * The port is in use: the holder's token says it is the other REau. Without it the one that held the port may simply have let go between the refused bind and the probe (the
-     * probe found nothing to connect to), so the bind is tried once more before concluding that something that is not REau has the port.
+     * The port is in use: the holder's token says it is the other Undos. Without it the one that held the port may simply have let go between the refused bind and the probe (the
+     * probe found nothing to connect to), so the bind is tried once more before concluding that something that is not Undos has the port.
      */
     private fun whoHolds(owner: Any): Outcome {
         if (probe()) return Outcome.OTHER_HOLDS
         return openOrKeep(owner) ?: Outcome.UNAVAILABLE.also {
-            lastError = IOException("the lock's port is in use by something that is not a REau app (it did not answer with the token)")
+            lastError = IOException("the lock's port is in use by something that is not a Undos app (it did not answer with the token)")
         }
     }
 
@@ -134,7 +134,7 @@ class ProjectionLock(
 
     companion object {
         /**
-         * The port, the same in every REau package. Below the range Android gives to outgoing connections (32768 and up), so a socket of another app
+         * The port, the same in every Undos package. Below the range Android gives to outgoing connections (32768 and up), so a socket of another app
          * never holds it by chance, and away from the ports of the dash (2000, 2002, 5000) and of Android Auto (5277).
          */
         const val PORT = 24_577
@@ -194,7 +194,7 @@ class ProjectionLock(
          * Whether what holds [port] on the loopback answers with the [TOKEN] and a newline as its first line, all within [PROBE_DEADLINE_MS] from the start of the connect (the connect itself
          * waits at most [PROBE_TIMEOUT_MS]): the time is one for the whole probe, not one for each read, so a stranger that drips a byte every few hundred milliseconds does not stretch it. The
          * reading stops at the newline (it does not wait for the holder to close the connection, which a slow but legitimate holder may take its time to do) or at [PROBE_MAX_BYTES]: a stranger
-         * that floods the connection is stopped there, and one whose first line is anything but those six bytes is not the other REau. The answer may come in pieces. Any error is "no".
+         * that floods the connection is stopped there, and one whose first line is anything but those six bytes is not the other Undos. The answer may come in pieces. Any error is "no".
          */
         internal fun probeLoopback(port: Int): Boolean = try {
             Socket().use { socket ->

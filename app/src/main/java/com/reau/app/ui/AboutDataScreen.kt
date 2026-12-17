@@ -37,7 +37,7 @@ import com.reau.app.ui.components.SupportButton
 import com.reau.app.ui.components.hairline
 
 /**
- * "O REau e os seus dados": what REau is and does with the rider's data, the text written in answer to whether its
+ * "O Undos e os seus dados": what Undos is and does with the rider's data, the text written in answer to whether its
  * privacy claim was true, checked against the code. Three lines first, then the parts folded but the first, every
  * text whole and short.
  */

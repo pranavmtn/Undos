@@ -50,7 +50,7 @@ fun CompactStepper(value: String, tag: String, onMinus: () -> Unit, onPlus: () -
 }
 
 /**
- * The fit's fine and coarse counter (REau's own): [label] with its [hint] at the right, then −[bigStep], −[step], the
+ * The fit's fine and coarse counter (Undos's own): [label] with its [hint] at the right, then −[bigStep], −[step], the
  * value in mono, +[step], +[bigStep]; every press stays inside [range]. Tags as the old counters:
  * `<tag>_minus<bigStep>`, `<tag>_minus`, `<tag>_value`, `<tag>_plus`, `<tag>_plus<bigStep>`; an [info] puts the (i) beside the
  * label (`<tag>_info`).

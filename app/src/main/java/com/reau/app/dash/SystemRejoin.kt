@@ -1,14 +1,14 @@
 package com.reau.app.dash
 
-// Ride log of 28/11/2026, 18:55:57 to 18:56:31 (the "fall 3"): REau's request for the dash's Wi-Fi (#3) was answered at 18:56:01 by a network that
+// Ride log of 28/11/2026, 18:55:57 to 18:56:31 (the "fall 3"): Undos's request for the dash's Wi-Fi (#3) was answered at 18:56:01 by a network that
 // the phone had joined by itself (the auto-join suggestion beat the request by a second), and 24 s later Android dropped that very network and
-// joined the dash again, as another network (475 to 476): the session was redone, 5.1 s without the picture. No call of REau's was in between.
+// joined the dash again, as another network (475 to 476): the session was redone, 5.1 s without the picture. No call of Undos's was in between.
 //
 // The cause, from the AOSP (android14-release, WifiNetworkFactory): a request with a WifiNetworkSpecifier is "active" in the factory from the
 // request until the factory's OWN connection succeeds (setupForConnectedRequest). The phone's join is not the factory's, so the request stays active,
 // the factory keeps scanning for it every 10 s (startPeriodicScans, scheduleNextPeriodicScan) with the dialog already approved (mSkipUserDialogue),
 // and the first scan result that holds the dash goes to handleScanResults, which "bypasses the user dialog" and connects: it removes the config
-// the phone joined with, adds its own (the "Credential changed" line) and connects again. Nothing in REau asked for that.
+// the phone joined with, adds its own (the "Credential changed" line) and connects again. Nothing in Undos asked for that.
 //
 // What cannot be done: letting the request go while the network is the request's own (releaseNetworkFor on a connected request tears the network
 // down), and putting another request out (needNetworkFor starts over from the cached scan, which holds the dash, and connects at once). What can:
@@ -18,7 +18,7 @@ package com.reau.app.dash
 
 /** What the entry (the "network id" of the phone's Wi-Fi settings) a join used says of who joined. */
 internal enum class ConfigAge {
-    /** The entry is older than a join REau already saw (its id is not above the highest seen): the phone joined by itself, the factory makes new entries. */
+    /** The entry is older than a join Undos already saw (its id is not above the highest seen): the phone joined by itself, the factory makes new entries. */
     PRE_EXISTING,
 
     /** The first join seen, or one with an entry newer than any seen: the factory's own, as far as this can tell (nothing is done for it). */
@@ -56,8 +56,8 @@ internal class JoinedConfigIds {
 /** The rules of the system's own re-join of the dash's Wi-Fi, and the lines of the ride log that tell it; pure, so the JVM tests cover them. */
 internal object SystemRejoin {
     /**
-     * The network came back this soon after it went and Android had done it by itself. Shorter than the pause of REau's own reconnection
-     * ([RECONNECT_DELAY], 4 s), so a network that came after REau's request is never taken for it.
+     * The network came back this soon after it went and Android had done it by itself. Shorter than the pause of Undos's own reconnection
+     * ([RECONNECT_DELAY], 4 s), so a network that came after Undos's request is never taken for it.
      */
     const val WINDOW_MS = 3_000L
 
@@ -69,8 +69,8 @@ internal object SystemRejoin {
 
     /**
      * Whether a network that came is the system re-joining by itself: it is another network than the one that went ([Loss.network], [now]), the same
-     * request is the one out (no request of REau's was filed since the loss: [Loss.request] is [requestNow]) and it came within [WINDOW_MS] of the loss.
-     * A network lost for real, which REau asks for again, gets a new request and comes later: not this.
+     * request is the one out (no request of Undos's was filed since the loss: [Loss.request] is [requestNow]) and it came within [WINDOW_MS] of the loss.
+     * A network lost for real, which Undos asks for again, gets a new request and comes later: not this.
      */
     fun detected(loss: Loss?, nowMs: Long, requestNow: Int, now: Any?): Boolean =
         loss != null && loss.atMs > 0L && loss.network != null && now != null && loss.network != now &&
@@ -79,7 +79,7 @@ internal object SystemRejoin {
     /** The line for a re-join that happened. */
     fun detectedLine(loss: Loss, nowMs: Long, now: Any?): String =
         "the dash's Wi-Fi came back as network $now ${nowMs - loss.atMs} ms after network ${loss.network} went, under request #${loss.request} and with no " +
-            "request of REau's in between: Android joined it again by itself (the request handler of the system, which still held that request open)"
+            "request of Undos's in between: Android joined it again by itself (the request handler of the system, which still held that request open)"
 
     /** Whether the answer to the request is to be kept by a watcher instead of the request: only when the entry proves the phone joined by itself. */
     fun keepByWatcher(age: ConfigAge): Boolean = age == ConfigAge.PRE_EXISTING

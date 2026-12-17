@@ -14,7 +14,7 @@ import androidx.core.net.toUri
 import com.reau.app.data.RideDiagnostics
 
 /**
- * Battery saver and REau's exemption from battery optimization, for the main screen's cards: read at each return to the
+ * Battery saver and Undos's exemption from battery optimization, for the main screen's cards: read at each return to the
  * screen, and again whenever battery saver is switched (the system's notice, while the screen is shown).
  */
 object BatteryWatch {
@@ -40,12 +40,12 @@ object BatteryWatch {
     }
 
     /**
-     * Android's own dialog to leave REau out of battery optimization. A projection app that must keep the dash's video
-     * going with the screen off is the use this exemption is for; REau is not on the Play Store.
+     * Android's own dialog to leave Undos out of battery optimization. A projection app that must keep the dash's video
+     * going with the screen off is the use this exemption is for; Undos is not on the Play Store.
      */
     @SuppressLint("BatteryLife")
     fun askExemption(context: Context) {
-        RideDiagnostics.log("ui", "the rider asked to leave REau out of battery optimization")
+        RideDiagnostics.log("ui", "the rider asked to leave Undos out of battery optimization")
         val ask = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:${context.packageName}".toUri())
         if (runCatching { context.startActivity(ask) }.isFailure) {
             runCatching { context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }

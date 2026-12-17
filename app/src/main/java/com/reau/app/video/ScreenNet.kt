@@ -6,7 +6,7 @@ import kotlin.math.tanh
 
 /**
  * Which Android Auto screen is open (the map, the app launcher, Spotify, or another app), from the tiny 64x40 copy of the picture that the compositor takes,
- * the only way REau has of knowing it. A hand-written, dependency-free little neural net (stdlib only): 8x5 blocks, 132 inputs, 1 hidden layer of 24 tanh units, 4 outputs, 3292 weights.
+ * the only way Undos has of knowing it. A hand-written, dependency-free little neural net (stdlib only): 8x5 blocks, 132 inputs, 1 hidden layer of 24 tanh units, 4 outputs, 3292 weights.
  * Cost per call: about 3264 multiply-adds (the 64x40 pass over the pixels is the bulk), about 20 us on a desktop JVM, an estimated 0.15 to 0.3 ms on a 32-bit phone (not measured there); no allocation in [classify] with a given [Result].
  *
  * What it does, step by step (every number below is a constant of the trained model, see the tables at the end of the file):

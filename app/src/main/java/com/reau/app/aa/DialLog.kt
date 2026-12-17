@@ -7,7 +7,7 @@ package com.reau.app.aa
  */
 internal object DialLog {
     /** What the phrase "after the USB changed" says when it did not change: [sinceUsbMs] null. */
-    private fun sinceUsb(sinceUsbMs: Long?) = if (sinceUsbMs == null) "no USB change since REau began" else "$sinceUsbMs ms after the USB last changed"
+    private fun sinceUsb(sinceUsbMs: Long?) = if (sinceUsbMs == null) "no USB change since Undos began" else "$sinceUsbMs ms after the USB last changed"
 
     /** A dial of the server was accepted: number [dial] of this link, [waitedMs] of waiting for the USB just before it, [quietMs] with no socket open since the last one. */
     fun accepted(dial: Int, sinceUsbMs: Long?, waitedMs: Long, quietMs: Long?) =

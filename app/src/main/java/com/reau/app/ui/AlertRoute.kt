@@ -8,11 +8,11 @@ import com.reau.app.service.AlertChannelState.Level
  * With the whole app blocked, the page of the alert channel turns nothing on (the owner pressed it fifteen times on a clean install): on Android 13+
  * that is the notification permission, and the card asks for it with Android's own window; when Android will not show the window any more (denied for
  * good), it opens the page of the app's notifications. The channel's page is only for a channel that is blocked or muted inside an app that is allowed.
- * And on a clean install the card does not show before REau has asked for the permission (Ligar asks it): no one has refused anything yet.
+ * And on a clean install the card does not show before Undos has asked for the permission (Ligar asks it): no one has refused anything yet.
  */
 object AlertRoute {
     enum class Route {
-        /** No card: the alerts would be heard, or REau has not asked for the permission yet. */
+        /** No card: the alerts would be heard, or Undos has not asked for the permission yet. */
         NONE,
 
         /** The card's button asks for the notification permission (Android's window "Permitir notificações?"). */
@@ -35,7 +35,7 @@ object AlertRoute {
     internal const val WINDOW_MIN_MS = 400L
 
     /**
-     * [level]: what [com.reau.app.service.AlertChannelState] read. [appEnabled]: Android lets the app notify at all. [asked]: REau already asked for
+     * [level]: what [com.reau.app.service.AlertChannelState] read. [appEnabled]: Android lets the app notify at all. [asked]: Undos already asked for
      * the permission, or it is granted ([com.reau.app.settings.SettingsStore.notificationsAsked]). [canShowWindow]: Android would still show its
      * window (`shouldShowRequestPermissionRationale`, true after one refusal). [sdk]: the Android version.
      */

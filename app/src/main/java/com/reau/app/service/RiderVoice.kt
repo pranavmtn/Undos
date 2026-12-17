@@ -19,7 +19,7 @@ enum class VoiceCue {
     WIFI_OFF,
 
     /**
-     * REau came back by itself after the phone's system ended it ([ProjectionResume]). 26/11/2026 (A8 of the Xiaomi and realme plan): a dead app says nothing, and with the phone in a
+     * Undos came back by itself after the phone's system ended it ([ProjectionResume]). 26/11/2026 (A8 of the Xiaomi and realme plan): a dead app says nothing, and with the phone in a
      * pocket the rider hears nothing either way, so the one thing worth a phrase is that the projection is up again.
      */
     APP_BACK,

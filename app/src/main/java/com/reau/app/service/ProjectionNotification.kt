@@ -267,7 +267,7 @@ object ProjectionNotification {
      * only turning the bike's ignition off and on clears (01/11/2026: 3 min 54 s with the picture gone and the rest of the dash working).
      * Sound and vibration, because the phone's screen is off. [clearDashStuck] takes it away when the dash is back.
      * The words say to turn the ignition off, WAIT ABOUT 20 SECONDS and turn it on (owner's field test of 26/11/2026): a quick off and on leaves the dash on the same
-     * channel, still refusing; the slow one makes it start from zero on another channel, and REau joins it in 1.4 s.
+     * channel, still refusing; the slow one makes it start from zero on another channel, and Undos joins it in 1.4 s.
      */
     fun showDashStuck(context: Context) {
         createAlertChannel(context)
@@ -291,7 +291,7 @@ object ProjectionNotification {
 
     /**
      * Told once per run of refusals ([BindRefusals.TELL_AT] in a row), in the alert channel: Android keeps refusing the dash's network (a VPN, a
-     * "smart" switch to mobile data, a network set aside), and REau alone cannot clear that. [clearBindRefused] takes it away when a bind works.
+     * "smart" switch to mobile data, a network set aside), and Undos alone cannot clear that. [clearBindRefused] takes it away when a bind works.
      */
     fun showBindRefused(context: Context) {
         createAlertChannel(context)
@@ -376,11 +376,11 @@ object ProjectionNotification {
 
     /**
      * Told once for an episode in which another app holds the dash's port (UDP 2002; the tries 2 to 30 s apart say nothing more): in the alert channel,
-     * since the rider cannot see the screen while riding. [clearDashTaken] takes it away when REau connects or the projection ends.
+     * since the rider cannot see the screen while riding. [clearDashTaken] takes it away when Undos connects or the projection ends.
      */
     fun showDashTaken(context: Context) = showAlert(context, ID_DASH_TAKEN, R.string.notif_title_dash_taken, R.string.notif_text_dash_taken_alert)
 
-    /** REau connected (or the projection is off): the notice of [showDashTaken] goes. */
+    /** Undos connected (or the projection is off): the notice of [showDashTaken] goes. */
     fun clearDashTaken(context: Context) {
         context.getSystemService(NotificationManager::class.java).cancel(ID_DASH_TAKEN)
     }
@@ -403,7 +403,7 @@ object ProjectionNotification {
 
     /**
      * Told once per trip when the phone's battery is at [pct] percent with no charger ([BatteryLowWatch]), in the alert channel so it is heard with the
-     * screen off in a pocket (the ride of 25/11/2026 went from 12 % to 4 % in 2 minutes and the phone shut REau down). Nothing is posted when the rider has
+     * screen off in a pocket (the ride of 25/11/2026 went from 12 % to 4 % in 2 minutes and the phone shut Undos down). Nothing is posted when the rider has
      * the app's notifications off (Android 13 and later: no POST_NOTIFICATIONS); the answer says whether it was posted, for the ride log. It stays while the
      * projection runs (a resume after a death by the system keeps it, and does not post it again); [clearBatteryLow] takes it away when the projection ends, so a
      * notice about a ride that is over (and a phone that may be charging by now) is not left in the bar (26/11/2026).

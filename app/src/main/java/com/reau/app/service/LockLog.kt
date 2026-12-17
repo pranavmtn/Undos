@@ -4,7 +4,7 @@ import com.reau.app.data.RideDiagnostics
 import java.util.Locale
 
 /**
- * The ride log's lines about the phone's real state while REau holds the screen (0.3.99 test build), with no Android in it: is the phone LOCKED (the lock screen, the PIN), what the
+ * The ride log's lines about the phone's real state while Undos holds the screen (0.3.99 test build), with no Android in it: is the phone LOCKED (the lock screen, the PIN), what the
  * display and the sensor are doing, and a snapshot of everything once a minute. They answer one question for the pilots: did the phone lock on its own in the pocket? Every line says
  * states, numbers and times only, no personal data. They are under the tag [TAG] (`[screen-watch]`), written by [ScreenTrace] (which decides what is a change) and fed by
  * [ScreenWatch] (which reads Android), from whoever listens already: [ScreenKeeper]'s receiver, display listener and 5 s tick, the lock mode's own listener and receiver, and the
@@ -33,7 +33,7 @@ internal object LockLog {
     /**
      * What the phone says at one instant; a part Android would not say is null. [displayState] is `Display.state` of the default display, [interactive] `PowerManager.isInteractive`,
      * [keyguardLocked] `KeyguardManager.isKeyguardLocked`, [secure] `isDeviceSecure` (a PIN, pattern or password is set), [near] the proximity sensor (null: not known, it is read only
-     * while the lock mode holds the proximity lock) and [lockOn] whether REau's lock mode is on.
+     * while the lock mode holds the proximity lock) and [lockOn] whether Undos's lock mode is on.
      */
     data class Reading(
         val displayState: Int?,

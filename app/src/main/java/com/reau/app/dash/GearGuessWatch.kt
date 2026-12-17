@@ -1,7 +1,7 @@
 package com.reau.app.dash
 
 /**
- * The dash's telemetry field `09 08` (one byte), told in the ride log only when it changes: it changes nothing REau does. Its meaning is a
+ * The dash's telemetry field `09 08` (one byte), told in the ride log only when it changes: it changes nothing Undos does. Its meaning is a
  * guess from the ride logs of 956 readings (the study of 22/11/2026): [GEAR_GUESS_ON] in every reading at 60 km/h or more, [GEAR_GUESS_OFF] in
  * 95 % of the readings with the engine stopped and in 49 of 56 starts, the first [GEAR_GUESS_ON] coming 3 to 406 s after the start. It would be
  * "in gear" against "neutral or clutch pulled", but nothing proves it, which is why the lines say "?" and the constants say "guess". The log

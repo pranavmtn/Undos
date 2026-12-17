@@ -1,7 +1,7 @@
 package com.reau.app.data
 
 /**
- * The system's signs that memory is short (`onTrimMemory`, `onLowMemory`), for the ride log (plan 35, a report of 25/11/2026: Android closed REau for low memory at
+ * The system's signs that memory is short (`onTrimMemory`, `onLowMemory`), for the ride log (plan 35, a report of 25/11/2026: Android closed Undos for low memory at
  * 16:10:18 and 16:10:55 and the log had not a line about it before, so nobody could say whether the system had warned). Each sign is written with the name of its level
  * and makes the projection look at the phone at once ([attach]: the `device …` line of the same function that writes the 30 s ones). A sign that says the app should
  * let go of memory ([isPressure]: running low, running critical, complete, and `onLowMemory`) also makes the looks of the projection write a line at every look

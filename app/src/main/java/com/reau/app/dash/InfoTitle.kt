@@ -16,12 +16,12 @@ class TitleSource(val entries: List<TitleEntry>, val carousel: Boolean, val peri
  * "Informações no título" (P31 Título): the info ring's pages written in the title of the dash's gold band (the first field of the route card,
  * [DashSession]) instead of drawn as a ring on the video: one or the other, never both.
  *
- * The title turns between its base (the street while guiding, "REau" otherwise) and the pages, one at a time: base, a page, base, the next
+ * The title turns between its base (the street while guiding, "Undos" otherwise) and the pages, one at a time: base, a page, base, the next
  * page. Which pages, and in what order of urgency, is the ring's own rule ([InfoRingRotation]: with danger pages, five turns of them and one of
  * the next of the others, over and over; with the carousel off, the most urgent of each). Here a turn of the rule is a turn of information: each
  * time a page is said counts as one of the cycle, with a route or without one.
  *
- * With no route the base is "REau" and each side stays for [TitleSource.periodMs], the ring's time as the rider set it. While guiding the
+ * With no route the base is "Undos" and each side stays for [TitleSource.periodMs], the ring's time as the rider set it. While guiding the
  * street is what the rider needs, so it stays much longer, whatever the ring's time: [ROUTE_STREET_MS] of street, then [ROUTE_PAGE_MS] of a
  * page, then the street again (with the carousel off, the one page enters the same way). Two more rules, guiding only:
  *  - nearer than [NEAR_METERS] to the next maneuver the title is the street only, whatever the pages are, danger ones included: a rider about
@@ -94,7 +94,7 @@ class InfoTitle(
     }
 
     /**
-     * The page the title says now, or null when it is the base's turn (the street, or "REau": the caller's own title). [metersToManeuver] is the
+     * The page the title says now, or null when it is the base's turn (the street, or "Undos": the caller's own title). [metersToManeuver] is the
      * distance to the next maneuver while guiding, null with no route. [shown] is the rider's joystick switch for the info (the ring's button):
      * hidden, the pages are away. Off, always null: the title is exactly what it always was.
      */
@@ -116,7 +116,7 @@ class InfoTitle(
         val now = nowMs()
         val turn = rotation.turn(entries.map { it.page }, now, src.carousel)
         val kinds = turn?.restartKinds
-        // A new set of pages starts again from the base (the street or REau); the first set seen keeps the clock of the option coming on.
+        // A new set of pages starts again from the base (the street or Undos); the first set seen keeps the clock of the option coming on.
         if (seenKinds != null && kinds != seenKinds) {
             restartClock(maxOf(now, anchorMs))
             restartCycle()

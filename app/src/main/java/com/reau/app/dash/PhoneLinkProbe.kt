@@ -11,7 +11,7 @@ import android.os.PowerManager
  * Reads the phone's Wi-Fi link to the dash for [LinkReport]. Needs no new permission (ACCESS_WIFI_STATE and
  * ACCESS_NETWORK_STATE are already in the manifest); the SSID is never read.
  *
- * The dash network's own [WifiInfo] comes first: it is the network REau asked for, and the one the dash's UDP goes
+ * The dash network's own [WifiInfo] comes first: it is the network Undos asked for, and the one the dash's UDP goes
  * over. When Android has no such snapshot yet, the phone's active Wi-Fi stands in, marked as not the dash network.
  */
 class PhoneLinkProbe(context: Context) {

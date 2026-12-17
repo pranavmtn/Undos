@@ -7,8 +7,8 @@ import com.reau.app.util.MainStallLog
 import com.reau.app.util.MonotonicClock
 
 /**
- * Tells the ride log (`[mainthread]` lines) when the app's main thread stops answering, while the projection runs: if Android later closes REau for an
- * ANR, the log says whether it was REau's main thread that was stuck, for how long and where (a report of 25/11/2026). A daemon thread of its own posts a
+ * Tells the ride log (`[mainthread]` lines) when the app's main thread stops answering, while the projection runs: if Android later closes Undos for an
+ * ANR, the log says whether it was Undos's main thread that was stuck, for how long and where (a report of 25/11/2026). A daemon thread of its own posts a
  * tiny task to the main thread once a second and looks twice a second at whether it came back; [MainStallLog] decides what to say. It never waits on the
  * main thread (only a volatile number is written by it), costs one `post` and a clock reading a second, and is nowhere near the video's path; a line can
  * never end the projection: every look and every line is inside a `runCatching`. The slow frames of the interface are [com.reau.app.util.FrameJank]'s,

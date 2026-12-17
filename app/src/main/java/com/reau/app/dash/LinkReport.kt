@@ -5,7 +5,7 @@ package com.reau.app.dash
  * the dash). Every field is null when
  * Android did not say (no signal reading, no link speed, ...). No SSID or BSSID: the log goes to the rider's e-mail.
  *
- * @property viaDashNetwork the reading is of the network REau asked for the dash; false when it had to fall back to
+ * @property viaDashNetwork the reading is of the network Undos asked for the dash; false when it had to fall back to
  *   the phone's active Wi-Fi (which may be another network).
  */
 data class LinkSample(

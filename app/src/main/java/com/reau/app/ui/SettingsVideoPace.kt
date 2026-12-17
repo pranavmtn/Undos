@@ -9,7 +9,7 @@ import com.reau.app.ui.components.Info
 import com.reau.app.ui.components.SegmentedRow
 
 /**
- * The video's pace (plan 32, 20/11/2026): REau (profile A at 6 fps, B at 3) or Original (4 and 2), as two segments, REau first (tags `video_pace`,
+ * The video's pace (plan 32, 20/11/2026): Undos (profile A at 6 fps, B at 3) or Original (4 and 2), as two segments, Undos first (tags `video_pace`,
  * `video_pace_REAU`, `video_pace_ORIGINAL`). A normal setting in a debug and in a release build, taken at once with the projection on.
  */
 @Composable

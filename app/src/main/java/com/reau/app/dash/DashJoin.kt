@@ -1,23 +1,23 @@
 package com.reau.app.dash
 
-/** Where the phone remembers which dash network the rider already let REau join (DashPairing keeps it). */
+/** Where the phone remembers which dash network the rider already let Undos join (DashPairing keeps it). */
 interface JoinMemory {
-    /** The name of the dash network last joined from REau; empty if it never was, or it was forgotten. */
+    /** The name of the dash network last joined from Undos; empty if it never was, or it was forgotten. */
     var joinedSsid: String
 }
 
 /**
- * The first time REau asks Android for the dash's network, Android stops to ask the rider ("Conectar ao dispositivo") and
+ * The first time Undos asks Android for the dash's network, Android stops to ask the rider ("Conectar ao dispositivo") and
  * waits for a tap; from then on the network is approved and the join is silent. The human tap has to fit inside the wait
- * of the request REau holds out, or Android shows "Algo deu errado" under the rider's finger and starts over. A real
- * session took minutes to get past that dialog with a 30 s wait. So a network never joined from REau gets a longer wait;
+ * of the request Undos holds out, or Android shows "Algo deu errado" under the rider's finger and starts over. A real
+ * session took minutes to get past that dialog with a 30 s wait. So a network never joined from Undos gets a longer wait;
  * every other request keeps the waits it always had.
  */
 object DashJoin {
     /**
      * How often the watches over the dash's Wi-Fi look at Android's list of networks for the dash ([DashWifiManager]'s watch over a request and
      * over a loss, and [com.reau.app.service.DashLinkUp]'s over the pause and the first approval): 0.5 s since 23/11/2026, from 2 s. The ride log of
-     * that night had the dash in the list 2.9 to 7.0 s before REau acted, 1 s of it the look falling late on the 2 s tick. Only the list the system
+     * that night had the dash in the list 2.9 to 7.0 s before Undos acted, 1 s of it the look falling late on the 2 s tick. Only the list the system
      * already has is read; a scan is never asked for (Android limits those and they cost battery), so the scan itself, 3 to 6 s, is the system's.
      * The rules that follow a look keep their own times (the 4 s between two refilings, the 2 s a request is left alone, the 6 s hold), so a
      * faster look does not make a faster loop of requests.
@@ -69,14 +69,14 @@ object DashJoin {
                 (it.timestampUs <= 0 || it.timestampUs > nowUs || nowUs - it.timestampUs <= SIGHTING_FRESH_MS * MICROS_PER_MILLI)
         }
 
-    /** How long a request has to try on its own before a sighting of the dash makes REau put it out again. */
+    /** How long a request has to try on its own before a sighting of the dash makes Undos put it out again. */
     const val REFILE_MIN_WAIT_MS = 2_000L
 
     /**
      * Whether a request still unanswered is to be put out again because the dash has just shown up in the scan. Observed in
      * the ride logs of 19/10/2026: a first request made while the bike was still waking up rode its whole 30 s with the dash
      * in the scan for the last 8 s, and the next one, put out 2 s after the first gave up, joined in 1.3 s. The system does
-     * not look again at what it already searched for, so REau asks again when the dash appears. Never for the first approval
+     * not look again at what it already searched for, so Undos asks again when the dash appears. Never for the first approval
      * of a network ([firstApproval]: the system's dialog is up or about to be, and a new request would start it over), nor
      * after a join this session ([everConnected]: those requests are short and re-asked anyway), nor when the dash was
      * already in the scan when the request went out ([seenAtRequest]: then it is the system's to answer).
@@ -185,7 +185,7 @@ object DashJoin {
 
     /**
      * Whether, after the dash's Wi-Fi was lost, to ask for it again because the dash showed up. Ride logs of 20/10/2026: the dash
-     * was back in the scan 10 s and 12 s before REau joined it, because the 4 s pause and the 10 s request ran their course.
+     * was back in the scan 10 s and 12 s before Undos joined it, because the 4 s pause and the 10 s request ran their course.
      * A sighting counts only when it is newer than the loss ([lostAtUs], microseconds since boot, as the scan's stamps) and than
      * the latest request (so a dash that request already saw is the system's to answer, and one sighting does not refile a request
      * every 4 s). [sightingStampUs] is the newest stamp of the dash in the scan; null for none, and for a scan that is empty (the

@@ -12,7 +12,7 @@ import java.util.TreeMap
  * after it came back (`dark=2/3m02s (max 1m08s)`, only when there were some; `streaming=` stops when the dash drops, so the hole shows in no
  * other number). [ProjectionSummary] holds the one of the running projection, for the parts that feed it.
  *
- * Since 11/11/2026 the line ends with what the rest of it could not say: `buttons unknown=N (0x31=2 0x20=1)`, the dash's button codes REau has no
+ * Since 11/11/2026 the line ends with what the rest of it could not say: `buttons unknown=N (0x31=2 0x20=1)`, the dash's button codes Undos has no
  * meaning for ([com.reau.app.aa.JoystickMap.knowsCode]); `maneuvers unknown=N (45=4)`, Android Auto's maneuver numbers with no glyph of their own
  * ([com.reau.app.dash.nav.AaManeuvers.knowsType]; counted when the number changes to one, not at each second it stays); and `no image=1m38s`, the
  * time the dash was left without the picture in all, from the last packet of the dash before each loss to the stream starting again
@@ -108,11 +108,11 @@ class RideSummary(private val windowMs: Long = WINDOW_MS) {
     /** A watchdog fired: the dash went silent, the decoder stalled… */
     fun watchdog(name: String) = synchronized(lock) { watchdogs.merge(name, 1, Int::plus) }
 
-    /** A button of the dash with a [code] that REau has no meaning for. */
+    /** A button of the dash with a [code] that Undos has no meaning for. */
     fun unknownButton(code: Int) = synchronized(lock) { unknownButtons.merge(code and BYTE, 1, Int::plus) }
 
     /**
-     * Android Auto's maneuver number [type] in [place] (0 the maneuver now, 1 the one after) was seen, [known] telling whether REau draws it.
+     * Android Auto's maneuver number [type] in [place] (0 the maneuver now, 1 the one after) was seen, [known] telling whether Undos draws it.
      * An unknown one counts once each time the number changes to it, not at every second it stays.
      */
     fun maneuver(place: Int, type: Int, known: Boolean) = synchronized(lock) {

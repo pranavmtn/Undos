@@ -12,9 +12,9 @@ import com.reau.app.util.MonotonicClock
  * end of the link calls [reset], so the next link starts with nothing held. On the link it ends when a NEW guidance starts, or when the rider presses the debug build's
  * recovery button ([release]).
  *
- * The guidance rule: it ends when a NEW guidance starts. If the exit came with Android Auto's guidance active, that guidance goes on after the dash's own exit (REau tells
+ * The guidance rule: it ends when a NEW guidance starts. If the exit came with Android Auto's guidance active, that guidance goes on after the dash's own exit (Undos tells
  * it nothing), so a guidance that never went inactive is the old one: the hold ends when it was inactive for at least [newGuidanceAfterMs] and then is
- * active again. A recalculation reaches REau as an inactive status for 1 to 7 s between two active ones ([com.reau.app.aa.NavGuidance.INACTIVE_BY_STATUS]),
+ * active again. A recalculation reaches Undos as an inactive status for 1 to 7 s between two active ones ([com.reau.app.aa.NavGuidance.INACTIVE_BY_STATUS]),
  * which is no new guidance: [newGuidanceAfterMs] is longer than that. If the exit came with NO guidance active, there is no old guidance to tell from a
  * new one: the FIRST active guidance after it ends the hold (a clock from the exit would be spent by a guidance that came sooner, and the card would stay held
  * for the whole ride).

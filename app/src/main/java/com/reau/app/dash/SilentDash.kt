@@ -107,7 +107,7 @@ class SilentDash(
 
 /**
  * The rider's notice that another app holds the dash's port (UDP 2002): told **once for an episode** (the first time the dash reads as taken,
- * not at each of the tries 2, 4, 8, 16 and 30 s apart that follow), and taken away when REau connects, or when the projection ends. The tries
+ * not at each of the tries 2, 4, 8, 16 and 30 s apart that follow), and taken away when Undos connects, or when the projection ends. The tries
  * and the link states are the machine's; this only keeps whether the rider has been told. Plain: the caller says what the dash's link is.
  */
 internal class TakenNotice {
@@ -116,7 +116,7 @@ internal class TakenNotice {
 
     private var told = false
 
-    /** The dash's link is now [taken] (another app holds the port) or [ready] (REau is connected); any other link leaves the notice as it is. */
+    /** The dash's link is now [taken] (another app holds the port) or [ready] (Undos is connected); any other link leaves the notice as it is. */
     @Synchronized
     fun link(taken: Boolean, ready: Boolean): Edge = when {
         taken && !told -> Edge.SHOW.also { told = true }

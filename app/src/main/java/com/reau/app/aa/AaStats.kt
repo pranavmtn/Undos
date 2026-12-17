@@ -71,7 +71,7 @@ class AaStats(private val nowMs: () -> Long = { android.os.SystemClock.elapsedRe
     /** A picture was given up: a piece went missing, a first piece had no start, it outgrew the buffer. */
     fun lost() = both { lost++ }
 
-    /** REau took video focus away or gave it back (a keyframe asked for is one of each). */
+    /** Undos took video focus away or gave it back (a keyframe asked for is one of each). */
     fun focus() = both { focus++ }
 
     /**

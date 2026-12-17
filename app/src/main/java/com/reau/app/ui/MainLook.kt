@@ -82,7 +82,7 @@ object MainLook {
     }
 
     /**
-     * [vpn]: REau's own traffic goes into a VPN, which keeps it off the bike's Wi-Fi. [locationOff]: Android's Location switch is off although REau has the permission ([LocationSwitch]).
+     * [vpn]: Undos's own traffic goes into a VPN, which keeps it off the bike's Wi-Fi. [locationOff]: Android's Location switch is off although Undos has the permission ([LocationSwitch]).
      * [wifiRadioOff]: the phone's Wi-Fi radio is off; it shows with the projection stopped or preparing, and running too unless the dash is ready or the network server is on ([Projection.wifiOffAlarm] decides the rest).
      */
     fun warnings(
@@ -117,12 +117,12 @@ object MainLook {
         Warning.ALERTS_BLOCKED.takeIf { level == com.reau.app.service.AlertChannelState.Level.BLOCKED },
     )
 
-    /** The card that the system closed REau during the last ride, until the rider dismisses it ([com.reau.app.data.SystemClosedRide]); after the others, as it is about the past. */
+    /** The card that the system closed Undos during the last ride, until the rider dismisses it ([com.reau.app.data.SystemClosedRide]); after the others, as it is about the past. */
     fun systemClosedWarnings(pending: Boolean): List<Warning> = listOfNotNull(Warning.SYSTEM_CLOSED.takeIf { pending })
 
     /**
      * The one notice before the first ride on a Xiaomi or realme phone ([com.reau.app.data.KeepAliveNotice]), last of all. Not while the card of the system having
-     * closed REau is up (26/11/2026): that card leads to the same page, and two cards for one subject are one too many.
+     * closed Undos is up (26/11/2026): that card leads to the same page, and two cards for one subject are one too many.
      */
     fun keepAliveWarnings(due: Boolean, systemClosedPending: Boolean): List<Warning> =
         listOfNotNull(Warning.KEEP_ALIVE_ADVICE.takeIf { due && !systemClosedPending })

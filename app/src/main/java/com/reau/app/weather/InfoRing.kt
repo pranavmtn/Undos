@@ -1,4 +1,4 @@
-// The dash's info ring: what it says and when. Pure logic over the forecast REau already keeps ([WeatherKeeper]); the drawing is
+// The dash's info ring: what it says and when. Pure logic over the forecast Undos already keeps ([WeatherKeeper]); the drawing is
 // [com.reau.app.video.InfoRingInk], the place on the frame [com.reau.app.video.InfoRingSpot].
 package com.reau.app.weather
 

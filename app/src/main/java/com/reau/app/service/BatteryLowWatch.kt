@@ -2,7 +2,7 @@ package com.reau.app.service
 
 /**
  * When the rider is told the phone's battery is nearly out (plan 35, step E, 26/11/2026). Ride of 25/11/2026: the phone went from 12 % to 4 % in about
- * 2 minutes at 3.0 V with the projection on and the bike not charging it, and the system closed REau twice. Nothing in the app said the phone was about
+ * 2 minutes at 3.0 V with the projection on and the bike not charging it, and the system closed Undos twice. Nothing in the app said the phone was about
  * to die; the rider found out when the picture went.
  *
  * Two decisions, pure, from the same looks (every 5 s: the battery percentage and the charging state).

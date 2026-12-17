@@ -26,9 +26,9 @@ data class DeviceState(
     val interactive: Boolean?,
     val dozing: Boolean?,
     val powerSave: Boolean?,
-    /** Whether REau is exempt from the battery optimization. */
+    /** Whether Undos is exempt from the battery optimization. */
     val batteryExempt: Boolean?,
-    /** The bike's Wi-Fi while REau holds it, or null. */
+    /** The bike's Wi-Fi while Undos holds it, or null. */
     val bikeWifi: BikeWifi?,
     /** The phone's default network, the one Waze gets its data through. */
     val data: Data,
@@ -37,7 +37,7 @@ data class DeviceState(
     val currentMa: Int? = null,
     /** The battery's charge counter in mAh; null when it could not be read or the phone has none. */
     val chargeMah: Int? = null,
-    /** REau's CPU use since the look before, in percent of ONE core (it can pass 100); null on the first look. */
+    /** Undos's CPU use since the look before, in percent of ONE core (it can pass 100); null on the first look. */
     val cpuPct: Int? = null,
     /** The free memory below which Android calls the phone low on memory (`ActivityManager.MemoryInfo.threshold`), in MB; null when it could not be read. */
     val lowMemoryAtMb: Int? = null,

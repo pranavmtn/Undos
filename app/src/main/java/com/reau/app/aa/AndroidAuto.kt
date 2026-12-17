@@ -1,6 +1,6 @@
 // The way into Android Auto's settings follows open-headunit (AGPL-3.0), commit 93c065dd:
 // app/src/main/java/com/andrerinas/openheadunit/connection/self/SelfLauncherManager.kt, openAaSettings (the settings
-// activity's name and the fallback to the system's page of the app). The rest is written for REau.
+// activity's name and the fallback to the system's page of the app). The rest is written for Undos.
 package com.reau.app.aa
 
 import android.content.ActivityNotFoundException
@@ -26,7 +26,7 @@ object AndroidAuto {
 
     /**
      * Whether Android Auto [version] (as [installedVersion] gives it) is one that dials the head unit, 17.3 and older, which
-     * [AaCallsIn] asks to; 17.4 and newer is dialled by REau at its developer server. A version that is not there or cannot be
+     * [AaCallsIn] asks to; 17.4 and newer is dialled by Undos at its developer server. A version that is not there or cannot be
      * read is taken as a newer one.
      */
     fun dialsIn(version: String?): Boolean {
@@ -43,7 +43,7 @@ object AndroidAuto {
     /**
      * Opens Android Auto's settings, where the rider reaches the developer options and "Start head unit server".
      * If that screen cannot be opened, the system's page of the Android Auto app is opened instead, and [say] tells the ride log so
-     * ([planBLine]): the phone's Android Auto then has no settings screen of the name REau knows (an update renamed it?) or refuses it.
+     * ([planBLine]): the phone's Android Auto then has no settings screen of the name Undos knows (an update renamed it?) or refuses it.
      */
     fun openSettings(context: Context, start: (Intent) -> Unit = context::startActivity, say: (String) -> Unit = {}): Opened =
         open(start, say)
@@ -66,8 +66,8 @@ object AndroidAuto {
     fun settingsIntent(): Intent = Intent().setClassName(PACKAGE, SETTINGS_ACTIVITY).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     /**
-     * Whether REau takes the rider to Android Auto's settings by itself, so "Start head unit server" is one tap away: only while the server is off,
-     * only once for each projection, only with REau on screen (never pulled over another app) and only with Android Auto installed
+     * Whether Undos takes the rider to Android Auto's settings by itself, so "Start head unit server" is one tap away: only while the server is off,
+     * only once for each projection, only with Undos on screen (never pulled over another app) and only with Android Auto installed
      * (else the button leads to the store, which is not what a rider expects to be shown by itself).
      */
     fun opensSettingsByItself(

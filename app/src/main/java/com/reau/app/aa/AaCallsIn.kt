@@ -1,4 +1,4 @@
-// Written for REau. The technique (an explicit broadcast to Android Auto's WirelessStartupReceiver naming an address and
+// Written for Undos. The technique (an explicit broadcast to Android Auto's WirelessStartupReceiver naming an address and
 // a port, with Android Auto's own screen in front) was found by reading OpenCfMoto's AaSelfMode (AGPL-3.0) and tried on
 // Android Auto 17.3 on the emulator: the receiver is exported and enabled there, and Android Auto then dials the port.
 package com.reau.app.aa

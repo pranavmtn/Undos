@@ -14,7 +14,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * The phone's system closing REau in the middle of a ride: some makers' battery managers end a process that is running a foreground service, and the
+ * The phone's system closing Undos in the middle of a ride: some makers' battery managers end a process that is running a foreground service, and the
  * rider is left without the dash and does not know why. The next opening of the app reads how the process before it ended (`ApplicationExitInfo`,
  * [ExitHistory]); when it was the system's work, with the projection on, the main screen tells the rider once, until the rider dismisses it, and points to
  * the guide of what lowers the chance of it happening again ([com.reau.app.ui.KeepAliveGuide]). The decision is a pure rule over the exit's numbers; what is
@@ -30,7 +30,7 @@ object SystemClosedRide {
      */
     internal val BY_THE_SYSTEM = setOf(2, 3, 9, 10, 11, 12, 13, 14)
 
-    /** At most "foreground service": REau was projecting, not sitting cached in the background (the same line as [ExitReasons]). */
+    /** At most "foreground service": Undos was projecting, not sitting cached in the background (the same line as [ExitReasons]). */
     private const val PROJECTING_IMPORTANCE = 125
 
     /**
@@ -44,7 +44,7 @@ object SystemClosedRide {
     const val MAX_AGE_MS = 3 * 24 * 60 * 60_000L
 
     /**
-     * Whether an exit ([reason], [importance] and [description] as Android kept them, at [timestampMs]) is the system closing REau during a projection, seen at
+     * Whether an exit ([reason], [importance] and [description] as Android kept them, at [timestampMs]) is the system closing Undos during a projection, seen at
      * [nowMs]: a reason of [BY_THE_SYSTEM], an importance of a foreground service or better, a description that does not say the rider removed the app from the
      * recent apps, and not older than [MAX_AGE_MS]. The Desligar button does not come here: it stops the service first, so the process leaves as cached (400)
      * or by itself (reason 1), and neither is told.
@@ -53,7 +53,7 @@ object SystemClosedRide {
         endedWhileProjecting(reason, importance, timestampMs, nowMs) && !byTheRider(description)
 
     /**
-     * Whether an exit is the rider's own clearing of the recent apps ([BY_THE_RIDER]) that ended REau during a projection: the same exit as [decide] takes, except that
+     * Whether an exit is the rider's own clearing of the recent apps ([BY_THE_RIDER]) that ended Undos during a projection: the same exit as [decide] takes, except that
      * the description says it was the rider's act. It is not the system's work (no card, no lock mode turned on), and it asks for its own notice, which points to the
      * padlock in the recent apps ([com.reau.app.data.LockModeNotice.Kind.CLEANED]).
      */
@@ -69,7 +69,7 @@ object SystemClosedRide {
     /**
      * The newest of [exits] to tell: one [decide] says yes to, that [projectionOn] says had the projection running when it ended, and that came after [toldUpTo] (the newest
      * time already told or dismissed); null when none. The importance of an exit says "a foreground service or better" ([PROJECTING_IMPORTANCE]), which an app open and in
-     * front of the rider also has: a force stop of REau sitting on "Parado" was told as "closed while it was projecting" (01/12/2026), so the projection itself is asked.
+     * front of the rider also has: a force stop of Undos sitting on "Parado" was told as "closed while it was projecting" (01/12/2026), so the projection itself is asked.
      */
     fun pick(exits: List<PastExit>, toldUpTo: Long, nowMs: Long, projectionOn: (PastExit) -> Boolean = { true }): PastExit? =
         exits.filter { it.timestampMs > toldUpTo && decide(it.reason, it.importance, it.description, it.timestampMs, nowMs) && projectionOn(it) }
@@ -86,7 +86,7 @@ object SystemClosedRide {
 
     /**
      * Whether the projection was running when a process ended at [exitMs]. What the process told the system as it lived ([stateSummary], [ProcessStateSummary]) says it
-     * outright (`p=1` or `p=0`: the summary of a process whose projection ended says `p=0`). A process that never ran a projection has no summary at all (a REau opened and
+     * outright (`p=1` or `p=0`: the summary of a process whose projection ended says `p=0`). A process that never ran a projection has no summary at all (a Undos opened and
      * left on "Parado", then force-stopped, 01/12/2026), and then the mark of the projection kept on the phone ([mark], [ProjectionResume]) is the witness: it is only there
      * while a projection is on, so with none, or with a sign of life that is not around the exit and no resume of it after, the projection was not on. A [mark] that is
      * the next projection's own (begun more than [MARK_AFTER_MS] after the exit) is not the dead process's.
@@ -118,7 +118,7 @@ object SystemClosedRide {
 
     /** The ride log's line when the rider is told; [at] is the exit's own time as the log writes times. */
     fun logLine(exit: PastExit, at: String): String =
-        "the system closed REau during the last projection (at $at, reason ${ExitReasons.reasonName(exit.reason)} (${exit.reason})): the rider is told"
+        "the system closed Undos during the last projection (at $at, reason ${ExitReasons.reasonName(exit.reason)} (${exit.reason})): the rider is told"
 
     // -- what is kept and what the screen reads ----------------------------------------------------------------------------
 
@@ -163,7 +163,7 @@ object SystemClosedRide {
             Book.open(context).dismiss()
             told.value = null
         }
-        runCatching { RideDiagnostics.log("ui", "the rider dismissed the notice that the system closed REau") }
+        runCatching { RideDiagnostics.log("ui", "the rider dismissed the notice that the system closed Undos") }
     }
 
     /** What is kept on the phone: the time of the newest exit told and the time of the newest one dismissed (both epoch ms; none kept reads as 0). */

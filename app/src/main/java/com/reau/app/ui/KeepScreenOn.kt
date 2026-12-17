@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import com.reau.app.service.IdleLock
 
 /**
- * The window's one FLAG_KEEP_SCREEN_ON, shared by the two things that want it: REau's lock ([ScreenLockMode]) and the idle count before it ([IdleLockWatch]). The flag goes on
+ * The window's one FLAG_KEEP_SCREEN_ON, shared by the two things that want it: Undos's lock ([ScreenLockMode]) and the idle count before it ([IdleLockWatch]). The flag goes on
  * with the first that wants it and off with the last that lets go ([IdleLock.KeepSources]), so neither takes the other's away. The window is read at each call (it does not
  * exist when the activity is built). Main thread.
  */

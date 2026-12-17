@@ -3,7 +3,7 @@ package com.reau.app.data
 import java.util.Locale
 
 /**
- * How long a resumed projection took to put the picture back on the dash (plan 35, a report of 25/11/2026: the system ended REau, and the resume that
+ * How long a resumed projection took to put the picture back on the dash (plan 35, a report of 25/11/2026: the system ended Undos, and the resume that
  * the 0.4.0 does by itself had no number to say what it gained over the rider tapping Ligar again). The service [arm]s it when it resumes after the
  * system ended the process; the dash session calls [confirmed] when the dash confirms the first frame, and the line it returns says how many seconds had
  * passed since the system ended the process (the exit Android kept, [ExitHistory]) and since this process started. It is told once: a projection that

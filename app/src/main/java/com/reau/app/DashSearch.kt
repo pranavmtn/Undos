@@ -12,9 +12,9 @@ import androidx.lifecycle.LifecycleOwner
 import com.reau.app.dash.DashFinder
 
 /**
- * Finds and fills in the dash's Wi-Fi by itself. While REau is on screen and the dash's whole Wi-Fi name is not known
+ * Finds and fills in the dash's Wi-Fi by itself. While Undos is on screen and the dash's whole Wi-Fi name is not known
  * ([DashFinder]): with the Wi-Fi list allowed, a scan is asked of Android and every new list is read ([learn]) until
- * the dash's name is in it; without it, Android is asked once ([ask]). Nothing runs with REau off screen (Android gives
+ * the dash's name is in it; without it, Android is asked once ([ask]). Nothing runs with Undos off screen (Android gives
  * the list only to an app in use).
  */
 internal class DashSearch(

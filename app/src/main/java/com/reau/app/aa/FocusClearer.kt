@@ -39,7 +39,7 @@ class FocusClearer(private val idleMs: Long = IDLE_MS) {
          * touch mode); a cancelled touch is never a click nor a drag, wherever it lands. So neither the density (the
          * user may change Android Auto's dpi) nor the side the side bar is on (the user may move it) matters. It was
          * a drag from the bar's right edge onto the map at first, which needed the bar on the right; Android Auto does
-         * not say on which side it is (REau tells it the driver sits on the left).
+         * not say on which side it is (Undos tells it the driver sits on the left).
          */
         val TAP: List<AaCommand> = listOf(
             AaCommand.Touch(PhoneTouch.Action.DOWN, TAP_X, TAP_Y),

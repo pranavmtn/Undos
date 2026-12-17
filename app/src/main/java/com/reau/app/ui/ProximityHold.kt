@@ -16,7 +16,7 @@ import com.reau.app.service.ScreenLock
 import com.reau.app.service.ScreenLockLog
 
 /**
- * The Android side of REau's proximity lock (0.3.99 test build): inside the lock mode, `PROXIMITY_SCREEN_OFF_WAKE_LOCK` (the one the dialer holds at the ear) turns the display
+ * The Android side of Undos's proximity lock (0.3.99 test build): inside the lock mode, `PROXIMITY_SCREEN_OFF_WAKE_LOCK` (the one the dialer holds at the ear) turns the display
  * off while the sensor is covered (a pocket) and on again when it is uncovered, with the phone never locking, which is the whole point: the display's power is the biggest part of
  * what the mode spends. [ScreenLockMode] decides when to [acquire] and [release]; this holds the one lock and the sensor reading that confirms a covered display ([ProximityLock]).
  *

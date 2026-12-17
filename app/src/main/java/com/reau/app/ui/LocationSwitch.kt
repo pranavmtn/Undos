@@ -6,8 +6,8 @@ import android.content.pm.PackageManager
 import android.location.LocationManager
 
 /**
- * Android's own Location switch, which the rider may turn off while REau has the permission: the phone then does not return the Wi-Fi
- * scan, so REau cannot see the dash in the scan (it asks again when the dash shows up) and the GPS card and the sun theme have no place.
+ * Android's own Location switch, which the rider may turn off while Undos has the permission: the phone then does not return the Wi-Fi
+ * scan, so Undos cannot see the dash in the scan (it asks again when the dash shows up) and the GPS card and the sun theme have no place.
  * With the switch off, the first authentication with the dash may also fail on Android 13.
  */
 object LocationSwitch {

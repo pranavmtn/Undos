@@ -4,7 +4,7 @@ package com.reau.app.dash
  * The dash whose Wi-Fi hung (ride log of 01/11/2026, 19:12 to 19:16): the dash went quiet in the middle of the ride, Android lost its
  * network, and for 3 min 54 s the dash stayed in the Wi-Fi scan with a good signal (-47 to -63 dBm, the same channel) while 23 requests in a
  * row ended unavailable in 6 s each. The rest of the dash (speed, trip) worked, only the picture was gone; it came back when the rider switched
- * the ignition off and on. REau cannot undo that, but it can tell the rider what does: a notification, once for the absence.
+ * the ignition off and on. Undos cannot undo that, but it can tell the rider what does: a notification, once for the absence.
  *
  * Told apart from the bike being switched off by the scan: a dash that is off leaves it, a hung one stays. Pure, so the JVM tests cover it
  * (StuckDashWatchTest); the Wi-Fi manager feeds it the facts and shows the notification.
@@ -137,7 +137,7 @@ internal object DashStuck {
 }
 
 /**
- * What the process remembers of a hung dash across the rider's switching REau's projection off and on (ride log of 21/11/2026, 07:25 to 07:29):
+ * What the process remembers of a hung dash across the rider's switching Undos's projection off and on (ride log of 21/11/2026, 07:25 to 07:29):
  * the dash's Wi-Fi hung for real at 07:25:25, [StuckDashWatch] gave the verdict at 07:26:00 and the rider was told to cycle the ignition. He
  * switched the projection off and on three times instead. Each switch-off took the notice away ([DashWifiManager.disconnect]) and the next start
  * needed three quick refusals again (47 s) before the words came back, with no notification at all in the initial connect. Only the ignition

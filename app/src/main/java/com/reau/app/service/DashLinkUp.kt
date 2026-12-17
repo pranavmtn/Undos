@@ -117,7 +117,7 @@ internal class WifiDashLinkUp(
         val password: String
         fun remember(ssid: String)
 
-        /** The dash network the rider already let REau join (DashPairing); null: nothing is known, so no first approval is assumed. */
+        /** The dash network the rider already let Undos join (DashPairing); null: nothing is known, so no first approval is assumed. */
         val joinedSsid: String? get() = null
 
         /** The full name of a network starting with [prefix] in the last Wi-Fi scan, or null. */

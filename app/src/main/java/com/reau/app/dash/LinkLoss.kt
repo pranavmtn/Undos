@@ -6,7 +6,7 @@ import java.util.Locale
  * What the phone knew of the dash's Wi-Fi network while it was up, kept for the line written when it is lost.
  * Every field is null when Android did not say; [upAtMs] is on the [com.reau.app.util.MonotonicClock]. No SSID, no BSSID.
  *
- * @property specifier the network came from REau's own request (a `WifiNetworkSpecifier`), not one the phone joined by itself.
+ * @property specifier the network came from Undos's own request (a `WifiNetworkSpecifier`), not one the phone joined by itself.
  */
 internal data class NetFacts(
     val upAtMs: Long,

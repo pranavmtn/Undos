@@ -85,7 +85,7 @@ import java.time.format.TextStyle
  * shows, and nothing is fetched or kept unless the info ring (on by default since 21/11/2026) needs it.
  *
  * [enabled] is the switch as the settings say it; [onToggle] saves it; [onBack] leaves the screen. The keeper fetches when the
- * screen is shown with the switch on (and when REau is opened, and while the projection runs).
+ * screen is shown with the switch on (and when Undos is opened, and while the projection runs).
  */
 @Composable
 fun WeatherScreen(enabled: Boolean, onToggle: (Boolean) -> Unit, onBack: () -> Unit) {
@@ -169,7 +169,7 @@ private fun WeatherContent(enabled: Boolean, onToggle: (Boolean) -> Unit) {
     }
 }
 
-/** CC BY 4.0 asks for the credit where the data shows (REau opens no browser, so the address is written out). */
+/** CC BY 4.0 asks for the credit where the data shows (Undos opens no browser, so the address is written out). */
 @Composable
 private fun OpenMeteoCredit() {
     Text(

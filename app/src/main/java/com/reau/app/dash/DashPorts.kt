@@ -33,15 +33,15 @@ object DashPorts {
         "${e.javaClass.simpleName}: ${e.message}"
     }
 
-    /** Who holds the dash's receive port, as far as REau can tell. */
+    /** Who holds the dash's receive port, as far as Undos can tell. */
     enum class PortState {
         /** Nobody: the dash can be tried. */
         FREE,
 
-        /** Somebody holds it and REau's own link cannot be the one: another app. */
+        /** Somebody holds it and Undos's own link cannot be the one: another app. */
         TAKEN,
 
-        /** Held, and REau's own link may be what holds it (open, or closed a moment ago and not let go yet): not "another app". */
+        /** Held, and Undos's own link may be what holds it (open, or closed a moment ago and not let go yet): not "another app". */
         OWN,
     }
 
@@ -52,9 +52,9 @@ object DashPorts {
     fun receivePortFree(say: (String) -> Unit): Boolean = receivePortState(say) == PortState.FREE
 
     /**
-     * The state of the dash's receive port. A port held while REau's own link may hold it ([ownMayHold]: a link open, or closed a moment ago and its socket not let
+     * The state of the dash's receive port. A port held while Undos's own link may hold it ([ownMayHold]: a link open, or closed a moment ago and its socket not let
      * go of yet: a Ligar 0.1 to 0.2 s after a Desligar found it so, five times in the report of 02/12/2026) is waited for, up to [waitMs]: free within that is
-     * [PortState.FREE] (the line says how long it took), still held is [PortState.OWN], never "another app". A port held when REau's own link cannot be the holder is
+     * [PortState.FREE] (the line says how long it took), still held is [PortState.OWN], never "another app". A port held when Undos's own link cannot be the holder is
      * [PortState.TAKEN] at once, with the line it always had ([bind], [nowMs] and [sleep] are given in by the tests).
      */
     @Suppress("LongParameterList") // the bind, the clock and the sleep are the test's hands on this
@@ -76,7 +76,7 @@ object DashPorts {
     }
 
     /**
-     * The wait of [receivePortState]: [PortState.FREE] when the port frees up within [waitMs], [PortState.OWN] when it does not and REau's own link
+     * The wait of [receivePortState]: [PortState.FREE] when the port frees up within [waitMs], [PortState.OWN] when it does not and Undos's own link
      * may still hold it, else null.
      */
     @Suppress("LongParameterList") // the same hands as the caller's
@@ -91,15 +91,15 @@ object DashPorts {
             if (bind(DASH_RX_PORT) == null) freedAfter = nowMs() - begun
         }
         return when {
-            freedAfter >= 0 -> PortState.FREE.also { say("UDP $DASH_RX_PORT was still held by REau's own last link: free after $freedAfter ms (${ownNote()})") }
+            freedAfter >= 0 -> PortState.FREE.also { say("UDP $DASH_RX_PORT was still held by Undos's own last link: free after $freedAfter ms (${ownNote()})") }
             ownMayHold() -> PortState.OWN.also {
-                say("UDP $DASH_RX_PORT ($rx) is still held after ${nowMs() - begun} ms, and REau's own link may be what holds it (${ownNote()})")
+                say("UDP $DASH_RX_PORT ($rx) is still held after ${nowMs() - begun} ms, and Undos's own link may be what holds it (${ownNote()})")
             }
             else -> null
         }
     }
 
-    /** How long, at most, a port that REau's own link may hold is waited for, and how often it is looked at. */
+    /** How long, at most, a port that Undos's own link may hold is waited for, and how often it is looked at. */
     const val OWN_RELEASE_WAIT_MS = 2_000L
     private const val OWN_RELEASE_STEP_MS = 50L
 }

@@ -43,7 +43,7 @@ import kotlinx.coroutines.launch
  * (FLAG_KEEP_SCREEN_ON: Android never locks), the system bars are hidden and [ScreenLockScreen] is drawn in front of everything, swallowing every touch; only the
  * thumb dragged to the end leaves. Nothing here asks Android to unlock, shows the activity over a lock screen or touches the PIN: that is [LockOverHost]'s, which lends the mode to the
  * screen-keep (0.4.1): when the screen went off for real with the projection on and [com.reau.app.service.ScreenKeeper] lit it again over the phone's own lock screen, the SAME mode and the
- * same screen go in there ([ScreenLock.Entry.KEEP]) and the thumb ([swiped]) leaves both, REau's and the phone's, by the host. It also ends when the app leaves
+ * same screen go in there ([ScreenLock.Entry.KEEP]) and the thumb ([swiped]) leaves both, Undos's and the phone's, by the host. It also ends when the app leaves
  * the front ([stopped]), when the screen goes off (the default display's state, with the SCREEN_OFF broadcast as a second source) and when the projection stops.
  * Back does nothing, and is logged once per mode. Every call is on the main thread.
  *
@@ -68,7 +68,7 @@ internal class ScreenLockMode(
         private set
 
     /**
-     * Whether the mode began by [ScreenLock.Entry.KEEP]: the screen was lit again by the screen-keep and REau is over the phone's own lock screen (0.4.1). Only then the screen
+     * Whether the mode began by [ScreenLock.Entry.KEEP]: the screen was lit again by the screen-keep and Undos is over the phone's own lock screen (0.4.1). Only then the screen
      * shows the rider's pause ([keepPause]) and the thumb has to pass the phone's lock screen too ([swiped]). The screen reads it.
      */
     var overTheLock by mutableStateOf(false)
@@ -200,7 +200,7 @@ internal class ScreenLockMode(
     }
 
     /**
-     * Counts the times REau came back to the front with the mode still on ([resumed]: after a notification shade, a system dialog, a call): the screen gives the phone's own
+     * Counts the times Undos came back to the front with the mode still on ([resumed]: after a notification shade, a system dialog, a call): the screen gives the phone's own
      * brightness back and its texts their normal look, and the 5 s to the fade begin again (30/11/2026), as when it is lit again out of a pocket. Apart from [litCount] to tell them in the log.
      */
     var frontCount by androidx.compose.runtime.mutableIntStateOf(0)
@@ -296,7 +296,7 @@ internal class ScreenLockMode(
         onChange?.invoke()
     }
 
-    /** REau is in front again (the activity's onResume): the mode may have stayed on through an onPause, and the lock is taken again. */
+    /** Undos is in front again (the activity's onResume): the mode may have stayed on through an onPause, and the lock is taken again. */
     fun resumed() {
         lifecycleSeen(ScreenLockLog.RESUMED)
         if (active) frontCount++
@@ -352,7 +352,7 @@ internal class ScreenLockMode(
     }
 
     /**
-     * REau left the front (the activity's onPause), the mode on or not: the lock goes at once with `release(0)`. Not at onStop alone: between the two the activity is still
+     * Undos left the front (the activity's onPause), the mode on or not: the lock goes at once with `release(0)`. Not at onStop alone: between the two the activity is still
      * visible to the system but not in front (a dialog of the system, the multi-window), and a lock held there would turn the display off under something the rider is using.
      * Mostly onStop follows and [stopped] ends the mode anyway.
      */

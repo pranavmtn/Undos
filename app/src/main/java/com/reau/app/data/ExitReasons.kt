@@ -40,21 +40,21 @@ object ExitReasons {
     private val REPEATABLE = setOf(16)
 
     /**
-     * REau ended from outside, maybe mid-session: an install (16), a forced stop ("user requested", "user stopped") and, since 25/11/2026, the system's own
+     * Undos ended from outside, maybe mid-session: an install (16), a forced stop ("user requested", "user stopped") and, since 25/11/2026, the system's own
      * kills ([SystemClosedRide.BY_THE_SYSTEM]: signaled, low memory, excessive resource use, dependency died, other, freezer). The first version listed only
      * 10, 11 and 16; on 25/11/2026 at 16:10:55 a LOW_MEMORY kill with importance 125 left Android Auto's server holding the session, the quick restart rule
      * did not turn on, and the picture never came back.
      */
     private val CUT_FROM_OUTSIDE = SystemClosedRide.BY_THE_SYSTEM + 16
 
-    /** At most "foreground service": REau was running a projection, not sitting in the background. */
+    /** At most "foreground service": Undos was running a projection, not sitting in the background. */
     private const val PROJECTING_IMPORTANCE = 125
 
     /** How long after such an exit Android Auto's server is taken as still holding the old session. */
     const val HANGING_FOR_MS = 10 * 60_000L
 
     /**
-     * Whether [newest], REau's last exit, can have left Android Auto's server holding its session (it then accepts and
+     * Whether [newest], Undos's last exit, can have left Android Auto's server holding its session (it then accepts and
      * answers nothing until restarted): ended from outside while projecting, less than [HANGING_FOR_MS] before [nowMs].
      */
     fun leftAndroidAutoHanging(newest: PastExit?, nowMs: Long): Boolean =

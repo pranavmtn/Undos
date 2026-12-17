@@ -67,7 +67,7 @@ fun WifiScreen(
 }
 
 /**
- * The dash known, or not yet: then (as after a clean install) how REau finds it, while it cannot see the Wi-Fi list
+ * The dash known, or not yet: then (as after a clean install) how Undos finds it, while it cannot see the Wi-Fi list
  * ([scanAllowed] false), with the way to allow the location (only for that list), and a field for the name.
  */
 @Composable
@@ -88,7 +88,7 @@ private fun WifiGroup(
             known -> null
             // With the phone's radio off there is nothing to search with: the way to switch it on, in place of the search.
             wifiRadioOff && scanAllowed -> ({ RadioOff(onOpenWifiPanel) })
-            // REau finds and fills in the Wi-Fi by itself (DashFinder).
+            // Undos finds and fills in the Wi-Fi by itself (DashFinder).
             scanAllowed -> ({ Searching() })
             else -> ({ FindDashHelp(actions.onAskWifiList) })
         },

@@ -3,7 +3,7 @@ package com.reau.app.dash
 /**
  * Packets that reach the dash socket from an address other than the dash's own (192.168.1.1), kept for the ride log and nothing else: the packet is
  * taken like any other (the owner decided in 2026 not to filter by address, because not every dash is known), only noted. A different
- * address says that something else on the dash's network is talking to REau's port, or that a dash of another firmware answers from another address.
+ * address says that something else on the dash's network is talking to Undos's port, or that a dash of another firmware answers from another address.
  *
  * The first packet of a session from a stray address is told at once ([heard]), with the address; the others are only counted, and [summary] says
  * how many and from how many addresses when the socket closes (nothing when no more than that first one came). At most [MAX_ADDRESSES] addresses are

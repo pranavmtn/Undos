@@ -51,7 +51,7 @@ private const val MS_PER_SECOND = 1_000L
 class DashWifiManager(
     private val context: Context,
     private val scope: CoroutineScope,
-    /** Which network the rider already let REau join; null (a scan-only manager, a test) assumes nothing about it. */
+    /** Which network the rider already let Undos join; null (a scan-only manager, a test) assumes nothing about it. */
     private val joinMemory: JoinMemory? = null,
 ) {
     companion object {
@@ -129,7 +129,7 @@ class DashWifiManager(
     private var joinedOnce = false
     private var quickRefusals = 0
     // When the first request of this manager went out, and when the last one was let go without the system answering it:
-    // only for the log, to see a request that the system leaves "searching" while REau re-issues it.
+    // only for the log, to see a request that the system leaves "searching" while Undos re-issues it.
     private var firstRequestMs = 0L
     private var releasedUnansweredMs = 0L
     // What the phone knew of the network that is up (the line of its loss), and the channel of the connection that was lost,
@@ -139,7 +139,7 @@ class DashWifiManager(
     @Volatile private var sightedRefiles = 0
     // When the bike network was lost and has not come back since (0: it is there), for the pause between requests (ReconnectPace); said once.
     private val absence = AbsenceClock()
-    // The network in use is one the phone had joined by itself (a suggestion, a saved one), not the answer to REau's own request.
+    // The network in use is one the phone had joined by itself (a suggestion, a saved one), not the answer to Undos's own request.
     @Volatile private var joinedByPhone = false
     // The tries that found the dash's network unavailable since it was last there (for the line that is not written at every try).
     private var unavailableInARow = 0
@@ -549,7 +549,7 @@ class DashWifiManager(
     }
 
     /**
-     * Log only, for a request the system's dialog leaves "searching": which request this is and how long REau has been at
+     * Log only, for a request the system's dialog leaves "searching": which request this is and how long Undos has been at
      * it, how long since the last one was let go unanswered, whether the screen is on and unlocked (the system's dialog
      * needs it) and what the scan says of the dash, with the age of that sighting.
      *
@@ -598,7 +598,7 @@ class DashWifiManager(
         DashJoin.needsApproval(joinMemory?.joinedSsid, pendingSsid, pendingPrefix)
     }.getOrDefault(false)
 
-    /** Log only: whether the system had already been told to let REau join this network ("unknown" without a memory). */
+    /** Log only: whether the system had already been told to let Undos join this network ("unknown" without a memory). */
     private fun approvedBefore(): String = if (joinMemory == null) "unknown" else (!needsApproval()).toString()
 
     /** The network was joined: remembered, so that the next request for it waits as usual (a keystore failure costs nothing). */
@@ -1210,7 +1210,7 @@ class DashWifiManager(
         ladder.reset()
         if (forgetVerdict) StuckMemory.forget()
         if (stuck.back()) {
-            com.reau.app.data.RideDiagnostics.log("wifi", "the dash is back (or REau was switched off): the notice of the hung dash is taken away")
+            com.reau.app.data.RideDiagnostics.log("wifi", "the dash is back (or Undos was switched off): the notice of the hung dash is taken away")
             onDashStuck?.invoke(false)
         }
     }
@@ -1235,7 +1235,7 @@ class DashWifiManager(
                 return
             }
             val dead = bound ?: current
-            // Whose it was, said before the network is let go (the phone's own join is not REau's request going wrong).
+            // Whose it was, said before the network is let go (the phone's own join is not Undos's request going wrong).
             val phoneJoined = current != null && joinedByPhone
             val owner = networkOwner()
             val verdict = bindRefusals.refused(dead, phoneJoined)
@@ -1298,7 +1298,7 @@ class DashWifiManager(
     }
 
     /**
-     * A dash network the phone had joined by itself is used without a request of REau's own, so no
+     * A dash network the phone had joined by itself is used without a request of Undos's own, so no
      * request callback says when it goes; without this, every try bound to the same dead network (EPERM) for minutes.
      * A listener for Wi-Fi networks tells its loss; any other network it hears of is none of its business.
      */

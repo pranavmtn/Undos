@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 
 /**
  * The rider's earphone for the hung dash. The notice of a dash whose Wi-Fi hung (DashStuck) is a sound on the phone, which in a pocket under a
- * jacket, with a helmet on, may not be heard. The dash cannot be told: a hung dash is one REau cannot talk to (it refuses every join, there is
+ * jacket, with a helmet on, may not be heard. The dash cannot be told: a hung dash is one Undos cannot talk to (it refuses every join, there is
  * no link to send a card on), so the only other place that reaches the rider is the phone's output, the headset or the helmet's intercom the
  * navigation voice already goes to. Three short beeps are played there through [AaAudioPlayer], the player that already carries Android
  * Auto's sound (its usage keeps it out of Android Auto's capture, and it needs no permission, no focus and no setting): once per absence,

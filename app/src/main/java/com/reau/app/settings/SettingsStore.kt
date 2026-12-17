@@ -18,7 +18,7 @@ private class OwnFitKeys(
 @Suppress("TooManyFunctions") // load, save and the small once-only conservative-video step; splitting them would only scatter the keys
 class SettingsStore(
     private val prefs: SharedPreferences,
-    /** Whether the phone is of the list of makers where REau's lock mode comes on from the factory ([com.reau.app.ui.KeepAliveGuide.lockListed]); a test passes its own. */
+    /** Whether the phone is of the list of makers where Undos's lock mode comes on from the factory ([com.reau.app.ui.KeepAliveGuide.lockListed]); a test passes its own. */
     private val lockListed: () -> Boolean = { runCatching { com.reau.app.ui.KeepAliveGuide.lockListed() }.getOrDefault(false) },
     /** Whether the phone's processor is a MediaTek one, where the video encoder's default is Android's software one ([MediaTekPhone.current]); a test passes its own. */
     private val mediaTek: () -> Boolean = { MediaTekPhone.current },
@@ -124,7 +124,7 @@ class SettingsStore(
     fun fitAssistantSeen() = prefs.edit { putBoolean(KEY_FIT_ASSISTANT, true) }
 
     /**
-     * REau already asked Android for the notification permission (Ligar or the permissions page asked, or it was found granted): from then on a
+     * Undos already asked Android for the notification permission (Ligar or the permissions page asked, or it was found granted): from then on a
      * blocked app is a refusal and the main screen's alert card says so; before it, on a clean install, nobody has refused anything and the card
      * stays away ([com.reau.app.ui.AlertRoute]). Asking writes nothing.
      */
@@ -250,7 +250,7 @@ class SettingsStore(
             navFit = ownFit(NAV_KEYS, defaults.navFit),
             // The pace, the ceiling and the picture of the video are fixed ([REauSettings.sanitized]): the keys older builds stored (video_fps, video_cap_bps, video_frame,
             // video_profile, video_pace_fps, experiment_fps63, fps_ceiling, stream_bitrate) are neither read nor written, and are left in the file.
-            // An unknown or missing name is REau's pace.
+            // An unknown or missing name is Undos's pace.
             videoPace = enumOr(prefs.getString(KEY_VIDEO_PACE, null), defaults.videoPace),
             bitrateMode = enumOr(prefs.getString(KEY_BITRATE_MODE, null), defaults.bitrateMode),
             keyframeSec = prefs.getInt(KEY_KEYFRAME, defaults.keyframeSec),

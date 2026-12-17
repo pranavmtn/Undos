@@ -12,7 +12,7 @@ internal object ScreenKeepPolicy {
     /**
      * Why nothing is lit, in one word for the log, or null when the screen is to be lit. [sinceLastWakeMs] is null before the first light. [pausedByRider]: the rider
      * paused the function for this projection. It lights wherever the phone is, a pocket too: the rider wanted the function to hold the phone awake, so the function itself
-     * asks no sensor. The one exception is [proximity] (0.3.99): REau's own lock holds the proximity wake lock and [proximityCovers] says the display is off because the
+     * asks no sensor. The one exception is [proximity] (0.3.99): Undos's own lock holds the proximity wake lock and [proximityCovers] says the display is off because the
      * sensor is covered, so lighting it would only fight the sensor.
      */
     fun why(enabled: Boolean, sinceLastWakeMs: Long?, pausedByRider: Boolean = false, proximity: Boolean = false): String? = when {
@@ -37,7 +37,7 @@ internal object ScreenKeepPolicy {
     const val PROXIMITY_GRACE_MS = 1_500L
 
     /**
-     * Whether a display that is not on is off because REau's proximity wake lock ([ProximityLock]) holds it so (0.3.99), and not for another reason (the power button, a
+     * Whether a display that is not on is off because Undos's proximity wake lock ([ProximityLock]) holds it so (0.3.99), and not for another reason (the power button, a
      * timeout): [held] the lock is held now, [interactive] `PowerManager.isInteractive` (the proximity lock does not change it, a real sleep does, but during a projection of
      * Android Auto it stays true, so it is not enough alone), [near] the proximity sensor's last reading (covered, uncovered or not known: no sensor, or none yet), and
      * [quietMs] how long both the display's state and the sensor have been unchanged. Not held or not interactive: a real off. A sensor that is covered: the lock. A sensor
@@ -139,7 +139,7 @@ internal object ScreenKeepPolicy {
     /** The app's activity set showWhenLocked and turnScreenOn (the function and its lock-screen choice are on and the projection runs). */
     const val ARMED_LINE = "lockui armed"
 
-    /** The mode ended over the lock screen with the activity still in front (the screen went off): REau's lock screen went in again, so the main screen is never over it. */
+    /** The mode ended over the lock screen with the activity still in front (the screen went off): Undos's lock screen went in again, so the main screen is never over it. */
     const val AGAIN_LINE = "lockui again"
 
     /** The mode ended over the lock screen with the projection (the arming ends with it): the activity is no longer shown over the lock screen until it is resumed. */
@@ -159,10 +159,10 @@ internal object ScreenKeepPolicy {
     /** The app's activity was resumed over the lock screen and showed its screen of the function. */
     const val SHOWN_LINE = "lockui shown"
 
-    /** The screen was lit with the phone locked but REau was not the activity in front (the rider was in another app): nothing could show. */
+    /** The screen was lit with the phone locked but Undos was not the activity in front (the rider was in another app): nothing could show. */
     const val NOT_FRONT_LINE = "lockui not-front"
 
-    /** The screen was lit and REau was in front, but the phone had no lock screen up: nothing to show it over. */
+    /** The screen was lit and Undos was in front, but the phone had no lock screen up: nothing to show it over. */
     const val NO_KEYGUARD_LINE = "lockui no-keyguard"
 
     /**

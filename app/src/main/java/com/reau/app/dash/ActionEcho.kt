@@ -32,7 +32,7 @@ object ActionEcho {
 
 /**
  * What a tap can say on the dash: one for each action of the joystick's page but "nothing", the calls' three, and, for the legend only, the dash's own
- * map mode up ([EXIT_NAVIGATION]: it asks, and REau sends nothing to Android Auto for it) and centre ([MEDIA_MODE]). [res] is the short text, in the three languages ([ActionEchoText]).
+ * map mode up ([EXIT_NAVIGATION]: it asks, and Undos sends nothing to Android Auto for it) and centre ([MEDIA_MODE]). [res] is the short text, in the three languages ([ActionEchoText]).
  */
 enum class EchoLabel(val res: Int) {
     WHEEL_PREVIOUS(R.string.echo_wheel_previous),

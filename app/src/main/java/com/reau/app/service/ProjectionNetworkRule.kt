@@ -3,7 +3,7 @@ package com.reau.app.service
 import com.reau.app.aa.AaLinkState
 
 /**
- * The network server rule, as the machine applies it: with that server (the browser's, "Ver no navegador") on, REau
+ * The network server rule, as the machine applies it: with that server (the browser's, "Ver no navegador") on, Undos
  * does not look for the dash, since the point is to run Android Auto on something that is not the dash. Switched on while the
  * projection runs, the video and the dash go (and what the let-go session still reports is not heard, [ProjectionMachine]'s
  * dashChanged); switched off, the dash is looked for again.

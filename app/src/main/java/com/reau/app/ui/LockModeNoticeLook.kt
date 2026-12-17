@@ -17,7 +17,7 @@ import com.reau.app.ui.components.MsIcon
 import com.reau.app.ui.theme.REauSpace
 
 /**
- * The one notice of REau's lock mode ([com.reau.app.data.LockModeNotice]), as a dialog over whatever screen is open. Every kind says how the mode works (the same
+ * The one notice of Undos's lock mode ([com.reau.app.data.LockModeNotice]), as a dialog over whatever screen is open. Every kind says how the mode works (the same
  * words, but for "how it works" on a phone of the makers' list, which says the dash is connected and what the maker's phones do); on a phone of the list it also points
  * to the maker's steps the app already has ([onSteps] opens that page). What each kind adds and asks ([texts], [buttons]) is plain data, so it is tested without a screen.
  */
@@ -31,7 +31,7 @@ internal object LockModeNoticeLook {
             listOfNotNull(R.string.lock_notice_suggest, R.string.lock_notice_how, R.string.lock_notice_brand.takeIf { listed })
         Kind.AUTO_ON -> R.string.lock_notice_auto_title to
             listOfNotNull(R.string.lock_notice_auto, R.string.lock_notice_how, R.string.lock_notice_auto_off, R.string.lock_notice_brand.takeIf { listed })
-        // The rider's clearing of the recent apps ended REau: what happened, and the padlock in the recent apps (the words of the page's own step), on any phone.
+        // The rider's clearing of the recent apps ended Undos: what happened, and the padlock in the recent apps (the words of the page's own step), on any phone.
         Kind.CLEANED -> R.string.lock_notice_cleaned_title to listOf(R.string.lock_notice_cleaned)
     }
 
@@ -63,7 +63,7 @@ internal fun LockModeNoticeDialog(kind: Kind, listed: Boolean, onAction: (LockMo
     AlertDialog(
         // A tap outside is the quiet answer: "understood", or "not now" for the suggestion.
         onDismissRequest = { onAction(buttons.last().takeIf { it == LockModeNoticeLook.Action.NOT_NOW } ?: LockModeNoticeLook.Action.OK) },
-        // A touch here restarts the idle count of REau's lock mode (a dialog is a window of its own, which the activity does not hear).
+        // A touch here restarts the idle count of Undos's lock mode (a dialog is a window of its own, which the activity does not hear).
         modifier = Modifier.countsAsTouch().testTag("lock_notice_${kind.name.lowercase()}"),
         icon = { MsIcon(R.drawable.ic_ms_smartphone, 28.dp, colors.primary) },
         title = { Text(stringResource(title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("lock_notice_title")) },

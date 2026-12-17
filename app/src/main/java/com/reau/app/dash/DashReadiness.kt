@@ -18,7 +18,7 @@ internal class LinkNotice {
 }
 
 /**
- * When the dash is ready to take REau's greeting, told by the dash's own heartbeat counter. The dash answers the Wi-Fi and sends its
+ * When the dash is ready to take Undos's greeting, told by the dash's own heartbeat counter. The dash answers the Wi-Fi and sends its
  * telemetry some 25 s before its own application accepts the negotiation: in the logs of 19 and 20/10/2026 four of ten entries ended in
  * `Auth timed out`, the dash having sent no key, and the counter of its first heartbeat (`0101` = "K1G" and a counter that goes up by one
  * a second) was 17, 19, 12 and 22 in the four; in eight of the nine good entries it was 28 to 39 (the ninth, 13, was the exception).
@@ -28,7 +28,7 @@ internal class LinkNotice {
  *
  * **The counter wraps at 256.** It is sent in two bytes, but the high one stays 0 (a log of 20/10/2026: `…E9`, then `…07` thirty seconds later,
  * and `0xD5` → `0x11` in 60 s), so it measures the dash's age only up to 255 s. A dash that has been on for 256 s or more is read as a
- * young one when REau first sees it; it costs greetings every 2 s where a ready dash gets them every 3 s, and a longer wait (a dash that takes badly to repeated greetings would
+ * young one when Undos first sees it; it costs greetings every 2 s where a ready dash gets them every 3 s, and a longer wait (a dash that takes badly to repeated greetings would
  * not be told from a young one), and nothing here can tell the two apart. Known and accepted: it is what 0.3.x did, and the age line of the ride log says a low counter may be a wrap.
  *
  * 0.4.1 (the owner's decision of 28/11/2026): the pace is 0.3.x's again. The 1 s greetings of 0.4.0 for a dash that is not ready (C4-2, 25/11/2026) are undone, to send fewer

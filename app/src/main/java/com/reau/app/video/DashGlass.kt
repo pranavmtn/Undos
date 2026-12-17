@@ -12,7 +12,7 @@ data class RectPx(val x: Int, val y: Int, val w: Int, val h: Int) {
 /**
  * What of the dash's 526×300 video frame the rider actually sees.
  *
- * Measured on a real dash with a numbered grid sent as a card (REau's card mode): the glass is a round screen
+ * Measured on a real dash with a numbered grid sent as a card (Undos's card mode): the glass is a round screen
  * 526 px across, centred at ([CENTER_X], [CENTER_Y]) with radius [RADIUS], and the video is its top 300 rows. The
  * bike's own band (trip computer, speed, fuel) is drawn BELOW the video, not over it: the frame's bottom edge shows
  * from side to side. So the whole frame is seen except its two top corners, which the circle cuts.

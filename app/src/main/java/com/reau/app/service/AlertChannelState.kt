@@ -43,7 +43,7 @@ object AlertChannelState {
         Level.LOUD -> null
         Level.MUTED -> "alerts: the alert channel is muted in Android (no sound, no vibration, or an importance too low): the stuck-dash, " +
             "refused-network and hot-phone alerts would not be heard; the main screen says so"
-        Level.BLOCKED -> "alerts: Android blocks the alert channel or all of REau's notifications: the stuck-dash, refused-network and " +
+        Level.BLOCKED -> "alerts: Android blocks the alert channel or all of Undos's notifications: the stuck-dash, refused-network and " +
             "hot-phone alerts would not appear; the main screen says so"
     }
 }

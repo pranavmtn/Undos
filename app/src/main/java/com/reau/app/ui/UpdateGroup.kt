@@ -47,7 +47,7 @@ internal fun UpdateGroup(settings: REauSettings, change: (REauSettings) -> Unit)
         if (state != UpdateState.Checking) {
             state = UpdateState.Checking
             scope.launch {
-                val result = withContext(Dispatchers.IO) { ReleaseCheck.fetch("REau/${BuildConfig.VERSION_NAME}") }
+                val result = withContext(Dispatchers.IO) { ReleaseCheck.fetch("Undos/${BuildConfig.VERSION_NAME}") }
                 state = UpdateState.Done(result)
             }
         }

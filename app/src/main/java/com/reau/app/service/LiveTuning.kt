@@ -53,7 +53,7 @@ object LiveTuning {
 
     /**
      * What the new Android Auto session is told ([Step.NEW_ANDROID_AUTO_SESSION]): the running configuration with the density, the margins
-     * and whether REau takes the sound (the web server's sinks) of [settings] as they are now. Leaving the sinks out of this was a defect
+     * and whether Undos takes the sound (the web server's sinks) of [settings] as they are now. Leaving the sinks out of this was a defect
      * of the first try: the session came back as it was, with no audio channel, and the sound never reached the browser.
      */
     fun sessionConfig(running: com.reau.app.aa.AaConfig, settings: REauSettings): com.reau.app.aa.AaConfig = running.copy(
@@ -64,7 +64,7 @@ object LiveTuning {
 
     @Suppress("CyclomaticComplexMethod") // one line per step, each a plain comparison
     fun steps(before: REauSettings, after: REauSettings): Set<Step> = buildSet {
-        // What Android Auto was told when its session began: the density, the margins and whether REau takes its sound.
+        // What Android Auto was told when its session began: the density, the margins and whether Undos takes its sound.
         val session = before.density != after.density ||
             before.marginW != after.marginW || before.marginH != after.marginH ||
             before.audioSinks != after.audioSinks

@@ -37,9 +37,9 @@ object ExitHistory {
         // open and force-stopped on "Parado" is not "closed while it was projecting" ([SystemClosedRide.projectionWasOn]).
         val mark = runCatching { com.reau.app.service.ProjectionResumeBook.open(context).read() }.getOrNull()
         val projecting = { exit: PastExit -> SystemClosedRide.projectionWasOn(exit.stateSummary, exit.timestampMs, mark) }
-        // The system closing REau in the middle of a ride (a maker's battery manager): the main screen tells the rider, once ([SystemClosedRide]).
+        // The system closing Undos in the middle of a ride (a maker's battery manager): the main screen tells the rider, once ([SystemClosedRide]).
         runCatching { SystemClosedRide.note(context, byExit.keys.toList(), System.currentTimeMillis(), projecting) }
-        // The same death with the screen off turns REau's lock mode on by itself, on any phone, and the rider is told once ([LockModeNotice.autoOn]).
+        // The same death with the screen off turns Undos's lock mode on by itself, on any phone, and the rider is told once ([LockModeNotice.autoOn]).
         runCatching { LockModeNotice.autoOn(context, byExit.keys.toList(), System.currentTimeMillis()) }
         // The rider's own clearing of the recent apps ("OneKeyClean", "remove task") is not the system's work, and has its notice of its own, once ([LockModeNotice.cleaned]).
         runCatching { LockModeNotice.cleaned(context, byExit.keys.toList(), System.currentTimeMillis(), projecting) }
@@ -57,7 +57,7 @@ object ExitHistory {
         return news
     }
 
-    /** REau's last exit, as Android kept it; null before Android 11 or with none. */
+    /** Undos's last exit, as Android kept it; null before Android 11 or with none. */
     fun newest(context: Context): PastExit? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val manager = context.getSystemService(ActivityManager::class.java) ?: return null
@@ -75,7 +75,7 @@ object ExitHistory {
         pssKb = info.pss,
         rssKb = info.rss,
         description = info.description,
-        // API 30: the summary REau gave its own process ([ProcessStateSummary]); a build before it, or a process that never gave one, has none. Only ASCII is kept.
+        // API 30: the summary Undos gave its own process ([ProcessStateSummary]); a build before it, or a process that never gave one, has none. Only ASCII is kept.
         stateSummary = runCatching { info.processStateSummary }.getOrNull()
             ?.takeIf { it.size <= ProcessStateSummary.MAX_BYTES }
             ?.let { String(it, Charsets.US_ASCII) },

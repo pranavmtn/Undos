@@ -5,7 +5,7 @@ import com.reau.app.R
 import com.reau.app.data.KeepAliveChecklist.Item
 
 /**
- * What to do on the phone so the system does not close REau in the middle of a ride, by the phone's maker: the steps are the makers' own settings (a padlock in
+ * What to do on the phone so the system does not close Undos in the middle of a ride, by the phone's maker: the steps are the makers' own settings (a padlock in
  * the recent apps, the app's battery line, the automatic start), reached from Android's standard page of the app's details, so no component of a maker is
  * called. The steps lower the chance and do not guarantee it, and the page says so. No Android in it: tested on the JVM.
  *
@@ -16,7 +16,7 @@ import com.reau.app.data.KeepAliveChecklist.Item
 @Suppress("TooManyFunctions")
 object KeepAliveGuide {
     /**
-     * The families of makers REau knows by name; any other maker (Samsung, Google, Motorola...) is [OTHER]. [XIAOMI] and [OPPO] have steps of their own; [VIVO] (vivo and
+     * The families of makers Undos knows by name; any other maker (Samsung, Google, Motorola...) is [OTHER]. [XIAOMI] and [OPPO] have steps of their own; [VIVO] (vivo and
      * iQOO) and [HUAWEI] (Huawei and Honor) are named since 28/11/2026 because their systems also close an app with the screen off, and get the general steps.
      */
     enum class Brand { XIAOMI, OPPO, VIVO, HUAWEI, OTHER }
@@ -53,7 +53,7 @@ object KeepAliveGuide {
 
     /**
      * Whether the phone is of the list of makers whose system closes an app with the screen off during a ride (the owner's list of 28/11/2026: Xiaomi, Redmi, POCO,
-     * realme, OPPO, OnePlus, vivo, iQOO, Huawei and Honor; Samsung is not in it): there REau's lock mode comes ON from the factory, and its notice shows at the first
+     * realme, OPPO, OnePlus, vivo, iQOO, Huawei and Honor; Samsung is not in it): there Undos's lock mode comes ON from the factory, and its notice shows at the first
      * opening. Read from the maker and the brand, whatever the case, the debug build's faked brand exactly as a real one ([current]).
      */
     fun lockListed(brand: Brand = current()): Boolean = brand != Brand.OTHER
@@ -75,7 +75,7 @@ object KeepAliveGuide {
     }
 
     /**
-     * What the page says of the battery optimization, by whether REau is exempt (null: Android did not say, which reads as not exempt): the exemption is the one
+     * What the page says of the battery optimization, by whether Undos is exempt (null: Android did not say, which reads as not exempt): the exemption is the one
      * thing the app asks for itself, so a rider who has it is told that the maker's steps are still his, and one who does not is told to do that first.
      */
     @StringRes

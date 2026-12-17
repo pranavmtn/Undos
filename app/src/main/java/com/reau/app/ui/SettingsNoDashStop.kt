@@ -24,7 +24,7 @@ internal fun NoDashStop(s: REauSettings, change: (REauSettings) -> Unit) {
 }
 
 /**
- * The projection comes back by itself when the phone's system ends REau in the middle of a ride; on by default. An experiment of the debug build only (03/12/2026): its row is in the
+ * The projection comes back by itself when the phone's system ends Undos in the middle of a ride; on by default. An experiment of the debug build only (03/12/2026): its row is in the
  * section "Experimental" ([ExperimentalGroup]), in red, and a release has neither the row nor the resuming ([REauSettings.resumeAfterKillInUse]).
  */
 @Composable

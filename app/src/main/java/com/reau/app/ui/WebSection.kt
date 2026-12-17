@@ -56,7 +56,7 @@ import java.net.InetAddress
 internal val LocalWebAddresses = staticCompositionLocalOf<() -> List<InetAddress>> { { WebAddress.phoneAddresses() } }
 
 /**
- * The browser section, on the network server's screen: the switch that makes REau serve Android Auto on the local
+ * The browser section, on the network server's screen: the switch that makes Undos serve Android Auto on the local
  * network, the one that lets the browser touch, and, with the server up, the address, the PIN, how many browsers are
  * in and the way to drop them. Spaced as the fit's and the stats' cards (the screen's own constants). Turning the server on while the projection
  * runs or the dash is in use asks first ([WebOnDialog]), since it stops the dash.
@@ -127,7 +127,7 @@ private fun WebNetworkNotice() {
 
 /**
  * Where Android Auto's sound goes (a section of its own on the server screen): on the phone only (as always), in the
- * browser only, or in both. Always there: with the sinks announced REau plays the phone's sound itself, browser switch
+ * browser only, or in both. Always there: with the sinks announced Undos plays the phone's sound itself, browser switch
  * on or not, and a mode left on Navegador or Os dois must be seen to be changed back.
  */
 @Composable

@@ -3,7 +3,7 @@ package com.reau.app.dash
 import com.reau.app.dash.DashSsid.maskSsid
 
 /**
- * Android gave up on the request by itself, well before REau's own wait ran out: it reached the dash and was refused.
+ * Android gave up on the request by itself, well before Undos's own wait ran out: it reached the dash and was refused.
  * A dash stuck mid-ride was seen refusing every join for 11 minutes after 5-12 s of a 30 s wait.
  */
 private fun quickRefusal(tookMs: Long, timeoutMs: Int): Boolean = tookMs < timeoutMs / 2
@@ -14,7 +14,7 @@ private fun quickRefusal(tookMs: Long, timeoutMs: Int): Boolean = tookMs < timeo
  * ConnectivityManager/WifiManager (DashWifiManagerHelpersTest, DashStuckTest, DashJoinTest).
  */
 internal object JoinRules {
-    /** Why a first request for the dash's network failed, as far as REau can tell (DashStuckTest). */
+    /** Why a first request for the dash's network failed, as far as Undos can tell (DashStuckTest). */
     enum class Refusal(private val words: Int) {
         NOT_FOUND(com.reau.app.R.string.dash_err_ssid_not_found),
         // The dash was on this bike network a moment ago and the scan no longer sees it. The rider is told the same
@@ -68,7 +68,7 @@ internal object JoinRules {
      * What the dash's request that Android let go (`NetworkCallback.onUnavailable`) comes to:
      * - [RetryMidSession]: the dash had worked in this projection and went away; the request is made again, as always.
      * - [AdoptExisting]: a first connection, but the phone **already has the dash's network up** (it joined by itself: a suggestion or a
-     *   saved network). Ride of 19/11/2026, 01:26: the radio had just been turned on, the phone joined the dash 0.5 s before Android let REau's
+     *   saved network). Ride of 19/11/2026, 01:26: the radio had just been turned on, the phone joined the dash 0.5 s before Android let Undos's
      *   request go, and the quick refusal was called "the dash is stuck" 1.8 s into a join that had worked. The network is adopted by the same
      *   path as any network the phone joined by itself, and no refusal is declared.
      * - [Refused]: no network up; the verdict [JoinRules.refusal] gives, as it always did.

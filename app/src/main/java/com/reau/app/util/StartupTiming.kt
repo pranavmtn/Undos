@@ -3,7 +3,7 @@ package com.reau.app.util
 import com.reau.app.data.RideDiagnostics
 
 /**
- * Says in the ride log how long the three things that run on the main thread when REau opens took (`Application.onCreate`, the main
+ * Says in the ride log how long the three things that run on the main thread when Undos opens took (`Application.onCreate`, the main
  * activity's `onResume`, the projection service's `onStartCommand`), but only when one took more than [THRESHOLD_MS]: a start under
  * it writes nothing. The first frame of A-13 (722 to 1 191 ms) has no per-call number to say which of them to blame; this gives it.
  * The rule is "more than", as [FrameJank.slow] has it: exactly [THRESHOLD_MS] is not slow, one millisecond above is.

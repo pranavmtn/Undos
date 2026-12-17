@@ -1,5 +1,5 @@
 // The recordings go in the same zip when the rider wants them (zipDirs, write's withRecordings), and the share
-// intent goes through REau's FileProvider.
+// intent goes through Undos's FileProvider.
 package com.reau.app.util
 
 import android.annotation.SuppressLint

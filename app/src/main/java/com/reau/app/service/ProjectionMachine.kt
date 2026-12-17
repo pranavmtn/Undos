@@ -30,10 +30,10 @@ enum class Headline {
      */
     ANDROID_AUTO_REPAIR,
 
-    /** Android Auto does not answer right after REau's own stop: it is still closing the previous session (up to ~1 min). */
+    /** Android Auto does not answer right after Undos's own stop: it is still closing the previous session (up to ~1 min). */
     ANDROID_AUTO_CLOSING_PREVIOUS,
 
-    /** Android Auto 17.3 or older was asked to call REau and never did. */
+    /** Android Auto 17.3 or older was asked to call Undos and never did. */
     ANDROID_AUTO_NOT_CALLING,
 
     /** Android Auto's session is open and sends no picture: the dash shows black. */
@@ -48,7 +48,7 @@ enum class Headline {
 
     /**
      * As [DASH_SEARCHING], but the dash's Wi-Fi was never joined from this app: Android is about to ask the rider, in its own
-     * dialog, whether REau may connect to it, and the request waits long enough for the tap (DashJoin).
+     * dialog, whether Undos may connect to it, and the request waits long enough for the tap (DashJoin).
      */
     DASH_JOIN_ASK,
     STREAMING,
@@ -82,7 +82,7 @@ data class Projection(
     val problem: String? = null,
     val card: Boolean = false,
     /**
-     * The network server ("Ver no navegador") is on: REau does not look for the dash, since the
+     * The network server ("Ver no navegador") is on: Undos does not look for the dash, since the
      * point is to run Android Auto on something that is not the dash.
      */
     val networkServer: Boolean = false,

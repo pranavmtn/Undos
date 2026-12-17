@@ -124,7 +124,7 @@ internal object WifiEvents {
         @Synchronized
         fun lost(id: Int): String {
             val known = up.remove(id)
-            return "wifi network lost (${up.size} left${if (known) "" else ", not one REau had heard"})"
+            return "wifi network lost (${up.size} left${if (known) "" else ", not one Undos had heard"})"
         }
 
         companion object {

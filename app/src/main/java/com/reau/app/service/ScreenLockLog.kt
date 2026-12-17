@@ -1,10 +1,10 @@
 package com.reau.app.service
 
 /**
- * The ride log's lines of REau's lock mode (0.3.99 test build; 0.4.1 adds the black screen and its reasons, `blackout on/off`, and the light by a touch anywhere,
+ * The ride log's lines of Undos's lock mode (0.3.99 test build; 0.4.1 adds the black screen and its reasons, `blackout on/off`, and the light by a touch anywhere,
  * `free-touch`; and the brightness goes down with the black, not with the fade), with no Android in it, under the tag [ScreenLock.TAG] (`[lock]`): the window's brightness going down and coming
  * back, the rider's touches on the unlock track (a line each, at most one in [GROUP_MS], with the count so far), a drag let go short of the end, the drag that unlocked, Back
- * pressed in vain, REau losing the focus or the front, the proximity sensor, and the summary at the way out. States, numbers and times only. The state lines (the lock screen, the
+ * pressed in vain, Undos losing the focus or the front, the proximity sensor, and the summary at the way out. States, numbers and times only. The state lines (the lock screen, the
  * display, the snapshot) are [LockLog]'s.
  */
 @Suppress("TooManyFunctions") // one small function per line of the log; splitting them would only scatter the same thing
@@ -18,7 +18,7 @@ internal object ScreenLockLog {
     const val BRIGHT_DRAG = "drag"
     const val BRIGHT_EXIT = "exit"
 
-    /** REau came back to the front with the mode on: the brightness and the texts are normal again. */
+    /** Undos came back to the front with the mode on: the brightness and the texts are normal again. */
     const val BRIGHT_FRONT = "front"
 
     /** A touch ANYWHERE on the screen, in the 5 s after the fade, lit it again (0.4.1); the touch on the track is [BRIGHT_TOUCH]. */

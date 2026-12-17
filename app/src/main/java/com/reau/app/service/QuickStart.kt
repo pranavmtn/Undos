@@ -11,7 +11,7 @@ import com.reau.app.MainActivity
 import com.reau.app.R
 
 /**
- * The way in from the launcher's shortcut (a long press on the icon) and from the Quick Settings tile: REau opens and, if it is off,
+ * The way in from the launcher's shortcut (a long press on the icon) and from the Quick Settings tile: Undos opens and, if it is off,
  * switches the projection on, so a rider can do it from the notification shade at home, before the helmet.
  */
 object QuickStart {
@@ -32,7 +32,7 @@ object QuickStart {
 }
 
 /**
- * The Quick Settings tile "REau": a touch opens REau, which switches on. Opening an activity from the tile is how Android lets the
+ * The Quick Settings tile "Undos": a touch opens Undos, which switches on. Opening an activity from the tile is how Android lets the
  * switch-on ask for its permissions and show its warnings; the tile itself starts nothing in the background.
  */
 class QuickStartTile : TileService() {

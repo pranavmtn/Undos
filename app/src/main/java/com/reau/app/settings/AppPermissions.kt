@@ -5,10 +5,10 @@ import com.reau.app.R
 import com.reau.app.ui.AlertRoute
 
 /**
- * The permissions page: every permission REau asks for, what it is for, and whether it
- * is granted now. The special access comes first, because the rider switches it by hand and REau depends on it: the
+ * The permissions page: every permission Undos asks for, what it is for, and whether it
+ * is granted now. The special access comes first, because the rider switches it by hand and Undos depends on it: the
  * battery optimization exemption. Then the ones that depend on the rider, the ones Android grants at install, and
- * last any the build adds that REau does not know (a library's), with the library text.
+ * last any the build adds that Undos does not know (a library's), with the library text.
  */
 object AppPermissions {
     enum class Kind { SPECIAL, ASKED, INSTALL, LIBRARY }
@@ -22,7 +22,7 @@ object AppPermissions {
     private const val P = "android.permission."
 
     /**
-     * In the order the page shows them: inside each kind, by how much REau's work depends on the permission, what
+     * In the order the page shows them: inside each kind, by how much Undos's work depends on the permission, what
      * stops the projection first and what only serves an optional switch last. Two names may share one explanation
      * (each still gets its own row).
      */
@@ -65,7 +65,7 @@ object AppPermissions {
 
     /**
      * How to ask for [row]'s permission, or null when there is nothing to ask (granted,
-     * granted at install, a library's, not in this Android [sdk], or location while the rider has not allowed REau to
+     * granted at install, a library's, not in this Android [sdk], or location while the rider has not allowed Undos to
      * use it). The two phone permissions go together, and so do the two location ones.
      */
     fun ask(row: Row, sdk: Int, locationAllowed: Boolean): Ask? {
@@ -114,14 +114,14 @@ object AppPermissions {
         rows.filterNot { optional(it, functions, locationAllowed) }
             .mapNotNull { ask(it, sdk, locationAllowed) as? Ask.Runtime }.flatMap { it.permissions }.distinct()
 
-    /** What [permission] is for; one REau does not know is a library's (AndroidX adds its internal receiver one). */
+    /** What [permission] is for; one Undos does not know is a library's (AndroidX adds its internal receiver one). */
     fun explain(permission: String): Explained =
         byName[permission] ?: Explained(permission, Kind.LIBRARY, R.string.perm_library_title, R.string.perm_library_why)
 
     /**
      * The page's rows: the special access, then every permission in [requested] (what Android says the installed
      * app asks for), known ones in the catalog's order and the rest after them, each once. The two location
-     * permissions are asked together and told with one text, so they make one row, the precise one: REau needs it for
+     * permissions are asked together and told with one text, so they make one row, the precise one: Undos needs it for
      * the Wi-Fi list, so the row is granted only when it is (the approximate one alone does not open the list).
      */
     fun rows(requested: List<String>, granted: (String) -> Boolean, batteryExempt: Boolean): List<Row> {

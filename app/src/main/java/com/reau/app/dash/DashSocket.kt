@@ -39,7 +39,7 @@ class DashSocket(
     // passes these two) is byte-for-byte unaffected; see DashSocketTest's golden checks.
     private val ctrlDest: InetSocketAddress = InetSocketAddress(InetAddress.getByName(BROADCAST), CTRL_PORT),
     private val rtpDest: InetSocketAddress = InetSocketAddress(InetAddress.getByName(DASH_IP), RTP_PORT),
-    // The phone's own address on the dash's network, for the one try REau makes when Android refuses to bind a socket to that network
+    // The phone's own address on the dash's network, for the one try Undos makes when Android refuses to bind a socket to that network
     // ([LocalAddressRetry]): the control and video sockets are bound to it, not to the network (the receive socket stays on every address). Null (every other caller): the sockets are exactly what they were.
     private val localAddress: InetAddress? = null,
     // The pacer ([SendPacer], 25/11/2026): no two packets to the dash (RTP and commands together) leave less than 2 ms apart, in every build and for every caller. A test gives one
@@ -53,15 +53,15 @@ class DashSocket(
         const val RX_PORT    = 2002
         const val RTP_PORT   = 5000
 
-        /** How many of these sockets are open in this process, and when the last one was closed: [ownMayHoldPort]'s knowledge of REau's own link. */
+        /** How many of these sockets are open in this process, and when the last one was closed: [ownMayHoldPort]'s knowledge of Undos's own link. */
         private val openNow = AtomicInteger()
         @Volatile private var lastClosedMs = 0L
 
-        /** How long after the last close REau's own link may still hold the dash's port: the thread that was reading from it leaves its receive a moment later. */
+        /** How long after the last close Undos's own link may still hold the dash's port: the thread that was reading from it leaves its receive a moment later. */
         const val OWN_GRACE_MS = 3_000L
 
         /**
-         * Whether the dash's port may be held by REau itself: a link of ours is open, or was closed a moment ago ([graceMs]) and its socket may not be let go of yet (a
+         * Whether the dash's port may be held by Undos itself: a link of ours is open, or was closed a moment ago ([graceMs]) and its socket may not be let go of yet (a
          * thread blocked in the receive keeps it until it leaves: 0.1 to 0.2 s after a Desligar, in the report of 02/12/2026). What [DashPorts] asks before it says
          * "another app".
          */
@@ -70,7 +70,7 @@ class DashSocket(
         ): Boolean = open > 0 || (lastClosed != 0L && now - lastClosed < graceMs)
 
         /**
-         * What the log says of REau's own sockets when it tells that its own link may hold the port: how many are open now and how long ago the last one closed, so
+         * What the log says of Undos's own sockets when it tells that its own link may hold the port: how many are open now and how long ago the last one closed, so
          * a count that never goes back to zero (a socket opened and never closed) shows in the log.
          */
         fun ownHoldNote(open: Int = openNow.get(), lastClosed: Long = lastClosedMs, now: Long = MonotonicClock.nowMs()): String =

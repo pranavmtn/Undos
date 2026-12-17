@@ -82,7 +82,7 @@ fun SettingsScreen(
                     NowStrip()
                     // The experimental settings, at the top so they are easy to find; only a debug build has any (a release has no such section, not even its title).
                     ExperimentalGroup(settings, change)
-                    // Then REau's lock mode and the video's encoder: the two most important settings together (the lock mode first since 0.4.1, an official feature now).
+                    // Then Undos's lock mode and the video's encoder: the two most important settings together (the lock mode first since 0.4.1, an official feature now).
                     ScreenKeepGroup(settings, change)
                     LanguageGroup(actions.onLanguage)
                     MapGroup(settings, change)
@@ -177,7 +177,7 @@ private fun MapGroup(s: REauSettings, change: (REauSettings) -> Unit) {
             )
         }
         add {
-            // REau uses the location only with this on (on by default) and the permission given; it reads nothing before that.
+            // Undos uses the location only with this on (on by default) and the permission given; it reads nothing before that.
             SwitchRow(
                 stringResource(R.string.use_location_title), s.useLocation, { change(s.copy(useLocation = it)) }, "use_location", now = true,
                 sub = stringResource(R.string.use_location_sub),
@@ -283,7 +283,7 @@ private fun JoystickGroup(s: REauSettings, change: (REauSettings) -> Unit, onOpe
 }
 
 /**
- * The video's pace first (REau or Original, [VideoPaceChoice]: the one choice), then the two profiles, each by its name and one short line, the navigation
+ * The video's pace first (Undos or Original, [VideoPaceChoice]: the one choice), then the two profiles, each by its name and one short line, the navigation
  * profiles that choose between them, then the rate control mode and the keyframe's interval, always in sight. Everything but the pace is shown and locked.
  */
 @Composable

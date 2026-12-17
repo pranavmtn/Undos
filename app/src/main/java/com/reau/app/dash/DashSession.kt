@@ -166,7 +166,7 @@ class DashSession(
     @Volatile internal var onPanelScreen: ((PanelScreen?) -> Unit)? = null
 
     /**
-     * REau makes no video for the dash because it shows its analog screen ([com.reau.app.service.AnalogHold]): no watch counts the missing picture a fault. The first-ack watch is told
+     * Undos makes no video for the dash because it shows its analog screen ([com.reau.app.service.AnalogHold]): no watch counts the missing picture a fault. The first-ack watch is told
      * not to wait for a frame ([aliveWithoutAck]), as it is on a link that comes up with the projection stopped by the rider's exit; it stays so until the next connection, so the stream
      * that starts again afterwards does not wait for a first ack either. Only the start is told: giving the video back ([on] false) changes nothing.
      */
@@ -185,7 +185,7 @@ class DashSession(
     // One-shot: the dash's 09 06 55 while streaming, taken as "the dash is showing the stream" (the pace and the first-ack watch wait for it). Not a proof of a decoded
     // frame: it is a pair 5 to 10 s into the stream, measured in the dash's behaviour. If it never comes, the dash never took the stream — the likely "Timeout!" cause.
     @Volatile private var loggedFirstAck = false
-    // No notice of the dash is the receipt of a decoded frame (09 04 echoes REau's navigation latch 06 05, 09 06 55 comes 5 to 10 s into the stream, both measured in the dash's behaviour),
+    // No notice of the dash is the receipt of a decoded frame (09 04 echoes Undos's navigation latch 06 05, 09 06 55 comes 5 to 10 s into the stream, both measured in the dash's behaviour),
     // so nothing counts frames the dash decoded: the 5 s line of the stream has no `dash=` and the line of the stats has `acks=0`. It stays here for the day a real receipt is known.
     val decodedFrameCount: Long get() = 0L
 
@@ -253,7 +253,7 @@ class DashSession(
     // The dash's 09 04 (and any 09 06 that is not 55) told in the ride log, in every build; per connection.
     private val panelNotices = PanelNoticeWatch()
 
-    // The title of the card with no route: always REau (a card per app was written and never wired; taken out 27/10/2026).
+    // The title of the card with no route: always Undos (a card per app was written and never wired; taken out 27/10/2026).
     private val destinationName: String = DEFAULT_DESTINATION
 
     // Launched on the IO threads and cancelled by disconnect(), which runs on the service's worker or the IO scope: volatile, so
@@ -409,7 +409,7 @@ class DashSession(
      * A press with [code]: the info ring's switch ([RingCycle]) when it is on and the screen is a navigation one (on the menu and the apps the
      * choice stands, so the navigation comes back as the rider left it), and, with the maneuver switch off, the maneuver ring following the mode
      * the code says. True when the maneuver ring changed (the card goes at once); the info ring is on the video and needs no card.
-     * With REau's own call card on and the phone ringing or in a call ([callOwnsPress]) the presses are the call's (answer, decline, volume, end) and move no ring: not the
+     * With Undos's own call card on and the phone ringing or in a call ([callOwnsPress]) the presses are the call's (answer, decline, volume, end) and move no ring: not the
      * maneuver ring (a ride of 23/11/2026 hid it with the press that ended the call and showed it with the one that answered) and not the info ring's switch.
      */
     internal fun ringAfterPress(code: Int): Boolean {
@@ -425,7 +425,7 @@ class DashSession(
      */
     @Volatile var pressDropped: (code: Int) -> Boolean = { false }
 
-    /** Whether the phone rings or a call goes on with REau's own call card on, so the joystick's presses are the call's and move no ring ([com.reau.app.aa.JoystickMap.callOwnsPress]); the projection sets it. */
+    /** Whether the phone rings or a call goes on with Undos's own call card on, so the joystick's presses are the call's and move no ring ([com.reau.app.aa.JoystickMap.callOwnsPress]); the projection sets it. */
     @Volatile var callOwnsPress: () -> Boolean = { false }
 
     /** Whether a press of the down button may switch the info ring now: it is on, the button is its switch ([infoRingPress]) and the screen is a navigation one. */
@@ -604,7 +604,7 @@ class DashSession(
     private var lastCardState: DashCommands.CallState? = null
 
     /**
-     * With REau's own call card on ([com.reau.app.dash.CallCards], the "Aviso de chamada no painel" switch) the dash is told nothing of the call: no state (05 21) and no name
+     * With Undos's own call card on ([com.reau.app.dash.CallCards], the "Aviso de chamada no painel" switch) the dash is told nothing of the call: no state (05 21) and no name
      * (05 22) in the cards' round, and "no call" in the 1 Hz status, so it never opens its own call screen. The session still knows the call ([callerName]): the maneuver
      * ring stays shown for it. Turned on in the middle of a call, the one "no call" of the cards' round goes at once, for the dash to close the screen it already opened (only
      * if the round had sent the call before); turned off in the middle of one, the call is sent again at the next round.
@@ -826,7 +826,7 @@ class DashSession(
         if (echoNow != null) infoTitle.hold()
         val echoed = echoNow ?: infoTitle.page(n?.let { DashCommands.navMeters(it.primaryDist, it.primaryUnit) }, titlePagesShown)
         cardTitleOverride = echoed
-        // The action's name or the page for a moment, else the street while guiding, else REau.
+        // The action's name or the page for a moment, else the street while guiding, else Undos.
         return if (n != null) guidingRouteCard(n, echoed ?: n.road.ifBlank { destinationName }, projectionOn)
         else DashCommands.idleRouteCard(if (ringOn) idleCard else DashIdleCard.HIDDEN, echoed ?: destinationName, projectionOn, clockHHMM())
     }
@@ -947,9 +947,9 @@ class DashSession(
      * the time without the picture is not counted ([ImageGapClock.pausedByRider]).
      *
      * Only a NEW guidance opens it again ([RouteHold], [reopenProjection]): the first guidance after an exit made with none, or one that starts after Android Auto
-     * has been without guidance for [RouteHold.NEW_GUIDANCE_AFTER_MS]. The route that was active at the exit goes on in Android Auto (REau tells it nothing), and its
+     * has been without guidance for [RouteHold.NEW_GUIDANCE_AFTER_MS]. The route that was active at the exit goes on in Android Auto (Undos tells it nothing), and its
      * updates, and a recalculation (a gap of 1 to 7 s), are the SAME guidance: they open nothing. A change of destination that Android Auto makes without ever being
-     * 10 s without guidance reads as a recalculation and opens nothing either (Android Auto does not say the destination to REau). A button of the dash does not open
+     * 10 s without guidance reads as a recalculation and opens nothing either (Android Auto does not say the destination to Undos). A button of the dash does not open
      * it. A drop and a new link end the stop: the new link enters the navigation ([enterNavMode]) with nothing left of the exit, and the recovery button ends it too ([recoveryReleaseExit]).
      */
     internal fun exitNavigationConfirmed(sock: DashSocket) {
@@ -995,7 +995,7 @@ class DashSession(
     /**
      * The dash's 0x12 (09 00), which means two things that are the same on the wire: in its map mode with the projection on, the rider's yes to its own "Exit navigation?" box (it
      * sends the 0x12 only on the yes), and, elsewhere, a "back" it may send with no box at all (measured in the dash's behaviour). It is the exit ([exitNavigationConfirmed]) only
-     * when REau is in fact projecting the navigation: the session is STREAMING, the projection is not stopped already by the exit nor being recovered, the dash is not on its analog
+     * when Undos is in fact projecting the navigation: the session is STREAMING, the projection is not stopped already by the exit nor being recovered, the dash is not on its analog
      * screen (it shows no projection there) and not in its media mode ([panelMode]; a 0x12 there is its back out of the media mode). The guidance of Android Auto is not asked: the
      * box comes in the map mode with the projection on whether Android Auto guides or not, and the exit with none is the owner's decision of 28/11/2026 (the first guidance after it
      * opens the projection again). Anywhere else the 0x12 stops nothing and the ride log says why; Android Auto is told nothing either way. True when it was the exit.
@@ -1848,8 +1848,8 @@ class DashSession(
             if (tlv.type == 0x09 && tlv.sub == 0x06) {
                 com.reau.app.data.RideDiagnostics.log("dash", panelNotices.unknownIdr(tlv.value, MonotonicClock.nowMs(), noticeWhere()))
             }
-            // ── 09 04: the dash's echo of the navigation latch REau sends (06 05), measured in the dash's behaviour; it asks for nothing and the video goes on. One line per
-            // notice: 55 (latch on) is answered 06 12 as it always was; AA (latch off, at once after REau's 06 05 AA) and any other value are told and go on with the
+            // ── 09 04: the dash's echo of the navigation latch Undos sends (06 05), measured in the dash's behaviour; it asks for nothing and the video goes on. One line per
+            // notice: 55 (latch on) is answered 06 12 as it always was; AA (latch off, at once after Undos's 06 05 AA) and any other value are told and go on with the
             // telemetry. It is not the receipt of a decoded frame. ──
             if (tlv.type == 0x09 && tlv.sub == 0x04) {
                 com.reau.app.data.RideDiagnostics.log("dash", panelNotices.latchEcho(tlv.value, MonotonicClock.nowMs(), noticeWhere()))
@@ -1880,7 +1880,7 @@ class DashSession(
                 }
                 Dbg.i(TAG) { "JOYSTICK 09 00 → code 0x${(btn.toInt() and 0xFF).toString(16).uppercase()}" }
                 // Handed on right here, on this receive thread: the main thread was
-                // one more hop, and it waits whenever the REau screen is busy. The handler only maps the press and
+                // one more hop, and it waits whenever the Undos screen is busy. The handler only maps the press and
                 // queues it to Android Auto's own send thread; a failure in it must not end this loop.
                 try {
                     onButton?.invoke(event)
@@ -1941,7 +1941,7 @@ class DashSession(
     }
 
     /**
-     * One line per 09 06 55 that arrives: how many so far in this session, how long into the stream, in which state, and what REau did about it. They come in pairs,
+     * One line per 09 06 55 that arrives: how many so far in this session, how long into the stream, in which state, and what Undos did about it. They come in pairs,
      * the first 5 to 10 s into the stream. (The 09 04 have their own lines, [PanelNoticeWatch].)
      */
     private fun noticeLine(name: String, n: Int, did: String) {
@@ -2616,7 +2616,7 @@ class DashSession(
             heardFromDash && quietDash(rssiDbm, packets) ->
                 "Auth timed out — the dash answered but then sent almost nothing ($packets packets in ${waitedMs / 1_000} s, " +
                     (rssiDbm?.let { "with a good signal, $it dBm" } ?: "signal not read") +
-                    "): the dash went quiet on its side, which is not the distance and not a wrong name. REau tries again by itself."
+                    "): the dash went quiet on its side, which is not the distance and not a wrong name. Undos tries again by itself."
             heardFromDash && !keySeen ->
                 "Auth timed out — the dash answered but never sent its key (07 00 / 07 03), " +
                     "even after the burst was sent again $resends times" +

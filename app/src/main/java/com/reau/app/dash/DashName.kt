@@ -10,7 +10,7 @@ import android.os.Build
  * The dash checks its full name inside the encrypted handshake, so the prefix every dash's name begins with (`RE_`)
  * is never enough. Android only lets an app read the Wi-Fi scan, or the name of the network it joined, while the app
  * is in use (location "while in use"); a projection usually starts in the background, when Android Auto connects.
- * So the name is learned when the rider has REau on screen ([Learner]), and asked of Android once connected where
+ * So the name is learned when the rider has Undos on screen ([Learner]), and asked of Android once connected where
  * the system allows it ([callbackFlags]).
  */
 object DashName {

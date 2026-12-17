@@ -2,10 +2,10 @@ package com.reau.app.aa
 
 /**
  * Handshakes in a row that Android Auto never answered: its server can accept the connection and answer nothing, dozens
- * of times over minutes, until its own process dies, and REau used to say nothing. From the
+ * of times over minutes, until its own process dies, and Undos used to say nothing. From the
  * [threshold]-th in a row the receiver says so ([AaLinkState.UNRESPONSIVE]); an answered handshake starts again.
  *
- * [quick]: REau's last process was ended in the middle (an install or a forced stop): Android Auto's server is then
+ * [quick]: Undos's last process was ended in the middle (an install or a forced stop): Android Auto's server is then
  * left holding the old session and answers nothing until it is restarted (seen in use: 33 s of three rounds each
  * time), so the first unanswered handshake says so, until one is answered.
  */

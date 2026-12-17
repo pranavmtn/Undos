@@ -6,7 +6,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// The Aurum palette: REau's brand colours.
+// The Aurum palette: Undos's brand colours.
 
 // Aurum: the 5 brand colours
 val Ouro = Color(0xFFFF8A3D)       // main action, active states

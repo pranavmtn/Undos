@@ -8,7 +8,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * REau reads its OWN logcat (`logcat --pid`, no permission needed) into
+ * Undos reads its OWN logcat (`logcat --pid`, no permission needed) into
  * `diag/logcat-AAAAMMDD-HHMMSS.txt` while the app lives. It catches what goes only to logcat, the libraries' and the
  * system's messages about this process included. The reader is opened again if it dies ([LogcatPump]); a new file
  * starts at [MAX_FILE_BYTES], and the newest [KEEP_FILES] are kept; the whole folder stays under its ceiling

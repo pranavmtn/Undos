@@ -19,7 +19,7 @@ import com.reau.app.ui.theme.REauSpace
 
 /**
  * Asked before the network server is turned on with the projection running or the dash in use (the rule is
- * [com.reau.app.web.WebSwitch.needsConfirmation]): with it on, REau stops using the dash and the picture goes to the browser alone. Cancelar (or
+ * [com.reau.app.web.WebSwitch.needsConfirmation]): with it on, Undos stops using the dash and the picture goes to the browser alone. Cancelar (or
  * a tap outside) leaves the setting as it was; Ligar turns it on. Text and a question only: the server and the search for the dash do not change.
  */
 @Composable
@@ -27,7 +27,7 @@ internal fun WebOnDialog(onCancel: () -> Unit, onTurnOn: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     AlertDialog(
         onDismissRequest = onCancel,
-        // A touch here restarts the idle count of REau's lock mode (a dialog is a window of its own, which the activity does not hear).
+        // A touch here restarts the idle count of Undos's lock mode (a dialog is a window of its own, which the activity does not hear).
         modifier = Modifier.countsAsTouch(),
         icon = { MsIcon(R.drawable.ic_ms_error, 28.dp, StatusKind.CONNECTING.color()) },
         title = {

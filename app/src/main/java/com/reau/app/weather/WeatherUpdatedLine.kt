@@ -5,7 +5,7 @@ import java.util.Locale
 /** The ride log's line for a new forecast ([of]). */
 internal object WeatherUpdatedLine {
     /**
-     * The ride log's line for a new forecast, once per update: the weather code and the rain now that Open-Meteo said, and what REau
+     * The ride log's line for a new forecast, once per update: the weather code and the rain now that Open-Meteo said, and what Undos
      * tells the dash from them (the `06 08` icon and the temperature of [WeatherKeeper.forDash], the rain page of the info ring). The ride of 24/11/2026 had
      * a dash saying "cloudy" and a log that could not say whether that was the code. Never the place: no coordinates, no city.
      */

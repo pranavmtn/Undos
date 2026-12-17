@@ -27,7 +27,7 @@ internal fun ShortcutRows(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        val tile = Modifier.width(156.dp).fillMaxHeight()
+        val tile = Modifier.width(164.dp).fillMaxHeight()
         ShortcutTile(
             R.drawable.ic_ms_fit_screen, screenTitle, stringResource(R.string.tile_aa_screen_sub), extras.onShowAndroidAuto, tile,
             enabled = unavailable == null, reason = unavailable, onUnavailable = { why -> say("$screenTitle: ${why.lowercase()}.") },

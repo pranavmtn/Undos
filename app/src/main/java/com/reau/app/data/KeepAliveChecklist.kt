@@ -5,8 +5,8 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 
 /**
- * What the rider says he did on a phone whose maker closes apps (26/11/2026, A3 of the Xiaomi and realme plan): the ticks of the "Manter o REau vivo" page. It is
- * the rider's word and nothing REau read, so the page says it cannot check, and the log line says "rider says". The line is written at the start of every
+ * What the rider says he did on a phone whose maker closes apps (26/11/2026, A3 of the Xiaomi and realme plan): the ticks of the "Manter o Undos vivo" page. It is
+ * the rider's word and nothing Undos read, so the page says it cannot check, and the log line says "rider says". The line is written at the start of every
  * projection and when a tick changes, so the log of a ride that was closed carries what the rider had told about the phone's settings.
  */
 object KeepAliveChecklist {

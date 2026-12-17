@@ -25,10 +25,10 @@ import com.reau.app.dash.QuietGrace
 import com.reau.app.data.RideDiagnostics
 
 /**
- * `[system] …` lines for what the phone does around REau, for as long as the app lives (started by
+ * `[system] …` lines for what the phone does around Undos, for as long as the app lives (started by
  * REauApp, the log being the process's): the screen, doze, the battery saver, the charger, a low battery,
  * the default (data) network, and the app going to the background and back. The bike's network and Android Auto's
- * audio focus are written where REau handles them ([bikeNetwork], AapControl). No new permission.
+ * audio focus are written where Undos handles them ([bikeNetwork], AapControl). No new permission.
  */
 @Suppress("TooManyFunctions") // one small function per broadcast and per line; splitting them would only scatter the same thing
 object SystemEvents {
@@ -260,7 +260,7 @@ object SystemEvents {
     /** The default network became [kind] (wifi, cell…), or was lost (null). */
     internal fun dataNetwork(kind: String?): String = if (kind == null) "data network lost" else "data network available: $kind"
 
-    /** The bike's network, held by REau, came or went. */
+    /** The bike's network, held by Undos, came or went. */
     fun bikeNetwork(available: Boolean): String = "bike network " + if (available) "available" else "lost"
 
     /** Writes [line] under the `system` tag, and keeps it in the flight recorder of the dash link ([com.reau.app.dash.BlackBox]) with the clock in microseconds. */
@@ -273,7 +273,7 @@ object SystemEvents {
 
     /**
      * Doze and the saver as last heard. Android may hand a broadcast over late (a frozen process gets it when it thaws):
-     * one that finds the state REau last heard says so, instead of passing for a change that did not happen.
+     * one that finds the state Undos last heard says so, instead of passing for a change that did not happen.
      */
     internal class Toggles(private var lastDoze: Boolean? = null, private var lastSaver: Boolean? = null) {
         @Synchronized
@@ -283,7 +283,7 @@ object SystemEvents {
         fun saver(now: Boolean?): String = line("saver", now, lastSaver).also { lastSaver = now }
 
         private fun line(name: String, now: Boolean?, last: Boolean?): String =
-            "$name ${onOff(now)}" + if (now != null && now == last) " (came late: it changed and came back before REau heard)" else ""
+            "$name ${onOff(now)}" + if (now != null && now == last) " (came late: it changed and came back before Undos heard)" else ""
     }
 
     /**

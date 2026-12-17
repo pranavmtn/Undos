@@ -4,7 +4,7 @@ import java.net.InetAddress
 
 /**
  * When Android refuses to bind a socket to the dash's network (EPERM) while that network is alive (known to Android, Wi-Fi: it joined the dash
- * by itself while REau's request was open), REau tries **once** to open the sockets on the phone's own IPv4 address on that network, without the
+ * by itself while Undos's request was open), Undos tries **once** to open the sockets on the phone's own IPv4 address on that network, without the
  * binding, before it gives the network up. Nobody can promise that Android routes such a socket through the dash's Wi-Fi: so the route is proved
  * before it is used (the dash must answer **our greeting** with its RSA key within [PROOF_MS] of the moment it is ready for it, [proofStartMs]: its own heartbeat and telemetry arrive with or without the binding, and prove only the way in) and a try that proves nothing ends as the refusal always did
  * ([DashSession.onBindResult] with `refused`, the network dropped and asked for again later). A dead network, a network with no IPv4 address,

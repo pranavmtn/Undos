@@ -15,7 +15,7 @@ import java.util.Locale
 class RecordedMessage(val timeMs: Long, val channel: Int, val flags: Int, val payload: ByteArray) {
     val type: Int get() = ((payload[0].toInt() and 0xFF) shl 8) or (payload[1].toInt() and 0xFF)
 
-    /** One REau sent to Android Auto (a key, a wheel step, a touch), not one it got: a replay leaves it out. */
+    /** One Undos sent to Android Auto (a key, a wheel step, a touch), not one it got: a replay leaves it out. */
     val sent: Boolean get() = flags and SessionRecorder.SENT != 0
 }
 
@@ -29,7 +29,7 @@ class SessionRecording(val startedAtMs: Long, val messages: List<RecordedMessage
  * The recording holds the video of the session, so what was on the map: it stays in the app's own folder, off by
  * default, and kept until the recordings' ceiling ([com.reau.app.data.RecordingsSpace]) is reached, the oldest going first.
  *
- * Besides what Android Auto sent, the keys, wheel steps and touches REau sent to it ([writeSent]) are in the file, in their place in time, with
+ * Besides what Android Auto sent, the keys, wheel steps and touches Undos sent to it ([writeSent]) are in the file, in their place in time, with
  * [SENT] in their flags, so a session can be read together with what was done in it. They are the rider's use of the phone and the dash, which
  * is why the option is the rider's to switch on (Settings > Debug) and never leaves the phone by itself.
  *
@@ -82,7 +82,7 @@ internal class SessionRecorder(
     fun write(message: AapMessage) = put(message.channel, message.flags.toInt(), message.data, 0, message.size)
 
     /**
-     * A message REau sent ([frame], as it went out: channel, flags, length, type, body): kept with [SENT] in its flags and the
+     * A message Undos sent ([frame], as it went out: channel, flags, length, type, body): kept with [SENT] in its flags and the
      * payload as the read loop would have it (the two type bytes, then the body), so the file reads the same.
      */
     @Synchronized
@@ -216,7 +216,7 @@ internal class SessionRecorder(
     companion object {
         const val EXTENSION = "aasession"
 
-        /** The flag bit of a message REau sent; Android Auto's own flags use only the low nibble. */
+        /** The flag bit of a message Undos sent; Android Auto's own flags use only the low nibble. */
         const val SENT = 0x80
         private val MAGIC = byteArrayOf(0x52, 0x45, 0x41, 0x41) // "REAA"
 

@@ -5,7 +5,7 @@ package com.reau.app.dash
  * [DashReadings] keeps turned into things a rider reads. Pure, so a test can feed it the bytes of a real dash.
  *
  * Where the meanings come from: what the dash says by itself, observed on a real dash: on every connection
- * the dash says its settings (group 03), its firmware by partition (`0B02`, answering the `0A02` REau's burst sends) and
+ * the dash says its settings (group 03), its firmware by partition (`0B02`, answering the `0A02` Undos's burst sends) and
  * the variant and safe-mode flag (`0F0B`, `0F04`).
  */
 @Suppress("TooManyFunctions") // one small function per case; splitting them would only scatter the same thing

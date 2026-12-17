@@ -8,15 +8,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * The ONE notice of REau's lock mode (0.4.1, the owner's decisions of 28/11/2026), which takes the place of the notice of 0.4.0 for Xiaomi and realme phones: there
+ * The ONE notice of Undos's lock mode (0.4.1, the owner's decisions of 28/11/2026), which takes the place of the notice of 0.4.0 for Xiaomi and realme phones: there
  * are never two. It says how the lock mode works (tap Lock, pocket the phone and ride; drag to leave) and, on the phones whose makers close an app with the screen
  * off (the list: [com.reau.app.ui.KeepAliveGuide.lockListed]), points to the maker's steps the app already has. Four cases ([Kind]), one at a time ([pick]):
  *
- * - [Kind.AUTO_ON], on any phone: the system closed REau during a projection with the screen off, so the lock mode was turned on by itself ([autoOn]); told once.
+ * - [Kind.AUTO_ON], on any phone: the system closed Undos during a projection with the screen off, so the lock mode was turned on by itself ([autoOn]); told once.
  * - [Kind.CLEANED], on any phone, after [Kind.AUTO_ON] and before the others: the rider's own clearing of the recent apps ("OneKeyClean", "remove task", "swipeupclean")
- *   ended REau during a projection ([cleaned], 30/11/2026); told once for each such exit, and it points to the padlock in the recent apps. It is not the system's
+ *   ended Undos during a projection ([cleaned], 30/11/2026); told once for each such exit, and it points to the padlock in the recent apps. It is not the system's
  *   work, so it turns no lock mode on and says nothing of the system.
- * - [Kind.HOW]: how it works. On a phone of the list the mode comes on from the factory and this is shown only with the dash connected and ready and REau in front
+ * - [Kind.HOW]: how it works. On a phone of the list the mode comes on from the factory and this is shown only with the dash connected and ready and Undos in front
  *   (the state that shows the "Lock the screen" button, [panelReady]), at most [MAX_HOW] times in all (a count kept on the phone, one per opening of the app at
  *   most, apart from the suggestion's), and never again once the rider used the lock ([lockUsed]) or turned the mode off. On any other phone it is shown once,
  *   when the rider turns the switch on ([turnedOn]).
@@ -37,8 +37,8 @@ object LockModeNotice {
 
     /**
      * What [pick] reads: the phone is of the list, the switch as it is, and what the book keeps ([howCount] of "how it works", [suggestions], [autoOnPending],
-     * [lockUsed]: the rider went into the lock at least once, [cleanedPending]: the rider's clearing of the recent apps ended REau and the notice of it is not answered).
-     * [panelReady]: REau is in front and the dash is connected and ready ([ScreenLock.buttonShown]).
+     * [lockUsed]: the rider went into the lock at least once, [cleanedPending]: the rider's clearing of the recent apps ended Undos and the notice of it is not answered).
+     * [panelReady]: Undos is in front and the dash is connected and ready ([ScreenLock.buttonShown]).
      */
     data class Facts(
         val listed: Boolean, val lockMode: Boolean, val howCount: Int, val suggestions: Int, val autoOnPending: Boolean,
@@ -121,10 +121,10 @@ object LockModeNotice {
     }
 
     /**
-     * REau is in front and the dash is connected and ready ([ScreenLock.buttonShown], the state of the "Lock the screen" button), with the switch [lockMode] as it is:
+     * Undos is in front and the dash is connected and ready ([ScreenLock.buttonShown], the state of the "Lock the screen" button), with the switch [lockMode] as it is:
      * on a phone of the [listed] makers, "how it works" is due now, if the count and the rider's use of the lock allow it ([pick]). It is counted as shown here, once
-     * for a process, and not when another notice was already shown in it. Called again at each such moment, and a dash that connected with REau in the background
-     * is seen when REau comes back to the front with the dash still connected; with no dash nothing shows and nothing is counted.
+     * for a process, and not when another notice was already shown in it. Called again at each such moment, and a dash that connected with Undos in the background
+     * is seen when Undos comes back to the front with the dash still connected; with no dash nothing shows and nothing is counted.
      */
     fun panelReady(context: Context, listed: Boolean, lockMode: Boolean) = panelReady(Book.open(context), listed, lockMode)
 
@@ -241,7 +241,7 @@ object LockModeNotice {
 
     /** The ride log's line when the rider's clearing of the recent apps ended a projection ([exit] is the one told). */
     fun cleanedLine(exit: PastExit): String =
-        "the rider's clearing of the recent apps ended REau during the last projection " +
+        "the rider's clearing of the recent apps ended Undos during the last projection " +
             "(reason ${ExitReasons.reasonName(exit.reason)} (${exit.reason})): the rider is told"
 
     /**

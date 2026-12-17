@@ -3,7 +3,7 @@ package com.reau.app.service
 import java.util.Locale
 
 /**
- * The pocket's plan B of REau's lock mode (0.4.1, from the Xiaomi pilot's ride of 28/11/2026): "in the pocket" is the proximity sensor saying near OR the light sensor
+ * The pocket's plan B of Undos's lock mode (0.4.1, from the Xiaomi pilot's ride of 28/11/2026): "in the pocket" is the proximity sensor saying near OR the light sensor
  * saying dark. On that phone the proximity sensor said "far" as soon as the bike moved, with the phone in the rider's pocket (many recent phones have no optical sensor
  * there: the reading is made up from the earpiece and the movement, for a call, and Android hands it out as the ordinary proximity sensor with no way to ask for
  * another), so the screen stayed lit against the cloth for the whole ride and was touched by it. When the proximity says near, nothing changes: the proximity wake lock

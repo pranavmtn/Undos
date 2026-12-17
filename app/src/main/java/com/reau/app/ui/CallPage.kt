@@ -23,9 +23,9 @@ enum class CallEffect(val short: Int, val what: Int, val note: Int) {
 
 /**
  * The calls' controls, with nothing to pick: the same in the dash's two modes. Ringing, the left answers and the
- * right and the middle reject; up and down stay the page's, or do nothing with REau's own call card on ([callCard], [CallEffect.NOTHING_RINGING]). On a call the middle ends it.
- * While REau tells the dash of the call, up and down are the call's volume (the dash's own call screen sends them) and the left and the right are the dash's own (it sends no such
- * tap, [CallEffect.NOT_SENT]); with REau's own call card on ([callCard], which stops that, the dash then sending the plain codes of its two modes) the right raises the call's
+ * right and the middle reject; up and down stay the page's, or do nothing with Undos's own call card on ([callCard], [CallEffect.NOTHING_RINGING]). On a call the middle ends it.
+ * While Undos tells the dash of the call, up and down are the call's volume (the dash's own call screen sends them) and the left and the right are the dash's own (it sends no such
+ * tap, [CallEffect.NOT_SENT]); with Undos's own call card on ([callCard], which stops that, the dash then sending the plain codes of its two modes) the right raises the call's
  * volume and the left lowers it ([CallEffect.SIDE_VOLUME_UP], [CallEffect.SIDE_VOLUME_DOWN]) and up and down do nothing ([CallEffect.NOTHING]). JoystickMap does it; CallPageTest holds the two together.
  */
 object CallPage {

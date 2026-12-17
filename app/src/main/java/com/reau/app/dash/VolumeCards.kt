@@ -19,7 +19,7 @@ data class VolumeNotice(val card: VolumeCard, val text: String)
 
 /**
  * The volume card's decisions, with no Android class in them so the unit tests see them (the receiver that hears the phone's volume is
- * [com.reau.app.service.VolumeWatch]). The card is the REau's own notice of the phone's volume, drawn on the dash's video
+ * [com.reau.app.service.VolumeWatch]). The card is the Undos's own notice of the phone's volume, drawn on the dash's video
  * ([com.reau.app.video.VolumeCardInk]) whenever the music's or the call's volume changes, whoever changed it: the phone's buttons, a Bluetooth
  * intercom, the joystick's volume action. Time and replacement of one card by the next are [TimedShow]'s.
  */

@@ -42,7 +42,7 @@ class CallWords(
 data class CallNotice(val card: CallCard, val spans: List<CallSpan>, val battery: Boolean = false)
 
 /**
- * The call card's decisions, with no Android class in them so the unit tests see them. The card is REau's own pill at the top of the dash's video
+ * The call card's decisions, with no Android class in them so the unit tests see them. The card is Undos's own pill at the top of the dash's video
  * ([com.reau.app.video.CallCardInk]) for the whole call, in the place of the dash's own call screen: who calls (or the one called), the joystick's hints, the time of the call.
  */
 object CallCards {
@@ -161,7 +161,7 @@ object CallCards {
         }
 
         /**
-         * The rider declined the ringing call with the joystick (REau sent the decline): when it ends, it leaves no card, as it is not a missed call. Nothing when no call rings.
+         * The rider declined the ringing call with the joystick (Undos sent the decline): when it ends, it leaves no card, as it is not a missed call. Nothing when no call rings.
          * A decline on the phone itself cannot be told from a call that ended by itself.
          */
         @Synchronized

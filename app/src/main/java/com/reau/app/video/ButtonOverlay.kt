@@ -4,7 +4,7 @@ import com.reau.app.dash.protocol.DashButtonEvent
 import java.util.Locale
 
 /**
- * REau writes the code of the last dash button it was told of on the dash's own video, orange with a black border, behind a switch in the
+ * Undos writes the code of the last dash button it was told of on the dash's own video, orange with a black border, behind a switch in the
  * debug settings (the same way [StatsOverlay] writes the FPS and the bitrate, and set the same way). It stays until another button is pressed
  * or the switch is turned off. [x] and [y] are the top-left corner of the text's box and [size] the height of its letters, in pixels of the
  * dash's 526×300 frame ([DashGlass]). No Android in it: tested on the JVM.
@@ -31,7 +31,7 @@ data class ButtonOverlay(
         /** The last button the dash sent, for the preview too (the stream and the screen are in the one process); null before the first. */
         @Volatile var latest: ButtonText? = null
 
-        /** The text for [event]: its code in hex, its name in REau, and [detail] (what REau did with it: the log line's first words). */
+        /** The text for [event]: its code in hex, its name in Undos, and [detail] (what Undos did with it: the log line's first words). */
         fun textFor(event: DashButtonEvent, detail: String? = null): ButtonText =
             ButtonText(String.format(Locale.US, "0x%02X", event.code), event::class.simpleName.orEmpty(), detail.orEmpty())
     }

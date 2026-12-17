@@ -19,7 +19,7 @@ import com.reau.app.data.RideDiagnostics
  * and hands them to the one shared [ScreenTrace]. It listens to nothing of its own: [ScreenKeeper] (its receiver of SCREEN_OFF, SCREEN_ON and USER_PRESENT, its display listener
  * and its 5 s tick), [com.reau.app.ui.ScreenLockMode] (its display listener and SCREEN_OFF receiver) and [com.reau.app.ui.LockOverHost] (its unlock receiver and the result of the
  * dismiss) call in when they hear something, so nothing here runs per video frame and nothing is registered twice. It is begun by each of the two ([SOURCE_KEEPER], [SOURCE_LOCK])
- * and runs while either is on: the lock screen is watched whenever the keeper runs, with REau's own lock mode or without, and a snapshot is written at once and every [LockLog.SNAPSHOT_MS].
+ * and runs while either is on: the lock screen is watched whenever the keeper runs, with Undos's own lock mode or without, and a snapshot is written at once and every [LockLog.SNAPSHOT_MS].
  * Nothing needs a new permission: the sticky battery broadcast, the keyguard and the power manager are free to read. A failed read is a warning (said once per watch, not at every look).
  * Main thread only.
  */
@@ -29,7 +29,7 @@ internal object ScreenWatch {
     /** The source that is [ScreenKeeper] (the projection runs with the switch on). */
     const val SOURCE_KEEPER = "keeper"
 
-    /** The source that is REau's own lock mode. */
+    /** The source that is Undos's own lock mode. */
     const val SOURCE_LOCK = "lock"
 
     private val trace = ScreenTrace { RideDiagnostics.log(LockLog.TAG, it) }
@@ -106,7 +106,7 @@ internal object ScreenWatch {
         main.postDelayed(next, LockLog.SNAPSHOT_MS)
     }
 
-    /** The minute's line: what the phone is, what REau's window is, the proximity lock, the projection and the battery. */
+    /** The minute's line: what the phone is, what Undos's window is, the proximity lock, the projection and the battery. */
     private fun snapshot() {
         val context = app ?: return
         val at = now()

@@ -4,7 +4,7 @@ import android.os.SystemClock
 import com.reau.app.dash.protocol.Tlv
 
 /**
- * The flight recorder of the dash link (0.3.99 test build): a ring in memory of the last datagrams REau sent to the dash and the last the dash sent back, each with the
+ * The flight recorder of the dash link (0.3.99 test build): a ring in memory of the last datagrams Undos sent to the dash and the last the dash sent back, each with the
  * phone's clock in microseconds, kept always (the detailed log off), and written to the ride log only when the dash goes silent ([BlackBoxReport] reads it). The seconds-scale
  * records ([PacketTrail], [SendTail]) cannot tell a burst of a few milliseconds from a steady flow; this can.
  *

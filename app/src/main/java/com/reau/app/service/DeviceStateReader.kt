@@ -27,7 +27,7 @@ import com.reau.app.data.RideDiagnostics
 
 /**
  * Reads the phone's [DeviceState] with no new permission: the battery from its sticky
- * broadcast, PowerManager, the memory, the bike's Wi-Fi ([bikeNetwork], held by REau) and the default network.
+ * broadcast, PowerManager, the memory, the bike's Wi-Fi ([bikeNetwork], held by Undos) and the default network.
  * Whatever cannot be read stays null.
  */
 class DeviceStateReader(private val context: Context, private val bikeNetwork: () -> Network?) {
@@ -47,7 +47,7 @@ class DeviceStateReader(private val context: Context, private val bikeNetwork: (
     }
 
     /**
-     * REau's standby bucket and whether its background use is restricted (both API 28, own package, no permission), and the USB debugging and developer options switches;
+     * Undos's standby bucket and whether its background use is restricted (both API 28, own package, no permission), and the USB debugging and developer options switches;
      * each one that fails is unknown, never a throw (26/11/2026: what the system had decided about the app was not in any log).
      */
     fun appStandby(): AppStandby.Reading = AppStandby.Reading(
@@ -62,7 +62,7 @@ class DeviceStateReader(private val context: Context, private val bikeNetwork: (
         runCatching { android.provider.Settings.Global.getInt(context.contentResolver, name) != 0 }.getOrNull()
 
     /**
-     * Gives the system REau's state summary for this process (API 30, up to 128 bytes): it comes back in the `ApplicationExitInfo` of this process's death
+     * Gives the system Undos's state summary for this process (API 30, up to 128 bytes): it comes back in the `ApplicationExitInfo` of this process's death
      * ([com.reau.app.data.ProcessStateSummary], 26/11/2026). A failure is never a throw.
      */
     fun keepSummary(bytes: ByteArray) {
@@ -121,7 +121,7 @@ class DeviceStateReader(private val context: Context, private val bikeNetwork: (
     }
 
     companion object {
-        /** The bike's Wi-Fi as Android reads it on [network] (held by REau); null when it is not there or not readable. */
+        /** The bike's Wi-Fi as Android reads it on [network] (held by Undos); null when it is not there or not readable. */
         fun bikeWifi(context: Context, network: Network?): DeviceState.BikeWifi? = runCatching {
             network ?: return null
             val connectivity = context.getSystemService(ConnectivityManager::class.java)
