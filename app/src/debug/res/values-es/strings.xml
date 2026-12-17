@@ -8,7 +8,7 @@
     <string name="debug_warn_no_dash">Tablero perdido, proyección detenida</string>
     <string name="debug_warn_channel">Abrir el canal de alertas</string>
     <string name="debug_fault_title">Simular fallos</string>
-    <string name="debug_fault_sub">Con la proyección en marcha. RideDash debe recuperarse solo.</string>
+    <string name="debug_fault_sub">Con la proyección en marcha. Undos debe recuperarse solo.</string>
     <string name="debug_fault_decoder">Bloquear el decodificador</string>
     <string name="debug_fault_keyframe">Pedir un cuadro completo</string>
     <string name="debug_fault_decoder_what">Bloquear el decodificador: el vigilante lo reinicia en 3 s.</string>
@@ -23,7 +23,7 @@
     <string name="debug_arrow_unnamed">sin nombre todavía: anota lo que dibuja el tablero</string>
     <string name="debug_arrow_hidden">oculta la burbuja</string>
     <string name="debug_brand_title">Fingir la marca del celular</string>
-    <string name="debug_brand_sub">Hace que la app lea otra marca, para ver el valor por defecto y el aviso del modo de bloqueo y la tarjeta y la página \"Mantener RideDash vivo\" como las vería un piloto de esa marca (una por familia: Xiaomi vale por Redmi y POCO, realme por OPPO y OnePlus, vivo por iQOO, Huawei por Honor). Para la tarjeta, el celular debe haberse unido al tablero una vez. El registro dice, en cada sesión, cuándo una marca está fingida. La elección queda guardada y sobrevive a reiniciar la app y el celular, hasta que elijas la real otra vez.</string>
+    <string name="debug_brand_sub">Hace que la app lea otra marca, para ver el valor por defecto y el aviso del modo de bloqueo y la tarjeta y la página \"Mantener Undos vivo\" como las vería un piloto de esa marca (una por familia: Xiaomi vale por Redmi y POCO, realme por OPPO y OnePlus, vivo por iQOO, Huawei por Honor). Para la tarjeta, el celular debe haberse unido al tablero una vez. El registro dice, en cada sesión, cuándo una marca está fingida. La elección queda guardada y sobrevive a reiniciar la app y el celular, hasta que elijas la real otra vez.</string>
     <string name="debug_brand_real">La real</string>
     <string name="debug_brand_xiaomi">Como Xiaomi</string>
     <string name="debug_brand_realme">Como realme</string>

@@ -8,7 +8,7 @@
     <string name="debug_warn_no_dash">Dash gone, projection stopped</string>
     <string name="debug_warn_channel">Open the alerts channel</string>
     <string name="debug_fault_title">Simulate failures</string>
-    <string name="debug_fault_sub">With the projection running. RideDash should recover by itself.</string>
+    <string name="debug_fault_sub">With the projection running. Undos should recover by itself.</string>
     <string name="debug_fault_decoder">Stall the decoder</string>
     <string name="debug_fault_keyframe">Ask for a full frame</string>
     <string name="debug_fault_decoder_what">Stall the decoder: the watch restarts it in 3 s.</string>
@@ -23,7 +23,7 @@
     <string name="debug_arrow_unnamed">no name yet: write down what the dash draws</string>
     <string name="debug_arrow_hidden">hides the bubble</string>
     <string name="debug_brand_title">Fake the phone\'s brand</string>
-    <string name="debug_brand_sub">Makes the app read another brand, to see the lock mode\'s default and notice and the \"Keep RideDash running\" card and page as a rider of that brand would (one per family: Xiaomi for Redmi and POCO, realme for OPPO and OnePlus, vivo for iQOO, Huawei for Honor). The phone must have joined the dash once for the card. The log says, in each session, when a brand is faked. The choice is kept across restarts of the app and of the phone, until you pick the real one again.</string>
+    <string name="debug_brand_sub">Makes the app read another brand, to see the lock mode\'s default and notice and the \"Keep Undos running\" card and page as a rider of that brand would (one per family: Xiaomi for Redmi and POCO, realme for OPPO and OnePlus, vivo for iQOO, Huawei for Honor). The phone must have joined the dash once for the card. The log says, in each session, when a brand is faked. The choice is kept across restarts of the app and of the phone, until you pick the real one again.</string>
     <string name="debug_brand_real">The real one</string>
     <string name="debug_brand_xiaomi">As Xiaomi</string>
     <string name="debug_brand_realme">As realme</string>

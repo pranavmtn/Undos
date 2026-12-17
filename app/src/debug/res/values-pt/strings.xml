@@ -8,7 +8,7 @@
     <string name="debug_warn_no_dash">Painel sumiu, projeção parada</string>
     <string name="debug_warn_channel">Abrir o canal de alertas</string>
     <string name="debug_fault_title">Simular falhas</string>
-    <string name="debug_fault_sub">Com a projeção rodando. O RideDash deve se recuperar sozinho.</string>
+    <string name="debug_fault_sub">Com a projeção rodando. O Undos deve se recuperar sozinho.</string>
     <string name="debug_fault_decoder">Travar o decodificador</string>
     <string name="debug_fault_keyframe">Pedir um quadro completo</string>
     <string name="debug_fault_decoder_what">Travar o decodificador: o vigia o reinicia em 3 s.</string>
@@ -23,7 +23,7 @@
     <string name="debug_arrow_unnamed">sem nome ainda: anote o que o painel desenha</string>
     <string name="debug_arrow_hidden">esconde a bolha</string>
     <string name="debug_brand_title">Fingir a marca do celular</string>
-    <string name="debug_brand_sub">Faz o app ler outra marca, para ver o padrão e o aviso do modo de bloqueio e o cartão e a página \"Manter o RideDash vivo\" como um piloto daquela marca veria (uma por família: Xiaomi vale por Redmi e POCO, realme por OPPO e OnePlus, vivo por iQOO, Huawei por Honor). Para o cartão, o celular precisa ter unido o painel uma vez. O registro diz, em cada sessão, quando uma marca está fingida. A escolha fica gravada e sobrevive a reiniciar o app e o celular, até você escolher a real de novo.</string>
+    <string name="debug_brand_sub">Faz o app ler outra marca, para ver o padrão e o aviso do modo de bloqueio e o cartão e a página \"Manter o Undos vivo\" como um piloto daquela marca veria (uma por família: Xiaomi vale por Redmi e POCO, realme por OPPO e OnePlus, vivo por iQOO, Huawei por Honor). Para o cartão, o celular precisa ter unido o painel uma vez. O registro diz, em cada sessão, quando uma marca está fingida. A escolha fica gravada e sobrevive a reiniciar o app e o celular, até você escolher a real de novo.</string>
     <string name="debug_brand_real">A real</string>
     <string name="debug_brand_xiaomi">Como Xiaomi</string>
     <string name="debug_brand_realme">Como realme</string>

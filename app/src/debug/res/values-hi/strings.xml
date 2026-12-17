@@ -9,7 +9,7 @@
     <string name="debug_warn_no_dash">डैश गया, प्रोजेक्शन रुका</string>
     <string name="debug_warn_channel">अलर्ट चैनल खोलें</string>
     <string name="debug_fault_title">खराबियाँ आज़माएँ</string>
-    <string name="debug_fault_sub">प्रोजेक्शन चालू रहते हुए। RideDash को अपने आप ठीक हो जाना चाहिए।</string>
+    <string name="debug_fault_sub">प्रोजेक्शन चालू रहते हुए। Undos को अपने आप ठीक हो जाना चाहिए।</string>
     <string name="debug_fault_decoder">डिकोडर अटकाएँ</string>
     <string name="debug_fault_keyframe">पूरा फ़्रेम माँगें</string>
     <string name="debug_fault_decoder_what">डिकोडर अटकाएँ: निगरानी उसे 3 s में दोबारा शुरू करती है।</string>
@@ -24,7 +24,7 @@
     <string name="debug_arrow_unnamed">अभी नाम नहीं: डैश जो बनाता है, उसे लिख लें</string>
     <string name="debug_arrow_hidden">बबल छिपाता है</string>
     <string name="debug_brand_title">फ़ोन का ब्रांड नकली दिखाएँ</string>
-    <string name="debug_brand_sub">ऐप को दूसरा ब्रांड पढ़वाता है, ताकि लॉक मोड का डिफ़ॉल्ट और सूचना और \"RideDash को चालू रखें\" का कार्ड और पेज वैसा दिखे जैसा उस ब्रांड के राइडर को दिखेगा (हर परिवार से एक: Xiaomi में Redmi और POCO, realme में OPPO और OnePlus, vivo में iQOO, Huawei में Honor)। कार्ड के लिए फ़ोन का डैश से एक बार जुड़ा होना ज़रूरी है। लॉग हर सत्र में बताता है कि ब्रांड नकली है। चुनाव सहेजा जाता है और ऐप या फ़ोन दोबारा शुरू करने पर भी बना रहता है, जब तक आप फिर असली न चुनें।</string>
+    <string name="debug_brand_sub">ऐप को दूसरा ब्रांड पढ़वाता है, ताकि लॉक मोड का डिफ़ॉल्ट और सूचना और \"Undos को चालू रखें\" का कार्ड और पेज वैसा दिखे जैसा उस ब्रांड के राइडर को दिखेगा (हर परिवार से एक: Xiaomi में Redmi और POCO, realme में OPPO और OnePlus, vivo में iQOO, Huawei में Honor)। कार्ड के लिए फ़ोन का डैश से एक बार जुड़ा होना ज़रूरी है। लॉग हर सत्र में बताता है कि ब्रांड नकली है। चुनाव सहेजा जाता है और ऐप या फ़ोन दोबारा शुरू करने पर भी बना रहता है, जब तक आप फिर असली न चुनें।</string>
     <string name="debug_brand_real">असली वाला</string>
     <string name="debug_brand_xiaomi">Xiaomi जैसा</string>
     <string name="debug_brand_realme">realme जैसा</string>

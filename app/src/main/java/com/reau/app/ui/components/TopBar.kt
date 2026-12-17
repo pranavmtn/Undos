@@ -122,7 +122,7 @@ internal fun brandTitle(title: String, gold: Color): AnnotatedString = buildAnno
             break
         }
         append(title.substring(from, at + 2))
-        withStyle(SpanStyle(color = gold)) { append("Dash") }
+        withStyle(SpanStyle(color = gold)) { append("dos") }
         from = at + 4
     }
 }
@@ -178,7 +178,7 @@ fun BrandName(
     val gold = au
     Text(
         buildAnnotatedString {
-            withStyle(SpanStyle(color = re)) { append("Ride") }
+            withStyle(SpanStyle(color = re)) { append("Un") }
             withStyle(SpanStyle(color = gold)) { append("au") }
         },
         style = MaterialTheme.typography.displaySmall.copy(fontSize = size, lineHeight = size),

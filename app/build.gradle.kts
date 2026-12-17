@@ -67,9 +67,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.ridedash"
+        applicationId = "app.undos"
         // The package the app is known by (the shortcut of the icon names it: res/xml/shortcuts.xml); the debug build below has its own.
-        resValue("string", "reau_application_id", "app.ridedash")
+        resValue("string", "reau_application_id", "app.undos")
         // API 29 is the real floor: the dash link is built on WifiNetworkSpecifier and
         // ConnectivityManager.requestNetwork(specifier), both added in API 29.
         minSdk = 29
@@ -118,7 +118,7 @@ android {
             // settings, pairing or logs. The code keeps its namespace (R, BuildConfig stay com.reau.app); only the package the phone knows changes. The name and
             // the icon of the Dev are in src/debug/res; the two cannot project at once (ProjectionLock).
             applicationIdSuffix = ".dev"
-            resValue("string", "reau_application_id", "app.ridedash.dev")
+            resValue("string", "reau_application_id", "app.undos.dev")
             versionNameSuffix = "-dev+$buildTimestamp"
             // Only makes the JVM unit tests write their coverage data (see jacocoTestReport); the APK is not instrumented.
             enableUnitTestCoverage = true
