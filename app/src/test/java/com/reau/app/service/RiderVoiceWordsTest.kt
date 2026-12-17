@@ -34,9 +34,9 @@ class RiderVoiceWordsTest {
         assertEquals("Painel de volta.", text("values-pt", "voice_dash_back"))
         assertEquals("Wi-Fi do celular desligado.", text("values-pt", "voice_wifi_off"))
         // 26/11/2026 (A8): said when the app came back by itself after the phone's system ended it.
-        assertEquals("O REau voltou.", text("values-pt", "voice_app_back"))
-        assertEquals("REau is back.", text("values", "voice_app_back"))
-        assertEquals("REau volvió.", text("values-es", "voice_app_back"))
+        assertEquals("O Undos voltou.", text("values-pt", "voice_app_back"))
+        assertEquals("Undos is back.", text("values", "voice_app_back"))
+        assertEquals("Undos volvió.", text("values-es", "voice_app_back"))
         // The existing notice does not say the video is lowered (it says to take the phone out of the sun), so the phrase says what the notice says.
         assertTrue(text("values-pt", "voice_phone_hot").startsWith("Celular quente."))
         for (name in listOf("voice_dash_gone", "voice_dash_back", "voice_phone_hot", "voice_wifi_off", "voice_app_back")) {
@@ -56,7 +56,7 @@ class RiderVoiceWordsTest {
     @Test
     fun `the phrase of the app coming back is short, has no placeholder, and is in Hindi too`() {
         val hindi = text("values-hi", "voice_app_back")
-        assertTrue(hindi, hindi.contains("REau") && hindi.endsWith("।") && "%" !in hindi && hindi.length < 80)
+        assertTrue(hindi, hindi.contains("Undos") && hindi.endsWith("।") && "%" !in hindi && hindi.length < 80)
     }
 
     @Test

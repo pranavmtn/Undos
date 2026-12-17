@@ -8,7 +8,7 @@ import org.junit.Test
 /**
  * On the permissions page, a button to ask for what is not granted. Each row knows how:
  * a runtime permission by Android's dialog (the two phone ones together, the two location ones together, and location
- * only when the rider allowed REau to use it), the battery by Android's own request; the ones granted at install, a library's, or one already granted ask nothing.
+ * only when the rider allowed Undos to use it), the battery by Android's own request; the ones granted at install, a library's, or one already granted ask nothing.
  */
 class AppPermissionsAskTest {
     private val sdk = 34
@@ -25,7 +25,7 @@ class AppPermissionsAskTest {
     }
 
     @Test
-    fun `location is asked only when the rider allowed REau to use it`() {
+    fun `location is asked only when the rider allowed Undos to use it`() {
         assertNull(AppPermissions.ask(row("android.permission.ACCESS_FINE_LOCATION"), sdk, locationAllowed = false))
         assertEquals(
             Ask.Runtime(listOf("android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION")),

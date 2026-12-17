@@ -8,7 +8,7 @@ import org.junit.Test
 
 /**
  * The junction of 0.4.1 (28/11/2026), point by point, where the proof is how the code is put together: what the 0.4.0 sends or does that the 0.3.100's "send only what changed"
- * ([SendOnChange]) did not know, and the 0.4.0's resume after the system closed REau against the 0.3.100's lock mode. The behaviour on the wire is
+ * ([SendOnChange]) did not know, and the 0.4.0's resume after the system closed Undos against the 0.3.100's lock mode. The behaviour on the wire is
  * [DashSessionSendOnChangeJoinTest]'s and DashSessionSendOnChangeTest's.
  */
 class SendOnChangeJoinIsWiredTest {
@@ -59,7 +59,7 @@ class SendOnChangeJoinIsWiredTest {
     }
 
     @Test
-    fun `a resume after the system closed REau is a new process and a new session, and every link begins the filter from nothing`() {
+    fun `a resume after the system closed Undos is a new process and a new session, and every link begins the filter from nothing`() {
         val session = code("dash/DashSession.kt")
         assertTrue("one filter per session object", "internal val change = SendOnChange(refreshMs = timing.reaffirmMs)" in session)
         val open = session.between("sock.stats = stats", "auth = DashAuth(ssid)")

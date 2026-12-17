@@ -13,7 +13,7 @@ import org.junit.Test
 
 /**
  * The sound of the web server: where Android Auto's sound goes, on the phone only (as always), in the browser only, or
- * in both. Anything but "on the phone only" needs Android Auto to send the sound to REau (the media and guidance
+ * in both. Anything but "on the phone only" needs Android Auto to send the sound to Undos (the media and guidance
  * sinks), and that depends on the mode alone: the browser switch going on and off does not take a new Android Auto
  * session.
  */

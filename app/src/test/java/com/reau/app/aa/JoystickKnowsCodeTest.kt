@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * Which button codes of the dash REau has a meaning for, for the projection's `resumo` (`buttons unknown=`): the ones [DashButtonEvent] names, and the
+ * Which button codes of the dash Undos has a meaning for, for the projection's `resumo` (`buttons unknown=`): the ones [DashButtonEvent] names, and the
  * ones the page reads from an unnamed code (the dash's notice 0x0B, the call volume 0x03 and 0x04, the call screen's 0x01, 0x02 and 0x16, the map's
  * down 0x15). Anything else is a code nobody explained, 0x20 among them.
  */

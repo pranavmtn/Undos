@@ -39,7 +39,7 @@ class ScreenWatchIsWiredTest {
         val off = keeper.between("private fun turnOff()", "private fun screenOff(")
         assertTrue(off, "ScreenWatch.end(ScreenWatch.SOURCE_KEEPER)" in off)
         assertTrue("only when it was on", off.indexOf("val heard = receiver ?: return") < off.indexOf("ScreenWatch.end("))
-        assertTrue("the lock screen is watched with no condition on REau's own lock mode", "ScreenWatch.SOURCE_LOCK" !in keeper)
+        assertTrue("the lock screen is watched with no condition on Undos's own lock mode", "ScreenWatch.SOURCE_LOCK" !in keeper)
     }
 
     @Test

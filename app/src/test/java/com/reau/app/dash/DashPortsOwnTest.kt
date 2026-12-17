@@ -6,8 +6,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The dash's port held by REau's own link that has not let go yet is not "another app" (report of 02/12/2026: five starts 0.1 to 0.2 s after a stop were
- * told the port was taken, and the first one was REau's own socket, still closing). The bind and the clock are given in, so no real port or time is used.
+ * The dash's port held by Undos's own link that has not let go yet is not "another app" (report of 02/12/2026: five starts 0.1 to 0.2 s after a stop were
+ * told the port was taken, and the first one was Undos's own socket, still closing). The bind and the clock are given in, so no real port or time is used.
  */
 class DashPortsOwnTest {
     private class Scene(var heldUntilMs: Long, var ownMayHold: Boolean) {
@@ -34,17 +34,17 @@ class DashPortsOwnTest {
     }
 
     @Test
-    fun `a port REau's own link lets go of within the wait is free, and the log says how long it took`() {
+    fun `a port Undos's own link lets go of within the wait is free, and the log says how long it took`() {
         val scene = Scene(heldUntilMs = 300, ownMayHold = true)
         assertEquals(DashPorts.PortState.FREE, scene.state())
         assertEquals(1, scene.said.size)
-        assertTrue(scene.said[0], scene.said[0].contains("REau's own") && scene.said[0].contains("ms"))
+        assertTrue(scene.said[0], scene.said[0].contains("Undos's own") && scene.said[0].contains("ms"))
         assertTrue("the count of open sockets is in the line: ${scene.said[0]}", scene.said[0].contains("open now: 2"))
         assertTrue("waited about 300 ms: ${scene.now}", scene.now in 300L..400L)
     }
 
     @Test
-    fun `a port held for good while REau's own link may hold it is the own link's and not another app's`() {
+    fun `a port held for good while Undos's own link may hold it is the own link's and not another app's`() {
         val scene = Scene(heldUntilMs = Long.MAX_VALUE, ownMayHold = true)
         assertEquals(DashPorts.PortState.OWN, scene.state(waitMs = 1_000))
         assertTrue("it waited the whole limit: ${scene.now}", scene.now >= 1_000)
@@ -53,7 +53,7 @@ class DashPortsOwnTest {
     }
 
     @Test
-    fun `a port held while REau's own link cannot hold it is another app's, with no wait and the old line`() {
+    fun `a port held while Undos's own link cannot hold it is another app's, with no wait and the old line`() {
         val scene = Scene(heldUntilMs = Long.MAX_VALUE, ownMayHold = false)
         assertEquals(DashPorts.PortState.TAKEN, scene.state())
         assertEquals("no wait for another app", 0L, scene.now)

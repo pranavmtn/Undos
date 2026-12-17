@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The retry pace of a dash gone: with the bike switched off and the projection on, REau once asked for the dash's
+ * The retry pace of a dash gone: with the bike switched off and the projection on, Undos once asked for the dash's
  * network about once a minute for 40 minutes, with no end (it now stops by itself after 20). Within the first five minutes no wait passes half a minute
  * (the short ones of a quick drop stay, so a dash that comes back at once is back at once); from five minutes on, one
  * try a minute, until the dash has been gone for [ProjectionMachine.NO_DASH_STOP_MS] and the projection stops by itself.

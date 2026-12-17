@@ -14,7 +14,7 @@ class AndroidAutoDialsInTest {
     }
 
     @Test
-    fun `17 4 and newer are dialled by REau`() {
+    fun `17 4 and newer are dialled by Undos`() {
         assertFalse(AndroidAuto.dialsIn("17.4.663000-release"))
         assertFalse(AndroidAuto.dialsIn("17.9.664004-release"))
         assertFalse(AndroidAuto.dialsIn("18.0.1"))

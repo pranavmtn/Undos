@@ -7,7 +7,7 @@ import java.io.File
 
 /**
  * What the app says of an Android Auto that accepts the connection and does not answer: with its battery restricted, Android freezes it between
- * sessions, and opening it brings it back. It no longer says it "may be closing a session this REau did not see end".
+ * sessions, and opening it brings it back. It no longer says it "may be closing a session this Undos did not see end".
  */
 class AaFrozenTextsTest {
     private val receiver = File("src/main/java/com/reau/app/aa/AaReceiver.kt").readText()
@@ -15,7 +15,7 @@ class AaFrozenTextsTest {
     @Test
     fun `the log says Android Auto may be frozen by Android and that opening it usually clears it`() {
         assertTrue(receiver.contains("Android Auto may be frozen by Android (restricted battery), which usually clears when it is opened"))
-        assertFalse("the old sentence is gone", receiver.contains("closing a session this REau did not see end"))
+        assertFalse("the old sentence is gone", receiver.contains("closing a session this Undos did not see end"))
     }
 
     @Test

@@ -127,7 +127,7 @@ class WaitingForAndroidAutoTest {
         assertFalse(w.isWaiting)
     }
 
-    // The dash's analog screen (its 09 07): on a debug build REau holds Android Auto's video focus away, so no picture comes and none is expected. Measured in the dash's behaviour and in
+    // The dash's analog screen (its 09 07): on a debug build Undos holds Android Auto's video focus away, so no picture comes and none is expected. Measured in the dash's behaviour and in
     // a ride's log: the link went ACTIVE 0,6 s after the dash was connected and the notice came 5 s later for a picture that was never to arrive.
 
     /** The ride of the report: the dash connected and analog, Android Auto dialling, then answering, then silent of pictures by design. */

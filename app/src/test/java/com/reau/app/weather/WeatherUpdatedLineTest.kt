@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The ride log's line for a new forecast says what Open-Meteo gave (the weather code and the rain now) and what REau tells the dash from it
+ * The ride log's line for a new forecast says what Open-Meteo gave (the weather code and the rain now) and what Undos tells the dash from it
  * (the `06 08` icon, the temperature, the info ring's rain page), once per update and never the place (pendency 38: on 24/11/2026 the dash said
  * "cloudy" and the log could not say whether that was what the service had sent).
  */

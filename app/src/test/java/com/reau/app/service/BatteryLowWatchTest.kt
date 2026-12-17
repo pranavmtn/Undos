@@ -7,7 +7,7 @@ import org.junit.Test
 
 /**
  * Plan 35, step E (26/11/2026): the rider is told once per projection when the battery is at 10 % or under with no charger (the ride of 25/11/2026 went from 12 % to 4 %
- * in about 2 minutes at 3.0 V and the system closed REau twice). The rule is [BatteryLowWatch]; where it is fed from and what it shows are in BatteryLowIsWiredTest.
+ * in about 2 minutes at 3.0 V and the system closed Undos twice). The rule is [BatteryLowWatch]; where it is fed from and what it shows are in BatteryLowIsWiredTest.
  * The dash's pill is another decision of the same watch (the owner of 26/11/2026: it alternates, a minute on and a minute out, while the battery is low with no charger):
  * when it starts, is kept and stops, and why.
  */
@@ -222,7 +222,7 @@ class BatteryLowWatchTest {
     }
 
     @Test
-    fun `a projection resumed after the system closed REau does not tell again what the ride's mark says was told`() {
+    fun `a projection resumed after the system closed Undos does not tell again what the ride's mark says was told`() {
         val resumed = BatteryLowWatch(alreadyTold = true)
         assertEquals("the same low battery, the same ride: nothing", listOf(false, false, false), resumed.run(9 to false, 7 to false, 4 to false))
         assertEquals("but the pill is not the notice: the rider must see it on the dash after the resume", start, resumed.pillStep(true))

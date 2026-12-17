@@ -46,7 +46,7 @@ class NetworkBlockBindRefusalTest {
     }
 }
 
-/** The ride log says which network is the app's default and whether a VPN covers REau (plan 32, C12): only a line, no decision. */
+/** The ride log says which network is the app's default and whether a VPN covers Undos (plan 32, C12): only a line, no decision. */
 class NetworkBlockVpnLineTest {
     @Test
     fun `the default network is told with the VPN answer`() {
@@ -57,8 +57,8 @@ class NetworkBlockVpnLineTest {
     }
 
     @Test
-    fun `a refused bind gets the VPN note only when a VPN covers REau`() {
-        assertEquals("a VPN covers REau: binding to the dash network may be refused", NetworkBlock.vpnRefusalNote(true))
+    fun `a refused bind gets the VPN note only when a VPN covers Undos`() {
+        assertEquals("a VPN covers Undos: binding to the dash network may be refused", NetworkBlock.vpnRefusalNote(true))
         org.junit.Assert.assertNull(NetworkBlock.vpnRefusalNote(false))
     }
 }

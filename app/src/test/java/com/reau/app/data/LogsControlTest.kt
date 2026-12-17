@@ -12,7 +12,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 /**
- * The rider's control over the logs, as REau's privacy text promises: the log can be switched off from the screen, and
+ * The rider's control over the logs, as Undos's privacy text promises: the log can be switched off from the screen, and
  * everything it wrote can be deleted, recordings too if asked. Only the two marks of what was already reported stay
  * (they hold no ride, only how far crashes and exits were told; without them the old ones would be told again).
  */
@@ -123,12 +123,12 @@ class LogsControlTest {
         OwnLogcat.pause()
         assertNull("no file while paused", OwnLogcat.currentFile())
         OwnLogcat.maxFileBytes = 1 // a line past the size must not open a new file while paused
-        OwnLogcat.write("10-09 12:00:00.000  100  100 I REau: while paused")
-        OwnLogcat.write("10-09 12:00:00.001  100  100 I REau: while paused")
+        OwnLogcat.write("10-09 12:00:00.000  100  100 I Undos: while paused")
+        OwnLogcat.write("10-09 12:00:00.001  100  100 I Undos: while paused")
         assertNull("still no file", OwnLogcat.currentFile())
         assertTrue("nothing written", diag.listFiles { f -> f.name.startsWith("logcat-") }!!.all { !it.readText().contains("while paused") })
         OwnLogcat.resume()
-        OwnLogcat.write("10-09 12:00:01.000  100  100 I REau: resumed")
+        OwnLogcat.write("10-09 12:00:01.000  100  100 I Undos: resumed")
         val deadline = System.currentTimeMillis() + 3_000 // flushed once a second
         while (System.currentTimeMillis() < deadline && !OwnLogcat.currentFile()!!.readText().contains("resumed")) Thread.sleep(50)
         assertTrue(OwnLogcat.currentFile()!!.readText().contains("resumed"))

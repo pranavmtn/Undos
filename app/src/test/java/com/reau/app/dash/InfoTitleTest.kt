@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * "Informações no título" (P31 Título): the title of the dash's gold band turning between its base (the street, or "REau") and the info ring's
+ * "Informações no título" (P31 Título): the title of the dash's gold band turning between its base (the street, or "Undos") and the info ring's
  * pages in words: with no route in the ring's own time; guiding, 20 s of street and 7 s of a page; the street only within 500 m of the maneuver,
  * and 15 s more of street after passing one; the danger pages ahead of the others but never ahead of the street near the turn. The clock is the
  * test's own: nothing waits.
@@ -80,22 +80,22 @@ class InfoTitleTest {
     @Test
     fun `with no route the time on each is the ring's seconds, whatever the rider set`() {
         feed(rain, wind)
-        assertEquals("REau", at(0, base = "REau", meters = null))
-        assertEquals("REau", at(PERIOD - 1, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(PERIOD, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(2 * PERIOD - 1, base = "REau", meters = null))
-        assertEquals("REau between two pages", "REau", at(2 * PERIOD, base = "REau", meters = null))
-        assertEquals("the next page", "Vento 45 km/h", at(3 * PERIOD, base = "REau", meters = null))
-        assertEquals("REau", at(4 * PERIOD, base = "REau", meters = null))
-        assertEquals("round again to the first page", "Chuva em 20 min", at(5 * PERIOD, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
+        assertEquals("Undos", at(PERIOD - 1, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(PERIOD, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(2 * PERIOD - 1, base = "Undos", meters = null))
+        assertEquals("Undos between two pages", "Undos", at(2 * PERIOD, base = "Undos", meters = null))
+        assertEquals("the next page", "Vento 45 km/h", at(3 * PERIOD, base = "Undos", meters = null))
+        assertEquals("Undos", at(4 * PERIOD, base = "Undos", meters = null))
+        assertEquals("round again to the first page", "Chuva em 20 min", at(5 * PERIOD, base = "Undos", meters = null))
         fresh()
         feed(rain, periodMs = 12_000)
-        assertEquals("REau", at(0, base = "REau", meters = null))
-        assertEquals("REau", at(11_999, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(12_000, base = "REau", meters = null))
-        assertEquals("the page stays the ring's 12 s, not the 7 s of the least", "Chuva em 20 min", at(23_999, base = "REau", meters = null))
-        assertEquals("REau", at(24_000, base = "REau", meters = null))
-        assertEquals("REau stays the ring's 12 s too", "REau", at(35_999, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
+        assertEquals("Undos", at(11_999, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(12_000, base = "Undos", meters = null))
+        assertEquals("the page stays the ring's 12 s, not the 7 s of the least", "Chuva em 20 min", at(23_999, base = "Undos", meters = null))
+        assertEquals("Undos", at(24_000, base = "Undos", meters = null))
+        assertEquals("Undos stays the ring's 12 s too", "Undos", at(35_999, base = "Undos", meters = null))
     }
 
     @Test
@@ -179,36 +179,36 @@ class InfoTitleTest {
     }
 
     @Test
-    fun `a route that ends near the maneuver leaves no hold, REau turns in the ring's time at once`() {
+    fun `a route that ends near the maneuver leaves no hold, Undos turns in the ring's time at once`() {
         feed(rain)
-        assertEquals("REau", at(0, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
         assertEquals("near the maneuver", STREET, at(PERIOD, meters = 100))
         // The route is gone while near: the pages are back as with no route, in the ring's time, with no 15 s of street.
-        assertEquals("REau", at(PERIOD + 1, base = "REau", meters = null))
-        assertEquals("REau", at(2 * PERIOD, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(2 * PERIOD + 1, base = "REau", meters = null))
+        assertEquals("Undos", at(PERIOD + 1, base = "Undos", meters = null))
+        assertEquals("Undos", at(2 * PERIOD, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(2 * PERIOD + 1, base = "Undos", meters = null))
     }
 
     @Test
     fun `a route beginning or ending starts the turns over from the base`() {
         feed(rain)
-        assertEquals("REau", at(0, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(PERIOD, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(PERIOD, base = "Undos", meters = null))
         // A route comes: the street starts its 20 s, not the page of the ring's time that was running.
         assertEquals(STREET, at(PERIOD + 1, meters = 900))
         assertEquals(STREET, at(PERIOD + STREET_MS, meters = 900))
         assertEquals("Chuva em 20 min", at(PERIOD + 1 + STREET_MS, meters = 900))
-        // The route ends: REau starts its own turn.
-        assertEquals("REau", at(PERIOD + 1 + STREET_MS + 1, base = "REau", meters = null))
-        assertEquals("REau", at(PERIOD + 1 + STREET_MS + PERIOD, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(PERIOD + 1 + STREET_MS + 1 + PERIOD, base = "REau", meters = null))
+        // The route ends: Undos starts its own turn.
+        assertEquals("Undos", at(PERIOD + 1 + STREET_MS + 1, base = "Undos", meters = null))
+        assertEquals("Undos", at(PERIOD + 1 + STREET_MS + PERIOD, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(PERIOD + 1 + STREET_MS + 1 + PERIOD, base = "Undos", meters = null))
     }
 
     /** The page of the [n]th round (0 the first) while guiding: asked in the middle of its 5 s of information. */
     private fun guidingTurn(n: Long, meters: Int? = FAR) = at(n * ROUND + STREET_MS + 1, meters = meters)
 
     /** The page of the [n]th round with no route: asked in the middle of the ring's time of information. */
-    private fun freeTurn(n: Long) = at(n * 2 * PERIOD + PERIOD + 1, base = "REau", meters = null)
+    private fun freeTurn(n: Long) = at(n * 2 * PERIOD + PERIOD + 1, base = "Undos", meters = null)
 
     @Test
     fun `danger pages alternate five turns in all and then one of the others, and the street still comes between`() {
@@ -324,12 +324,12 @@ class InfoTitleTest {
     }
 
     @Test
-    fun `with no route the title turns between REau and the pages`() {
+    fun `with no route the title turns between Undos and the pages`() {
         feed(rain)
-        assertEquals("REau", at(0, base = "REau", meters = null))
-        assertEquals("REau", at(PERIOD - 1, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(PERIOD, base = "REau", meters = null))
-        assertEquals("REau", at(2 * PERIOD, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
+        assertEquals("Undos", at(PERIOD - 1, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(PERIOD, base = "Undos", meters = null))
+        assertEquals("Undos", at(2 * PERIOD, base = "Undos", meters = null))
     }
 
     @Test
@@ -390,7 +390,7 @@ class InfoTitleTest {
         }
         for (k in 0..4L) {
             assertEquals(STREET, at(k * PERIOD))
-            assertEquals("REau", at(k * PERIOD, base = "REau", meters = null))
+            assertEquals("Undos", at(k * PERIOD, base = "Undos", meters = null))
             assertEquals(STREET, at(k * PERIOD, meters = 10))
         }
         assertEquals(0, asked)
@@ -446,7 +446,7 @@ class InfoTitleTest {
         feed(rain)
         logs.clear()
         at(PERIOD, meters = 100)
-        at(PERIOD, base = "REau", meters = null)
+        at(PERIOD, base = "Undos", meters = null)
         assertEquals(2, logs.size)
         assertTrue(logs[1], "turn again" in logs[1])
         assertFalse(logs[1], "holds" in logs[1])
@@ -464,7 +464,7 @@ class InfoTitleTest {
     fun `without a route no nearness is logged`() {
         feed(rain)
         logs.clear()
-        for (k in 0..4L) at(k * PERIOD, base = "REau", meters = null)
+        for (k in 0..4L) at(k * PERIOD, base = "Undos", meters = null)
         assertTrue(logs.toString(), logs.isEmpty())
     }
 
@@ -500,15 +500,15 @@ class InfoTitleTest {
     @Test
     fun `with no route a source that asks for less than 7 s is held at 7 s, whoever built it`() {
         feed(rain, wind, periodMs = 3_000)
-        assertEquals("REau", at(0, base = "REau", meters = null))
-        assertEquals("REau", at(6_999, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(7_000, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(13_999, base = "REau", meters = null))
-        assertEquals("REau", at(14_000, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
+        assertEquals("Undos", at(6_999, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(7_000, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(13_999, base = "Undos", meters = null))
+        assertEquals("Undos", at(14_000, base = "Undos", meters = null))
         fresh()
         feed(rain, periodMs = 7_000)
-        assertEquals("Chuva em 20 min", at(7_000, base = "REau", meters = null))
-        assertEquals("REau", at(14_000, base = "REau", meters = null))
+        assertEquals("Chuva em 20 min", at(7_000, base = "Undos", meters = null))
+        assertEquals("Undos", at(14_000, base = "Undos", meters = null))
     }
 
     /** Every run of a page in the title, as its words and how long it lasted (ms), watched every 100 ms for [forMs]: [meters] null with no route. */
@@ -586,42 +586,42 @@ class InfoTitleTest {
     @Test
     fun `with no route an echo in the middle of a page of 7 s leaves the page 7 s on the whole`() {
         feed(rain)
-        assertEquals("REau", at(0, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(7_000, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(10_000, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(7_000, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(10_000, base = "Undos", meters = null))
         echo(10_000)
         // 3 s of the page were seen; the echo's 1.5 s do not count, so 4 s more are left: until 15.5 s and not 14 s.
-        assertEquals("the page is back", "Chuva em 20 min", at(11_500, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(15_499, base = "REau", meters = null))
-        assertEquals("REau", at(15_500, base = "REau", meters = null))
-        assertEquals("and the next round is as long as always: REau 7 s", "REau", at(22_499, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(22_500, base = "REau", meters = null))
+        assertEquals("the page is back", "Chuva em 20 min", at(11_500, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(15_499, base = "Undos", meters = null))
+        assertEquals("Undos", at(15_500, base = "Undos", meters = null))
+        assertEquals("and the next round is as long as always: Undos 7 s", "Undos", at(22_499, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(22_500, base = "Undos", meters = null))
     }
 
     @Test
-    fun `with no route an echo over REau's turn lengthens that turn by the echo`() {
+    fun `with no route an echo over Undos's turn lengthens that turn by the echo`() {
         feed(rain)
-        assertEquals("REau", at(0, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
         echo(3_000)
-        assertEquals("REau", at(4_500, base = "REau", meters = null))
-        assertEquals("REau", at(8_499, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(8_500, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(15_499, base = "REau", meters = null))
-        assertEquals("REau", at(15_500, base = "REau", meters = null))
+        assertEquals("Undos", at(4_500, base = "Undos", meters = null))
+        assertEquals("Undos", at(8_499, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(8_500, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(15_499, base = "Undos", meters = null))
+        assertEquals("Undos", at(15_500, base = "Undos", meters = null))
     }
 
     @Test
     fun `an echo that is looked at late holds the clock until the title is asked again, as the dash saw the echo till then`() {
         feed(rain)
-        at(0, base = "REau", meters = null)
-        assertEquals("Chuva em 20 min", at(8_000, base = "REau", meters = null))
+        at(0, base = "Undos", meters = null)
+        assertEquals("Chuva em 20 min", at(8_000, base = "Undos", meters = null))
         now = START + 9_000
         title.hold()
         now = START + 10_000
         title.hold()
-        assertEquals("2 s of the page seen (7 to 9 s), 2.5 s under the echo (the first look after it is at 11.5 s)", "Chuva em 20 min", at(11_500, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(16_499, base = "REau", meters = null))
-        assertEquals("REau", at(16_500, base = "REau", meters = null))
+        assertEquals("2 s of the page seen (7 to 9 s), 2.5 s under the echo (the first look after it is at 11.5 s)", "Chuva em 20 min", at(11_500, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(16_499, base = "Undos", meters = null))
+        assertEquals("Undos", at(16_500, base = "Undos", meters = null))
     }
 
     @Test
@@ -733,8 +733,8 @@ class InfoTitleTest {
     fun `off, an echo holds nothing and a switch on starts the clock clean`() {
         title.hold()
         feed(rain)
-        assertEquals("REau", at(0, base = "REau", meters = null))
-        assertEquals("Chuva em 20 min", at(7_000, base = "REau", meters = null))
+        assertEquals("Undos", at(0, base = "Undos", meters = null))
+        assertEquals("Chuva em 20 min", at(7_000, base = "Undos", meters = null))
     }
 
     private companion object {

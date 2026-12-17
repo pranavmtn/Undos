@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The factory fits by the density asked of Android Auto (13/11/2026). What Android Auto draws is what REau asks for (always 800×480, the
+ * The factory fits by the density asked of Android Auto (13/11/2026). What Android Auto draws is what Undos asks for (always 800×480, the
  * density and the margins of the settings), not the phone's screen, so the density asked is the key. One row, the measured one: the fits
  * of the owner's phone at density 180, to the number. No other density has a row (nobody measured one), and every density still gets the
  * fits of today.

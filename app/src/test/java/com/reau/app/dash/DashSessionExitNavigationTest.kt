@@ -16,7 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The rider's yes to the dash's own "Exit navigation?" (its 09 00 0x12): since 28/11/2026 the projection to the dash STOPS. REau answers
+ * The rider's yes to the dash's own "Exit navigation?" (its 09 00 0x12): since 28/11/2026 the projection to the dash STOPS. Undos answers
  * 06 80 0x12, sends 06 05 = 0xAA and 05 56 = 0xAA, and from then on sends no projection flag (05 56 = 0x55), no route card and no nav packet (both carry 06 05 = 0x55)
  * and no video, until a NEW guidance; the session with the dash goes on (its telemetry, its buttons, the status), no watch takes the stop for a failure. The stop
  * belongs to the link it was said on (owner's decision of 29/11/2026, after a ride on which it outlived 15 links and the dash's power cycle): a link that drops and comes

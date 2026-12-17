@@ -41,11 +41,32 @@ def shot(name):
         f.write(adb("exec-out", "screencap", "-p"))
 
 
-def row_y():
+TILES = ("Android Auto screen", "Bike data", "Settings", "Permissions", "Your data", "Weather")
+
+
+def row():
+    """The sliding row: the height of any tile that is on screen."""
     for label, _, y in nodes():
-        if label.startswith("Dash Wi") or label.startswith("Android Auto screen"):
+        if label in TILES:
             return y
-    return 1400
+    return None
+
+
+def open_tile(name):
+    for _ in range(8):
+        for label, x, y in nodes():
+            if label == name and 0 < x < 1080:
+                adb("shell", "input", "tap", str(x), str(y))
+                time.sleep(3)
+                return True
+        y = row()
+        if y is None:
+            adb("shell", "input", "swipe", "500", "1700", "500", "800", "400")
+        else:
+            adb("shell", "input", "swipe", "900", str(y), "300", str(y), "500")
+        time.sleep(1)
+    print("tile not reached:", name)
+    return False
 
 
 os.makedirs(OUT, exist_ok=True)
@@ -54,28 +75,26 @@ adb("logcat", "-c")
 adb("shell", "am", "start", "-n", f"{PKG}/com.reau.app.MainActivity")
 time.sleep(8)
 shot("01-terms")
-tap("Go to the end", 3) or tap("Scroll", 3)
+tap("Scroll to the end", 4)
 tap("I accept", 4)
 shot("02-home")
-y = row_y()
+y = row() or 1700
 adb("shell", "input", "swipe", "900", str(y), "150", str(y), "300")
 time.sleep(2)
 shot("03-home-row-slid")
 adb("shell", "input", "swipe", "500", "1700", "500", "600", "300")
 time.sleep(2)
 shot("04-home-scrolled")
-for i, name in enumerate(["Settings", "Permissions", "Weather"], start=5):
+missing = []
+for i, name in enumerate(["Android Auto screen", "Settings", "Permissions", "Weather"], start=5):
     adb("shell", "am", "force-stop", PKG)
     adb("shell", "am", "start", "-n", f"{PKG}/com.reau.app.MainActivity")
     time.sleep(5)
-    for _ in range(5):
-        if any(n[0] == name for n in nodes()):
-            break
-        yy = row_y()
-        adb("shell", "input", "swipe", "900", str(yy), "300", str(yy), "400")
-        time.sleep(1)
-    if tap(name, 3):
-        shot(f"{i:02d}-{name.lower()}")
+    if open_tile(name):
+        shot(f"{i:02d}-{name.lower().replace(' ', '-')}")
+    else:
+        missing.append(name)
+print("tiles not reached:", missing)
 log = adb("logcat", "-d").decode("utf-8", "replace")
 crashes = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or "AndroidRuntime: " in l and PKG in l]
 open(f"{OUT}/logcat.txt", "w").write(log)

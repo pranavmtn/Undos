@@ -7,7 +7,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The ride log's line for a handshake Android Auto left unanswered (see [AaProcessState]): what REau could read of Android Auto and of the phone at
+ * The ride log's line for a handshake Android Auto left unanswered (see [AaProcessState]): what Undos could read of Android Auto and of the phone at
  * that moment, what it could not, and the care not to take "the list does not show it" for "it is not running" (Android shows an app only its own
  * processes). The reading is given; the Android calls that make it are not under test.
  */
@@ -24,12 +24,12 @@ class AaProcessStateTest {
     private fun line(reading: AaProcessState.Reading = hidden, muted: AaProcessState.Mute = mute) = AaProcessState.line(muted, reading)
 
     @Test
-    fun `the whole line for an Android Auto that Android hides from REau`() {
+    fun `the whole line for an Android Auto that Android hides from Undos`() {
         assertEquals(
             "Android Auto answered nothing to the version request (handshake 3 in a row, 10.0 s after its server accepted the connection); " +
                 "the head unit server on port 5277 accepted this dial; Android Auto 18.0.664274-release, updated 3 days ago, stopped state no, " +
                 "battery optimization exempt no, background op ignored (restricted battery); processes: Android Auto's not listed, and the list " +
-                "holds only REau's own 2 (Android hides the other apps': this does not say it is not running); " +
+                "holds only Undos's own 2 (Android hides the other apps': this does not say it is not running); " +
                 "the last answered session ended 41 s ago; screen on, unlocked, doze off, battery saver off; " +
                 "not readable without a permission: Android Auto's standby bucket, and whether Android froze or cached its process",
             line(),
@@ -49,9 +49,9 @@ class AaProcessStateTest {
     }
 
     @Test
-    fun `a process list holding only REau's own is not taken for Android Auto not running`() {
+    fun `a process list holding only Undos's own is not taken for Android Auto not running`() {
         val text = line()
-        assertTrue(text, "the list holds only REau's own 2" in text)
+        assertTrue(text, "the list holds only Undos's own 2" in text)
         assertTrue(text, "this does not say it is not running" in text)
         assertFalse(text, "has none among" in text)
     }
@@ -65,9 +65,9 @@ class AaProcessStateTest {
     }
 
     @Test
-    fun `REau's own secondary processes are not counted among the others`() {
+    fun `Undos's own secondary processes are not counted among the others`() {
         val text = AaProcessState.processes(listOf(AaProcessState.Proc(own, 100), AaProcessState.Proc("$own:service", 125)), own)
-        assertTrue(text, "holds only REau's own 2" in text)
+        assertTrue(text, "holds only Undos's own 2" in text)
     }
 
     @Test

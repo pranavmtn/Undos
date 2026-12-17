@@ -4,7 +4,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The warning is for a rider who gave REau the location and then switched Android's Location off; no permission is the permissions screen's to say. */
+/** The warning is for a rider who gave Undos the location and then switched Android's Location off; no permission is the permissions screen's to say. */
 class LocationSwitchTest {
     @Test
     fun `permission given and the switch off is the warning`() {

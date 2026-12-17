@@ -235,7 +235,7 @@ class ScreenLockTest {
     }
 
     @Test
-    fun `REau's lock screen goes in over the phone's own only with the screen-keep armed and the phone locked`() {
+    fun `Undos's lock screen goes in over the phone's own only with the screen-keep armed and the phone locked`() {
         assertTrue(ScreenLock.overTheLockScreen(armed = true, keyguardLocked = true))
         assertFalse("the phone is unlocked: nothing to go in over", ScreenLock.overTheLockScreen(armed = true, keyguardLocked = false))
         assertFalse("not armed: the activity is not shown over the phone's lock screen", ScreenLock.overTheLockScreen(armed = false, keyguardLocked = true))
@@ -244,7 +244,7 @@ class ScreenLockTest {
 
     @Test
     fun `a failed request to the phone's lock screen lets the mode go only if the phone is unlocked now`() {
-        assertFalse("still locked: the screen of REau stays and the thumb goes back", ScreenLock.leavesAfterDismissFailed(keyguardLocked = true))
+        assertFalse("still locked: the screen of Undos stays and the thumb goes back", ScreenLock.leavesAfterDismissFailed(keyguardLocked = true))
         assertTrue(ScreenLock.leavesAfterDismissFailed(keyguardLocked = false))
     }
 

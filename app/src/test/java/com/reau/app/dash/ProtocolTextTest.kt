@@ -7,8 +7,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The app in Hindi (25/11/2026): the fixed words REau writes in the dash's own text fields (the title of the gold band, the call card's name, the
- * info ring's pages in words) go in English, because nobody knows yet whether the dash has a Devanagari font; what REau draws on the video (the ring,
+ * The app in Hindi (25/11/2026): the fixed words Undos writes in the dash's own text fields (the title of the gold band, the call card's name, the
+ * info ring's pages in words) go in English, because nobody knows yet whether the dash has a Devanagari font; what Undos draws on the video (the ring,
  * the joystick's legend, the volume and call cards, the badges) keeps the app's language, as Android renders that. Read from the code: which text goes
  * by which door is what these tests hold.
  */

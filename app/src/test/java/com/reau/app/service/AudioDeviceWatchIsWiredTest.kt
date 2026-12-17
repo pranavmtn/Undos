@@ -94,7 +94,7 @@ class AudioDeviceWatchIsWiredTest {
             assertTrue("$used is not used", used in body)
         }
         for (never in listOf("BluetoothAdapter", "BluetoothManager", "BluetoothA2dp", "BluetoothHeadset", "BluetoothDevice", "BLUETOOTH_CONNECT", "BLUETOOTH_SCAN")) {
-            assertFalse("$never is used: it needs a permission REau does not ask", never in body)
+            assertFalse("$never is used: it needs a permission Undos does not ask", never in body)
         }
     }
 

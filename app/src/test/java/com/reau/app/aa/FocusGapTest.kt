@@ -8,12 +8,12 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The measure of what a focus cycle bought (the keyframe that follows it), and the gap of the cycle: 100 ms, as REau always used. A longer gap
+ * The measure of what a focus cycle bought (the keyframe that follows it), and the gap of the cycle: 100 ms, as Undos always used. A longer gap
  * (400 ms) was tried behind a switch until 20/11/2026 and is gone.
  */
 class FocusGapTest {
     @Test
-    fun `the gap of the focus cycle is the 100 ms REau always used`() {
+    fun `the gap of the focus cycle is the 100 ms Undos always used`() {
         assertEquals(100L, FocusGap.DEFAULT_MS)
     }
 

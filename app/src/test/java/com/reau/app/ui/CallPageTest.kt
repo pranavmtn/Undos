@@ -70,7 +70,7 @@ class CallPageTest {
         assertEquals(CallEffect.NOT_SENT, CallPage.effect(m, Control.RIGHT))
     }
 
-    /** The plain codes of the dash's two modes for a control (what it sends when REau does not tell it of the call), the sides and the middle as in the map mode, up the dash's back and down the code 0x15 there. */
+    /** The plain codes of the dash's two modes for a control (what it sends when Undos does not tell it of the call), the sides and the middle as in the map mode, up the dash's back and down the code 0x15 there. */
     private fun plain(control: Control, media: Boolean): DashButtonEvent = when (control) {
         Control.LEFT -> if (media) DashButtonEvent.PrevTrack(0x0A) else DashButtonEvent.ZoomIn(0x14)
         Control.RIGHT -> if (media) DashButtonEvent.NextTrack(0x09) else DashButtonEvent.ZoomOut(0x13)

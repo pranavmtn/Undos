@@ -14,7 +14,7 @@ import org.junit.Test
 /** The code of the last dash button written on the dash's video, behind a debug switch. */
 class ButtonOverlayTest {
     @Test
-    fun `the code is in hex with two digits and the name is the one REau knows the button by`() {
+    fun `the code is in hex with two digits and the name is the one Undos knows the button by`() {
         val center = ButtonOverlay.textFor(DashButtonEvent.JoystickIn(0x18), "map center -> Key(keycode=23)")
         assertEquals("0x18", center.code)
         assertEquals("JoystickIn", center.name)

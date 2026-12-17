@@ -9,7 +9,7 @@ import org.junit.Test
 
 /**
  * Which of Android Auto's screens is shown, said by the picture alone ([AaScreenWatch.look], the net of PictureLook) and by the keys
- * REau sends (Home, select, a tap on the side bar). Two looks of a map make the navigation, three of the menu or of an app make that one,
+ * Undos sends (Home, select, a tap on the side bar). Two looks of a map make the navigation, three of the menu or of an app make that one,
  * a look that is not sure starts the count over, and the first 3 s of a session are not read.
  */
 class AaScreenTest {
@@ -110,7 +110,7 @@ class AaScreenTest {
         assertTrue(said.last(), "by the picture" in said.last() && "an app" in said.last())
     }
 
-    // ── the keys REau sends ──
+    // ── the keys Undos sends ──
 
     @Test
     fun `the Home key takes the menu at once, said once, and a second one changes nothing`() {

@@ -6,8 +6,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Where the phone's own sound ended up (the sound that REau plays on the phone can be captured back by Android
- * Auto and go round and round). Android Auto's capture is a "remote submix" device; REau only plays on the phone if
+ * Where the phone's own sound ended up (the sound that Undos plays on the phone can be captured back by Android
+ * Auto and go round and round). Android Auto's capture is a "remote submix" device; Undos only plays on the phone if
  * the system did not send its track there.
  */
 class AaAudioRouteTest {

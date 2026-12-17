@@ -161,7 +161,7 @@ class AapControlNavigationTest {
         // roundabout turns counterclockwise; it was always clockwise (the dash drew it backwards)
         legacy(NextTurnDetail.NextEvent.ROUNDABOUT_ENTER_AND_EXIT, NextTurnDetail.Side.RIGHT)
         assertEquals("driving on the right: counterclockwise", NavigationType.ROUNDABOUT_ENTER_AND_EXIT_CCW.number, seen.last().maneuverType)
-        // No side said (UNSPECIFIED, or not sent at all): no direction either; REau draws it by the driving side it knows.
+        // No side said (UNSPECIFIED, or not sent at all): no direction either; Undos draws it by the driving side it knows.
         legacy(NextTurnDetail.NextEvent.ROUNDABOUT_ENTER_AND_EXIT, NextTurnDetail.Side.UNSPECIFIED)
         assertEquals("no side: no direction", NavigationType.ROUNDABOUT_ENTER.number, seen.last().maneuverType)
         on(

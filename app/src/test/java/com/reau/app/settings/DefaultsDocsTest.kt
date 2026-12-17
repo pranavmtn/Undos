@@ -7,7 +7,7 @@ import org.junit.Test
 
 /**
  * The comments on the settings said "off by default" for options that come on (music and caller on the dash, the dash's
- * Wi-Fi by itself, the profiles and more), and the FAQ and the screen "REau and your data" said
+ * Wi-Fi by itself, the profiles and more), and the FAQ and the screen "Undos and your data" said
  * "if you turn it on" for what comes on: whoever audits by reading was told the opposite of what the app does (audit of
  * 20/10/2026). The comment of a Boolean setting says its default the way the code gives it, and the privacy texts do not
  * call an option that comes on "optional if you turn it on".
@@ -205,7 +205,7 @@ class DefaultsDocsTest {
 
     /** Audit of 20/10/2026 (second pass): two FAQ statements that the code contradicts. */
     @Test
-    fun `the FAQ does not give another app the video profiles that are REau's own, and does not tag weather and joystick LIVE`() {
+    fun `the FAQ does not give another app the video profiles that are Undos's own, and does not tag weather and joystick LIVE`() {
         val faqPt = text("../docs/pt/faq.html")
         val faqEn = text("../docs/en/faq.html")
         assertTrue("2 quadros por segundo com 100 kbps" !in faqPt)
@@ -225,9 +225,9 @@ class DefaultsDocsTest {
         for (file in listOf("../TERMS_OF_USE.md", "../TERMS_OF_USE.pt-br.md", "../TERMS_OF_USE.es.md")) {
             val terms = text(file)
             val goesToDash = when {
-                file.contains("pt-br") -> "Por padrão o REau manda ao painel"
-                file.contains(".es.") -> "Por defecto REau envía al tablero"
-                else -> "By default REau sends the dash"
+                file.contains("pt-br") -> "Por padrão o Undos manda ao painel"
+                file.contains(".es.") -> "Por defecto Undos envía al tablero"
+                else -> "By default Undos sends the dash"
             }
             assertTrue("$file does not say what goes to the dash by default", goesToDash in terms)
             val logOn = when {

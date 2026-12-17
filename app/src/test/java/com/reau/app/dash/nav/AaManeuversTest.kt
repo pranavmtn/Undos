@@ -302,7 +302,7 @@ class AaManeuversTest {
         assertEquals("a real turn is never hidden by the lack of network", DashManeuverGlyphs.TURN_LEFT, AaManeuvers.toDash(guiding(), noNetwork = true)!!.maneuver)
     }
 
-    // ── which numbers REau draws (for the resumo's `maneuvers unknown=`) ──
+    // ── which numbers Undos draws (for the resumo's `maneuvers unknown=`) ──
 
     @Test
     fun `knowsType says yes to every number that has a glyph of its own and no to the rest, 45 and 0 among them`() {

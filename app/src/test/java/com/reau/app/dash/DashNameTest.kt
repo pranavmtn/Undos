@@ -9,7 +9,7 @@ import org.junit.Test
 /**
  * What counts as a dash's Wi-Fi name, and learning it while the app is
  * on screen: Android only lets the app read the Wi-Fi scan then (location "while in use"), so the name is learned when
- * the rider opens REau near the bike and is already there when a projection starts in the background.
+ * the rider opens Undos near the bike and is already there when a projection starts in the background.
  */
 class DashNameTest {
     @Test

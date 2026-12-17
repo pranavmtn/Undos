@@ -7,7 +7,7 @@ import org.junit.Test
 
 /**
  * The notice of the stuck dash (26/11/2026, the owner's field test): turning the ignition off and on quickly does not free the dash, it stays on the same channel refusing; waiting about
- * 20 seconds does (it starts from zero on another channel and REau joins it in 1.4 s). So the notification, the error line and the phrase in the headset all say to wait, in the four languages.
+ * 20 seconds does (it starts from zero on another channel and Undos joins it in 1.4 s). So the notification, the error line and the phrase in the headset all say to wait, in the four languages.
  */
 class DashStuckWaitTextsTest {
     private val res = File("src/main/res")

@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * REau's lock mode as an official feature (0.4.1): the list of makers, the default that depends on it, the choice a phone already made, and its place and name in
+ * Undos's lock mode as an official feature (0.4.1): the list of makers, the default that depends on it, the choice a phone already made, and its place and name in
  * the settings (the first setting, no "(teste)", no red letters, in the four languages).
  */
 class LockModeDefaultTest {
@@ -96,10 +96,10 @@ class LockModeDefaultTest {
 
     @Test
     fun `its name lost the test mark in the four languages and its row is not red any more`() {
-        assertEquals("Modo de bloqueio do REau", string("values-pt", "lock_mode_title"))
-        assertEquals("REau lock mode", string("values", "lock_mode_title"))
-        assertEquals("Modo de bloqueo de REau", string("values-es", "lock_mode_title"))
-        assertEquals("REau लॉक मोड", string("values-hi", "lock_mode_title"))
+        assertEquals("Modo de bloqueio do Undos", string("values-pt", "lock_mode_title"))
+        assertEquals("Undos lock mode", string("values", "lock_mode_title"))
+        assertEquals("Modo de bloqueo de Undos", string("values-es", "lock_mode_title"))
+        assertEquals("Undos लॉक मोड", string("values-hi", "lock_mode_title"))
         for (folder in listOf("values", "values-pt", "values-es", "values-hi")) {
             val title = string(folder, "lock_mode_title")
             assertFalse("$folder: $title", "(" in title || "teste" in title.lowercase() || "test" in title.lowercase() || "prueba" in title || "परीक्षण" in title)

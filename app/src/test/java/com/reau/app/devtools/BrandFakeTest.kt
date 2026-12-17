@@ -19,7 +19,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 /**
- * The debug build's fake brand (26/11/2026): a Motorola can see the "keep REau alive" card and page as a Xiaomi or a realme would. The brand the app reads, the rules of the
+ * The debug build's fake brand (26/11/2026): a Motorola can see the "keep Undos alive" card and page as a Xiaomi or a realme would. The brand the app reads, the rules of the
  * card with it, the chain of the button on a phone that is not a Xiaomi, and the log line that tells a test from a real log. The release has none of it
  * (BrandFakeAbsenceInReleaseTest).
  */
@@ -178,7 +178,7 @@ class BrandFakeTest {
         assertFalse("not paired with the dash", KeepAliveNotice.due(eligible, paired = false, answeredAtMs = 0L, lastClosedMs = 0L, answeredClosedMs = 0L))
         assertTrue("paired and not answered", KeepAliveNotice.due(eligible, paired = true, answeredAtMs = 0L, lastClosedMs = 0L, answeredClosedMs = 0L))
         assertFalse("answered", KeepAliveNotice.due(eligible, paired = true, answeredAtMs = 1_000L, lastClosedMs = 0L, answeredClosedMs = 0L))
-        assertTrue("the system closed REau after the answer", KeepAliveNotice.due(eligible, paired = true, answeredAtMs = 1_000L, lastClosedMs = 5_000L, answeredClosedMs = 0L))
+        assertTrue("the system closed Undos after the answer", KeepAliveNotice.due(eligible, paired = true, answeredAtMs = 1_000L, lastClosedMs = 5_000L, answeredClosedMs = 0L))
         BrandFake.choose(Choice.REAL)
         assertFalse("the real Motorola again: never due", KeepAliveNotice.due(KeepAliveGuide.hasSteps(onMotorola()), paired = true, answeredAtMs = 0L, lastClosedMs = 0L, answeredClosedMs = 0L))
     }

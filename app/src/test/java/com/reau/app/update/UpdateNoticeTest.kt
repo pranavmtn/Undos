@@ -16,7 +16,7 @@ import org.junit.Test
  * of the job, the channel, the setting and the texts. The decisions are pure; the JobScheduler and the notification are Android's, so their wiring is read from the source.
  */
 class UpdateNoticeTest {
-    private fun latest(tag: String) = ReleaseCheck.Result.Latest(tag, "https://github.com/Murkiriel/reau/releases/tag/$tag")
+    private fun latest(tag: String) = ReleaseCheck.Result.Latest(tag, "https://github.com/pranavmtn/Undos/releases/tag/$tag")
 
     // ── whether to tell ──
 
@@ -51,7 +51,7 @@ class UpdateNoticeTest {
     @Test
     fun `names that cannot be compared tell nothing`() {
         assertEquals(Decision.UNKNOWN, UpdateNotice.decide(true, "weird", latest("v0.3.1"), null))
-        assertEquals(Decision.UNKNOWN, UpdateNotice.decide(true, "0.3.0", ReleaseCheck.Result.Latest("nightly", "https://github.com/Murkiriel/reau/releases"), null))
+        assertEquals(Decision.UNKNOWN, UpdateNotice.decide(true, "0.3.0", ReleaseCheck.Result.Latest("nightly", "https://github.com/pranavmtn/Undos/releases"), null))
     }
 
     @Test
@@ -171,7 +171,7 @@ class UpdateNoticeTest {
         assertTrue(code, code.contains(".setPeriodic(UpdateNotice.PERIOD_MS)"))
         assertTrue(code, code.contains(".setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)"))
         assertFalse("persisting needs RECEIVE_BOOT_COMPLETED", code.contains("setPersisted(true)"))
-        assertTrue(code, code.contains("""ReleaseCheck.fetch("REau/${'$'}{BuildConfig.VERSION_NAME}")"""))
+        assertTrue(code, code.contains("""ReleaseCheck.fetch("Undos/${'$'}{BuildConfig.VERSION_NAME}")"""))
         assertTrue(code, code.contains("UpdateNotice.plan(UpdateNotice.jobWanted(enabled, BuildConfig.DEBUG), pending = scheduler.getPendingJob(UpdateNotice.JOB_ID) != null)"))
         assertTrue("the switch off cancels", code.contains("scheduler.cancel(UpdateNotice.JOB_ID)"))
         assertTrue("one notification per version: the tag is kept only when it was posted", code.contains("post(context, result)") && code.contains("putString(KEY_LAST_TOLD, result.tag)"))
@@ -241,17 +241,17 @@ class UpdateNoticeTest {
         fun v(name: String) = Regex("""<string name="$name">(.*?)</string>""").find(pt)!!.groupValues[1]
         assertEquals("Avisar quando houver atualização", v("update_notice_title"))
         assertEquals("Atualizações", v("notif_update_channel_name"))
-        assertEquals("REau %1\$s disponível", v("notif_update_title"))
+        assertEquals("Undos %1\$s disponível", v("notif_update_title"))
         assertEquals("Verificar atualização", v("update_check_title"))
         assertEquals("Você tem a %1\$s.", v("update_sub_idle"))
         assertEquals("Verificar agora", v("update_button_check"))
         val en = text("main/res/values/strings.xml")
-        assertTrue(en.contains("""<string name="notif_update_title">REau %1${'$'}s available</string>"""))
-        assertTrue(text("main/res/values-es/strings.xml").contains("""<string name="notif_update_title">REau %1${'$'}s disponible</string>"""))
+        assertTrue(en.contains("""<string name="notif_update_title">Undos %1${'$'}s available</string>"""))
+        assertTrue(text("main/res/values-es/strings.xml").contains("""<string name="notif_update_title">Undos %1${'$'}s disponible</string>"""))
     }
 
     @Test
-    fun `the docs no longer say that REau asks only when you tap, and say the daily check and its switch`() {
+    fun `the docs no longer say that Undos asks only when you tap, and say the daily check and its switch`() {
         val root = listOf(File(".."), File(".")).first { File(it, "docs").isDirectory }
         for (lang in listOf("pt", "en", "es")) {
             for (page in listOf("privacy", "faq", "index")) {

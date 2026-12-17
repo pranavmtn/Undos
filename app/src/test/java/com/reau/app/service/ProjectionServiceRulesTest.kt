@@ -114,12 +114,12 @@ class ProjectionServiceRulesTest {
         val refused = ProjectionService.foregroundNotes(device, ForegroundNeeds(microphone = false, location = true), true)
         assertEquals("projection: foreground types accepted: connectedDevice (0x${Integer.toHexString(device)})", refused[0])
         assertEquals(
-            "W: projection: the location type was not accepted: the Wi-Fi list will be empty while REau is behind another app",
+            "W: projection: the location type was not accepted: the Wi-Fi list will be empty while Undos is behind another app",
             refused[1],
         )
         val noPermission = ProjectionService.foregroundNotes(device, ForegroundNeeds(microphone = false, location = false), false)
         assertEquals(
-            "W: projection: no precise location permission: the Wi-Fi list will be empty while REau is behind another app",
+            "W: projection: no precise location permission: the Wi-Fi list will be empty while Undos is behind another app",
             noPermission[1],
         )
         assertEquals("nothing else", 2, refused.size)

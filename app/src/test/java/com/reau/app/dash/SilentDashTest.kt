@@ -200,7 +200,7 @@ class SilentDashTest {
     }
 
     @Test
-    fun `when REau connects the notice goes, and a later taking is a new episode`() {
+    fun `when Undos connects the notice goes, and a later taking is a new episode`() {
         val notice = TakenNotice()
         notice.link(taken = true, ready = false)
         assertEquals(TakenNotice.Edge.CLEAR, notice.link(taken = false, ready = true))

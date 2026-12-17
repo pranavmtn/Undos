@@ -14,7 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The port in use is not yet the other REau: the holder answers with a token and the one that lost the bind asks ([ProjectionLock.probeLoopback]). Real sockets on a free port: the other REau
+ * The port in use is not yet the other Undos: the holder answers with a token and the one that lost the bind asks ([ProjectionLock.probeLoopback]). Real sockets on a free port: the other Undos
  * (a real lock), a stranger that listens and never answers, one that answers with garbage, one that listens on every address, and a port nobody holds any more.
  */
 class ProjectionLockTokenTest {
@@ -63,7 +63,7 @@ class ProjectionLockTokenTest {
     private val loopback = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
 
     @Test
-    fun `the other REau answers with the token, so the one that lost the bind says the other holds it`() {
+    fun `the other Undos answers with the token, so the one that lost the bind says the other holds it`() {
         val port = freePort()
         val first = realLock(port)
         val second = realLock(port)
@@ -75,7 +75,7 @@ class ProjectionLockTokenTest {
     }
 
     @Test
-    fun `a stranger on the loopback port that listens and never answers is not the other REau, and the wait is short`() {
+    fun `a stranger on the loopback port that listens and never answers is not the other Undos, and the wait is short`() {
         val port = freePort()
         stranger(port, loopback, answer = null)
         val lock = realLock(port)
@@ -85,12 +85,12 @@ class ProjectionLockTokenTest {
         assertTrue("it waited for the answer for what was left of the probe's time, not less (a read has no wait of its own): $ms ms", ms >= 500)
         assertTrue("it waited for the token for the probe's whole time (${ProjectionLock.PROBE_DEADLINE_MS} ms), not forever: $ms ms", ms < 3_000)
         assertNotNull("the log can say why", lock.lastError)
-        assertTrue(lock.lastError!!.message!!.contains("not a REau app"))
+        assertTrue(lock.lastError!!.message!!.contains("not a Undos app"))
         assertFalse(lock.holds())
     }
 
     @Test
-    fun `a stranger that answers with garbage is not the other REau`() {
+    fun `a stranger that answers with garbage is not the other Undos`() {
         for (garbage in listOf("HTTP/1.1 400 Bad Request\r\n\r\n", "REAU2\n", "reau1\n", "REAU1X\n", "\n", "SSH-2.0-OpenSSH\r\n", "REAU1\r\n", "REAU1", "REAU1X", "XREAU1\n", " REAU1\n", "")) {
             val port = freePort()
             stranger(port, loopback, garbage)
@@ -101,7 +101,7 @@ class ProjectionLockTokenTest {
     }
 
     @Test
-    fun `a stranger that listens on every address takes the bind away and is not the other REau either`() {
+    fun `a stranger that listens on every address takes the bind away and is not the other Undos either`() {
         val port = freePort()
         stranger(port, bindTo = null, answer = null)
         val lock = realLock(port)
@@ -111,7 +111,7 @@ class ProjectionLockTokenTest {
 
 
     @Test
-    fun `a stranger that floods the connection is stopped at a few bytes and is not the other REau`() {
+    fun `a stranger that floods the connection is stopped at a few bytes and is not the other Undos`() {
         val port = freePort()
         stranger(port, loopback, "REAU1".repeat(20_000))
         val began = System.nanoTime()
@@ -120,7 +120,7 @@ class ProjectionLockTokenTest {
     }
 
     @Test
-    fun `the first line decides, the token and a newline are the other REau whatever follows the newline, which is never looked at`() {
+    fun `the first line decides, the token and a newline are the other Undos whatever follows the newline, which is never looked at`() {
         // a TCP stream has no message boundaries: whether bytes after the newline come in the same read or later is timing, so the answer does not depend on them
         for (answer in listOf("REAU1\nREAU1\n", "REAU1\nX", "REAU1\nXXXXXXXXXXXXXXXX")) {
             val port = freePort()
@@ -306,11 +306,11 @@ class ProjectionLockTokenTest {
         }
         assertEquals(ProjectionLock.Outcome.UNAVAILABLE, lock.acquire(owner))
         assertEquals("one bind, the probe, one more bind: never a third", 2, opens)
-        assertTrue(lock.lastError!!.message!!.contains("not a REau app"))
+        assertTrue(lock.lastError!!.message!!.contains("not a Undos app"))
     }
 
     @Test
-    fun `the other REau answering the token is never bound again, only asked once`() {
+    fun `the other Undos answering the token is never bound again, only asked once`() {
         val port = freePort()
         var opens = 0
         var probes = 0

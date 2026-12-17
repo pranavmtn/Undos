@@ -71,7 +71,7 @@ class MotorcycleAnnouncementTest {
     fun `off, the whole response is the one of the default configuration and the head unit info is the eight texts it always was, with no field 9`() {
         assertArrayEquals(ServiceDiscoveryResponse(AaConfig()).data, ServiceDiscoveryResponse(AaConfig(motorcycle = false)).data)
         // this app's numbering, as the golden bytes of ServiceDiscoveryNavigationTest have it
-        val expected = text(1, "REau") + text(2, "REau") + text(3, "REau") + text(4, "REau") + text(5, "2026") + text(6, "1") + text(7, "reau") + text(8, version)
+        val expected = text(1, "Undos") + text(2, "Undos") + text(3, "Undos") + text(4, "Undos") + text(5, "2026") + text(6, "1") + text(7, "reau") + text(8, version)
         assertEquals(expected, hex(info(AaConfig())))
         assertEquals(expected, hex(info(AaConfig(motorcycle = false, navigation = true))))
         assertTrue("no vehicle type", fields(info(AaConfig())).none { it.number == 9 })
@@ -82,16 +82,16 @@ class MotorcycleAnnouncementTest {
     fun `on, the head unit info goes out in Android Auto's numbering, 1 to 8 and then 9 = 3`() {
         val read = fields(info(moto))
         assertEquals(listOf(1, 2, 3, 4, 5, 6, 7, 8, 9), read.map { it.number })
-        assertEquals("1 make", "REau", read[0].text)
-        assertEquals("2 model", "REau", read[1].text)
+        assertEquals("1 make", "Undos", read[0].text)
+        assertEquals("2 model", "Undos", read[1].text)
         assertEquals("3 year", "2026", read[2].text)
         assertEquals("4 vehicle_id", "reau-moto-1", read[3].text)
-        assertEquals("5 head_unit_make", "REau", read[4].text)
-        assertEquals("6 head_unit_model", "REau", read[5].text)
+        assertEquals("5 head_unit_make", "Undos", read[4].text)
+        assertEquals("6 head_unit_model", "Undos", read[5].text)
         assertEquals("7 head_unit_software_build", "1", read[6].text)
         assertEquals("8 head_unit_software_version", version, read[7].text)
         assertEquals("9 vehicle_type: motorcycle", 3L, read[8].varint)
-        val expected = text(1, "REau") + text(2, "REau") + text(3, "2026") + text(4, "reau-moto-1") + text(5, "REau") + text(6, "REau") +
+        val expected = text(1, "Undos") + text(2, "Undos") + text(3, "2026") + text(4, "reau-moto-1") + text(5, "Undos") + text(6, "Undos") +
             text(7, "1") + text(8, version) + "4803"
         assertEquals(expected, hex(info(moto)))
     }
@@ -102,8 +102,8 @@ class MotorcycleAnnouncementTest {
         val on = top(moto).associateBy { it.number }
         assertEquals("reau-moto-1", on.getValue(TOP_VEHICLE_ID).text)
         assertEquals("the same id in the head unit info", fields(info(moto))[3].text, on.getValue(TOP_VEHICLE_ID).text)
-        assertEquals("REau", on.getValue(2).text)
-        assertEquals("REau", on.getValue(3).text)
+        assertEquals("Undos", on.getValue(2).text)
+        assertEquals("Undos", on.getValue(3).text)
         assertEquals("2026", on.getValue(4).text)
         for (n in 7..10) assertEquals("top-level field $n", off.getValue(n).text, on.getValue(n).text)
     }

@@ -100,7 +100,7 @@ class ProjectionResumeTest {
 
     @Test
     fun `a dash gone for more than 2 minutes at the last sign of life drops it, with the minutes in the log`() {
-        // The bike switched off, the phone in a pocket, REau killed 10 minutes later (25/11/2026): the resume would hold the phone for a dash that is not there.
+        // The bike switched off, the phone in a pocket, Undos killed 10 minutes later (25/11/2026): the resume would hold the phone for a dash that is not there.
         val why = dropped(decide(mark(agoMs = 5_000L, dashGoneMs = 10 * minute)))
         assertEquals("the dash had been gone for 10 min at the last sign of life, over 2", why)
         assertTrue(dropped(decide(mark(dashGoneMs = 2 * minute + 1))).startsWith("the dash had been gone for 2 min"))
@@ -192,16 +192,16 @@ class ProjectionResumeTest {
     }
 
     @Test
-    fun `the resume's line says whether REau is exempt from the battery optimization, and says nothing when it is not asked`() {
-        assertEquals("resumed after the system ended the process (attempt 1 of 3; battery optimization: REau is exempt)", ProjectionResume.resumedLine(1, ProjectionResume.exemptionNote(true)))
-        assertEquals("resumed after the system ended the process (attempt 3 of 3; battery optimization: REau is NOT exempt)", ProjectionResume.resumedLine(3, ProjectionResume.exemptionNote(false)))
+    fun `the resume's line says whether Undos is exempt from the battery optimization, and says nothing when it is not asked`() {
+        assertEquals("resumed after the system ended the process (attempt 1 of 3; battery optimization: Undos is exempt)", ProjectionResume.resumedLine(1, ProjectionResume.exemptionNote(true)))
+        assertEquals("resumed after the system ended the process (attempt 3 of 3; battery optimization: Undos is NOT exempt)", ProjectionResume.resumedLine(3, ProjectionResume.exemptionNote(false)))
         assertEquals("the unknown is said too", "resumed after the system ended the process (attempt 2 of 3; battery optimization: unknown)", ProjectionResume.resumedLine(2, ProjectionResume.exemptionNote(null)))
         assertEquals("no note: the line as it was", "resumed after the system ended the process (attempt 2 of 3)", ProjectionResume.resumedLine(2, null))
         assertEquals("battery optimization: unknown", ProjectionResume.exemptionNote(null))
     }
 
     @Test
-    fun `a resumed projection says in the headset that REau is back, one the rider switched on says nothing`() {
+    fun `a resumed projection says in the headset that Undos is back, one the rider switched on says nothing`() {
         assertEquals(VoiceCue.APP_BACK, ProjectionResume.voiceCueFor(1))
         assertEquals(VoiceCue.APP_BACK, ProjectionResume.voiceCueFor(ProjectionResume.MAX_ATTEMPTS))
         assertNull(ProjectionResume.voiceCueFor(0))

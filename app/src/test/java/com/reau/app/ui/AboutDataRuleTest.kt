@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * "O REau e os seus dados" (the owner's rule, 28/10/2026): every body text of the screen, the three lines on top and the text of each part, is
+ * "O Undos e os seus dados" (the owner's rule, 28/10/2026): every body text of the screen, the three lines on top and the text of each part, is
  * one sentence of at most 33 words, in English, Portuguese and Spanish separately. The titles do not count. The texts are found where the
  * screen uses them (a `Part(...)` or a `Summary(...)`), so a new part is held to the rule without anyone listing it.
  */
@@ -49,7 +49,7 @@ class AboutDataRuleTest {
         File(src, "$set/res/$folder").listFiles { f -> f.name.startsWith("strings") && f.extension == "xml" }.orEmpty()
             .firstNotNullOfOrNull { Regex("""<string name="$name"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(it.readText())?.groupValues?.get(1) }
 
-    /** The line under REau and its logo on the credits screen (owner, 28/10/2026): at most 2 sentences and 40 words, and it still names the brands. */
+    /** The line under Undos and its logo on the credits screen (owner, 28/10/2026): at most 2 sentences and 40 words, and it still names the brands. */
     @Test
     fun `the opening line of the credits is short, in the three languages, and still names the brands and the tap`() {
         for (folder in listOf("values", "values-pt", "values-es")) {

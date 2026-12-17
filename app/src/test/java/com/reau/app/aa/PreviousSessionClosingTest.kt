@@ -9,8 +9,8 @@ import org.junit.Test
 
 /**
  * Measured on a device (Android Auto 17.8, head unit server turned on by hand): after Desligar the server went on
- * listening for about 70 s and accepted the next connection without answering. REau said "Android Auto isn't responding,
- * force stop it" for that minute. Within 120 s of REau's own stop it now says Android Auto is closing the previous session.
+ * listening for about 70 s and accepted the next connection without answering. Undos said "Android Auto isn't responding,
+ * force stop it" for that minute. Within 120 s of Undos's own stop it now says Android Auto is closing the previous session.
  */
 class PreviousSessionClosingTest {
     private val stop = 1_000_000L
@@ -30,8 +30,8 @@ class PreviousSessionClosingTest {
     }
 
     @Test
-    fun `with no stop of REau to count from it is the old rule`() {
-        // REau ended in the middle of a session and came back as a new process, or never stopped a receiver before.
+    fun `with no stop of Undos to count from it is the old rule`() {
+        // Undos ended in the middle of a session and came back as a new process, or never stopped a receiver before.
         assertEquals(AaLinkState.UNRESPONSIVE, PreviousSessionClosing.unansweredState(5_000L, null, answeredSinceStart = false))
         assertFalse(PreviousSessionClosing.within(5_000L, null))
     }
@@ -135,14 +135,14 @@ class PreviousSessionClosingTest {
         }
     }
 
-    // ── a session REau did not see end (the other edition's) ───────────────────────────────────────────────
+    // ── a session Undos did not see end (the other edition's) ───────────────────────────────────────────────
 
     // The 18/10 21:47 log, in seconds from where the full edition began to dial: mute rounds ended at these instants.
     private val begun = 7_000_000L
     private val roundEnds = listOf(10.3, 21.7, 32.9, 48.2, 63.5, 78.8, 94.0, 109.3, 124.6, 139.9, 155.2).map { begun + (it * 1_000).toLong() }
 
     @Test
-    fun `mute rounds with no stop of this REau but a doubt from where it began to dial say the previous session is closing`() {
+    fun `mute rounds with no stop of this Undos but a doubt from where it began to dial say the previous session is closing`() {
         for (end in roundEnds.filter { it - begun <= 120_000L }) {
             assertEquals(
                 "${(end - begun) / 1000} s",

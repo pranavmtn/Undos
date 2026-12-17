@@ -166,7 +166,7 @@ class UsbSwapScenarioTest {
     }
 
     @Test
-    fun `the wait after the second mute while Android Auto may still be closing a stop of REau's own stays flat`() {
+    fun `the wait after the second mute while Android Auto may still be closing a stop of Undos's own stays flat`() {
         usb.changed()
         repeat(6) { assertEquals(5_000L, tracker.slowWaitMs(AaLinkState.CLOSING_PREVIOUS, 5_000)) }
     }

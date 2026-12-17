@@ -13,7 +13,7 @@ import org.junit.Test
  * the system sink, whose sound is thrown away, so the navigation voice stays on the phone and goes to the rider's
  * headset). On, it also announces the media sink (48 kHz stereo, channel 6), the guidance sink (16 kHz mono, channel
  * 4) and, as an experiment (Gemini's voice stayed on the phone), the speech sink (16 kHz mono, channel 14): Android
- * Auto then sends those sounds to REau, which plays them on the phone, in the browser, or both.
+ * Auto then sends those sounds to Undos, which plays them on the phone, in the browser, or both.
  */
 class ServiceDiscoveryAudioTest {
     private fun response(config: AaConfig): Control.ServiceDiscoveryResponse =
@@ -29,7 +29,7 @@ class ServiceDiscoveryAudioTest {
     @Test
     fun `off by default, and off the response is the one of before`() {
         assertFalse(AaConfig().audio)
-        // What was announced before this branch: the sensors, the video, the input, the system sink and the microphone, nothing of sound for REau.
+        // What was announced before this branch: the sensors, the video, the input, the system sink and the microphone, nothing of sound for Undos.
         val before = listOf(Channel.ID_SEN, Channel.ID_VID, Channel.ID_INP, Channel.ID_AU2, Channel.ID_MIC)
         for (base in listOf(AaConfig(), AaConfig(touch = true, media = true, phone = true), AaConfig(navigation = true))) {
             assertEquals(before + base.extraServices(), response(base).servicesList.map { it.id })

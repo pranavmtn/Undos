@@ -72,7 +72,7 @@ class HttpResponsesTest {
 
     @Test
     fun `a pagina sai como HTML sem cache, sem Referer e sem adivinhar o tipo`() {
-        val body = "<html>REau</html>".toByteArray()
+        val body = "<html>Undos</html>".toByteArray()
         val (head, got) = split(run { HttpResponses.page(it, body) })
         assertEquals("HTTP/1.1 200 OK", head.lineSequence().first())
         val h = headers(head)

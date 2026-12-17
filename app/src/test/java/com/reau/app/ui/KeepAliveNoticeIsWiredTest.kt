@@ -30,7 +30,7 @@ class KeepAliveNoticeIsWiredTest {
     // -- the card ---------------------------------------------------------------------------------------------------------------------
 
     @Test
-    fun `the card shows only while due, and not on top of the card of the system having closed REau`() {
+    fun `the card shows only while due, and not on top of the card of the system having closed Undos`() {
         assertEquals(emptyList<Warning>(), MainLook.keepAliveWarnings(due = false, systemClosedPending = false))
         assertEquals(listOf(Warning.KEEP_ALIVE_ADVICE), MainLook.keepAliveWarnings(due = true, systemClosedPending = false))
         assertEquals("that card leads to the same page: one card for one subject", emptyList<Warning>(), MainLook.keepAliveWarnings(due = true, systemClosedPending = true))
@@ -170,7 +170,7 @@ class KeepAliveNoticeIsWiredTest {
             for (name in names) assertTrue("$folder/$name", Regex("""<string name="$name">[^<]+</string>""").containsMatchIn(xml))
         }
         fun text(folder: String, name: String) = Regex("""<string name="$name">(.*?)</string>""").find(File(res, "$folder/strings.xml").readText())!!.groupValues[1]
-        assertEquals("Mantenha o REau vivo neste celular", text("values-pt", "warn_keepalive_title"))
+        assertEquals("Mantenha o Undos vivo neste celular", text("values-pt", "warn_keepalive_title"))
         assertTrue(text("values-pt", "keepalive_check_hint").contains("não consegue conferir"))
         assertTrue(text("values", "keepalive_check_hint").contains("cannot check"))
         assertTrue(text("values-es", "keepalive_check_hint").contains("no puede comprobarlo"))

@@ -3,14 +3,14 @@ package com.reau.app.aa
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** REau takes the rider to Android Auto's settings by itself, once, only where it helps and only with REau on screen. */
+/** Undos takes the rider to Android Auto's settings by itself, once, only where it helps and only with Undos on screen. */
 class OpensSettingsByItselfTest {
     private fun opens(
         link: AaLinkState = AaLinkState.SERVER_OFF, opened: Boolean = false, onScreen: Boolean = true, installed: Boolean = true,
     ) = AndroidAuto.opensSettingsByItself(link, opened, onScreen, installed)
 
     @Test
-    fun `by default, with the server off, REau on screen and Android Auto installed, it opens`() {
+    fun `by default, with the server off, Undos on screen and Android Auto installed, it opens`() {
         assertEquals(true, opens())
     }
 

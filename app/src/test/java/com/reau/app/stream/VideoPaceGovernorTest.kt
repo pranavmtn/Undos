@@ -12,9 +12,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The two paces of the video (plan 32, 20/11/2026) as the stream governor lives them: REau (A 6 fps, B 3) and Original (A 4, B 2), both at the same 400 kbps
+ * The two paces of the video (plan 32, 20/11/2026) as the stream governor lives them: Undos (A 6 fps, B 3) and Original (A 4, B 2), both at the same 400 kbps
  * ceiling, with a keyframe every second, the light screens never above A's pace, and the encoder built once for A's pace. The governor is built as the video
- * loop builds it ([VideoLoop.Settings.withRider]): the pace of A as the ceiling and [VideoPace.lightScreenFps]. The REau pace is what PaceGovernorTest and
+ * loop builds it ([VideoLoop.Settings.withRider]): the pace of A as the ceiling and [VideoPace.lightScreenFps]. The Undos pace is what PaceGovernorTest and
  * GovernadorOuroTest lock; this one adds the Original and the comparison between them.
  */
 class VideoPaceGovernorTest {
@@ -51,7 +51,7 @@ class VideoPaceGovernorTest {
     private fun StreamGovernor.reduce(light: Boolean = false) = poll(1, maneuver(distance = 1450), light)
 
     @Test
-    fun `A and B run at 6 and 3 in the REau pace and at 4 and 2 in the Original, B the exact half`() {
+    fun `A and B run at 6 and 3 in the Undos pace and at 4 and 2 in the Original, B the exact half`() {
         for ((pace, ab) in listOf(VideoPace.REAU to (6 to 3), VideoPace.ORIGINAL to (4 to 2))) {
             val g = started(pace)
             assertEquals("$pace A", ab.first, g.fps)
@@ -74,7 +74,7 @@ class VideoPaceGovernorTest {
     }
 
     @Test
-    fun `the REau pace still ticks at 6 and 3 as the golden traces have it`() {
+    fun `the Undos pace still ticks at 6 and 3 as the golden traces have it`() {
         val g = governor(VideoPace.REAU).also { it.start(nowMs) }
         assertEquals(listOf(Action.SetPace(DashCompositor.Pace(167, 334, 0))), g.poll(drawn = 0))
         repeat(41) { _ -> g.poll(0, maneuver(distance = 1200)) }
@@ -135,7 +135,7 @@ class VideoPaceGovernorTest {
     }
 
     @Test
-    fun `a light screen is never above A's pace, 4 fps in the Original and 6 in the REau`() {
+    fun `a light screen is never above A's pace, 4 fps in the Original and 6 in the Undos`() {
         for (pace in VideoPace.entries) {
             val g = started(pace)
             g.poll(light = true)
@@ -155,10 +155,10 @@ class VideoPaceGovernorTest {
     }
 
     @Test
-    fun `the heat ceiling never takes the Original under its 4 fps, and takes the REau down to it at the worst`() {
+    fun `the heat ceiling never takes the Original under its 4 fps, and takes the Undos down to it at the worst`() {
         for (status in listOf(0, 1, 2, 3, 4, 5)) {
             assertEquals("Original under heat $status", 4, ThermalCeiling.capFor(status, VideoPace.ORIGINAL.fullFps))
-            assertTrue("REau under heat $status", ThermalCeiling.capFor(status, VideoPace.REAU.fullFps) in 4..6)
+            assertTrue("Undos under heat $status", ThermalCeiling.capFor(status, VideoPace.REAU.fullFps) in 4..6)
         }
         assertEquals(6, ThermalCeiling.capFor(0, VideoPace.REAU.fullFps))
         assertEquals(4, ThermalCeiling.capFor(3, VideoPace.REAU.fullFps))
@@ -175,7 +175,7 @@ class VideoPaceGovernorTest {
         val original = VideoLoop.burstGapFor(VideoPace.ORIGINAL.lightScreenFps, thermalStatus = 0, firstFrameConfirmed = true, profileFps = VideoPace.ORIGINAL.fullFps)
         val reau = VideoLoop.burstGapFor(VideoPace.REAU.lightScreenFps, thermalStatus = 0, firstFrameConfirmed = true, profileFps = VideoPace.REAU.fullFps)
         assertTrue("Original (4 fps): $original", original >= 250L)
-        assertTrue("REau (6 fps): $reau", reau >= 167L)
+        assertTrue("Undos (6 fps): $reau", reau >= 167L)
         assertEquals(0L, VideoLoop.burstGapFor(0, thermalStatus = 0, firstFrameConfirmed = true, profileFps = VideoPace.REAU.fullFps))
     }
 

@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The projection takes the one-projection lock ([ProjectionLock]) before it touches the dash or Android Auto, refuses to start with a text for the rider when the other REau app holds it,
+ * The projection takes the one-projection lock ([ProjectionLock]) before it touches the dash or Android Auto, refuses to start with a text for the rider when the other Undos app holds it,
  * and lets it go however the projection ends. The service needs Android, so the places are read from the source, as the other "...IsWired" tests do; what the lock does is
  * [ProjectionLockTest]'s.
  */

@@ -19,7 +19,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 /**
- * The dash's `09 08` reaches the ride log's line ([GearGuessWatch]) and still goes on to the telemetry as before: the line changes nothing REau
+ * The dash's `09 08` reaches the ride log's line ([GearGuessWatch]) and still goes on to the telemetry as before: the line changes nothing Undos
  * does, and a failure making it never ends the receive loop.
  */
 class DashSessionGearGuessTest {

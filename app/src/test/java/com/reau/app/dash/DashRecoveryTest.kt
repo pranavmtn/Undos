@@ -9,7 +9,7 @@ import org.junit.Test
 /**
  * Ride log of 31/10/2026 (10:04 to 10:11, `ride-20261031-100437.log`): the dash's Wi-Fi went away for 93 s and came back on another channel.
  * At 10:06:56.148 the loss watch put out again the request #8 it had out for 4.8 s, 47 ms before reusing the "already connected" Wi-Fi of that
- * very request; Android took the network down, REau kept it as connected, and the session's sockets were refused with EPERM on the same
+ * very request; Android took the network down, Undos kept it as connected, and the session's sockets were refused with EPERM on the same
  * network 454, every 30 s, for 4.5 minutes, until the rider switched off.
  */
 class DashRecoveryTest {
@@ -158,7 +158,7 @@ class DashRecoveryTest {
     }
 
     @Test
-    fun `the lines tell the network, the count and what REau does`() {
+    fun `the lines tell the network, the count and what Undos does`() {
         val refusals = BindRefusals()
         assertEquals(
             "binding the socket to network 454 was refused (EPERM, #1 in a row): the network is dropped and asked for again",
@@ -198,16 +198,16 @@ class DashRecoveryTest {
         val owner = NetworkOwner.words(joinedByPhone = true, request = 39, notRestricted = false, validated = false)
         assertEquals(
             "binding the socket to network 274 was refused (EPERM, #1 in a row, joined by the phone itself (a suggestion or a saved network), " +
-                "not the answer to REau's request #39; not-restricted=false, validated=false): the network is dropped and asked for again",
+                "not the answer to Undos's request #39; not-restricted=false, validated=false): the network is dropped and asked for again",
             v.line(274, owner),
         )
     }
 
     @Test
-    fun `the owner of a network of REau's own request, and what is not known`() {
-        assertEquals("the answer to REau's request #40; not-restricted=true, validated=?", NetworkOwner.words(false, 40, true, null))
+    fun `the owner of a network of Undos's own request, and what is not known`() {
+        assertEquals("the answer to Undos's request #40; not-restricted=true, validated=?", NetworkOwner.words(false, 40, true, null))
         assertEquals(
-            "joined by the phone itself (a suggestion or a saved network), not the answer to REau's request #7; not-restricted=?, validated=?",
+            "joined by the phone itself (a suggestion or a saved network), not the answer to Undos's request #7; not-restricted=?, validated=?",
             NetworkOwner.words(true, 7),
         )
     }
@@ -244,7 +244,7 @@ class DashRecoveryTest {
     }
 
     @Test
-    fun `the loop of 31-10 stays contained, the same network twice and REau's own requests wait as before`() {
+    fun `the loop of 31-10 stays contained, the same network twice and Undos's own requests wait as before`() {
         val sameNetwork = BindRefusals()
         sameNetwork.refused(454, phoneJoined = true)
         val again = sameNetwork.refused(454, phoneJoined = true)
@@ -254,7 +254,7 @@ class DashRecoveryTest {
         val own = BindRefusals()
         own.refused(274, phoneJoined = true)
         val ownRefused = own.refused(297, phoneJoined = false)
-        assertEquals("a network of REau's own request refused after a first refusal waits 15 s", BindRefusals.Step.BACK_OFF, ownRefused.step)
+        assertEquals("a network of Undos's own request refused after a first refusal waits 15 s", BindRefusals.Step.BACK_OFF, ownRefused.step)
 
         val forever = BindRefusals()
         val steps = (1..8).map { forever.refused("n$it", phoneJoined = true).step }

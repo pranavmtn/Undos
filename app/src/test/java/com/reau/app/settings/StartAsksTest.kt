@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * After a clean install the dash's whole Wi-Fi name is gone with the old install, and REau learns it only from the
+ * After a clean install the dash's whole Wi-Fi name is gone with the old install, and Undos learns it only from the
  * Wi-Fi list, which Android gives with the location permission. Ligar asks for it, with the notification, while the
  * name is not known.
  */

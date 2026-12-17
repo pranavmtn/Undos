@@ -66,7 +66,7 @@ class TermsTest {
 
     @Test
     fun `section 6 of the three texts says the daily check of GitHub, what the request carries, that GitHub sees the IP and which switch turns it off`() {
-        // What the code does (ReleaseCheck, UpdateNotice): one GET a day to GitHub with the REau version in the User-Agent, off with the switch "Notify when there is an update".
+        // What the code does (ReleaseCheck, UpdateNotice): one GET a day to GitHub with the Undos version in the User-Agent, off with the switch "Notify when there is an update".
         assertEquals(24L * 60 * 60 * 1000, UpdateNotice.PERIOD_MS)
         fun title(strings: String) = Regex("""name="update_notice_title">([^<]+)<""").find(File(strings).readText())!!.groupValues[1]
         val cases = listOf(

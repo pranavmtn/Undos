@@ -234,7 +234,7 @@ class ProjectionMachineTest {
         assertEquals("the dash was never ready: looking, not lost", Headline.DASH_SEARCHING, state.headline)
     }
 
-    /** Right after REau's own stop Android Auto is still closing the previous session: said so, with no force stop asked. */
+    /** Right after Undos's own stop Android Auto is still closing the previous session: said so, with no force stop asked. */
     @Test
     fun `an Android Auto still closing the previous session is said as such`() {
         running()

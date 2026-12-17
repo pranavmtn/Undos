@@ -13,7 +13,7 @@ import org.junit.Test
  */
 class ServiceDiscoveryNavigationTest {
 
-    /** The response of AaConfig() as it was before the navigation switch existed, with the head unit's model "REau". */
+    /** The response of AaConfig() as it was before the navigation switch existed, with the head unit's model "Undos". */
     private val before =
         "000B00F000060A0C080112080A02080D0A02080A0A1908021A1508031000220D080110021800200028A001500328010A1408032210088080" +
             "040813081408150816081708040A1108051A0D080110021A0708807D101018010A0F08072A0B0801120708807D101018011204524561751A" +

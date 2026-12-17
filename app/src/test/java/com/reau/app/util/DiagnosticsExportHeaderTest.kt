@@ -17,7 +17,7 @@ class DiagnosticsExportHeaderTest {
 
     @Test
     fun `the header names the app`() {
-        assertEquals("REau diagnostics report\n$app\n", reportHeader(app))
+        assertEquals("Undos diagnostics report\n$app\n", reportHeader(app))
         assertTrue("no word of experiments", "experiment" !in reportHeader(app))
     }
 

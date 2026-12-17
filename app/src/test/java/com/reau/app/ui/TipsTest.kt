@@ -111,16 +111,16 @@ class TipsTest {
         assertEquals(
             "O painel aceita mais quadros por segundo, mas o mesmo processador que mostra o vídeo também desenha a tela e atende os botões. " +
                 "Nos testes na moto, a 8 fps o ícone da reserva passou a piscar e a 12 fps o painel começou a ignorar os botões. " +
-                "A 6 fps tudo funcionou sem falhas, por isso o REau nunca passa disso. " +
-                "Mesmo assim, o app vem com o ritmo Original (4 fps no A, 2 no B), mais leve para o painel; para uma imagem mais fluida, escolha o REau (6 fps no A, 3 no B) no ajuste \\\"Ritmo do vídeo\\\". " +
+                "A 6 fps tudo funcionou sem falhas, por isso o Undos nunca passa disso. " +
+                "Mesmo assim, o app vem com o ritmo Original (4 fps no A, 2 no B), mais leve para o painel; para uma imagem mais fluida, escolha o Undos (6 fps no A, 3 no B) no ajuste \\\"Ritmo do vídeo\\\". " +
                 "Em qualquer ritmo, o A usa 400 kbps e o B, 200 kbps.",
             text("values-pt", "tip_video_fps_text"),
         )
         val en = text("values", "tip_video_fps_title")!! to text("values", "tip_video_fps_text")!!
-        assertTrue(en.toString(), en.first.contains("6 fps") && en.second.contains("8 fps") && en.second.contains("12 fps") && en.second.contains("REau"))
+        assertTrue(en.toString(), en.first.contains("6 fps") && en.second.contains("8 fps") && en.second.contains("12 fps") && en.second.contains("Undos"))
         assertTrue(en.second, en.second.contains("reserve icon") && en.second.contains("ignore the buttons"))
         val es = text("values-es", "tip_video_fps_title")!! to text("values-es", "tip_video_fps_text")!!
-        assertTrue(es.toString(), es.first.contains("6 fps") && es.second.contains("8 fps") && es.second.contains("12 fps") && es.second.contains("REau"))
+        assertTrue(es.toString(), es.first.contains("6 fps") && es.second.contains("8 fps") && es.second.contains("12 fps") && es.second.contains("Undos"))
         assertTrue(es.second, es.second.contains("tablero") && es.second.contains("reserva") && es.second.contains("ignorar los botones"))
         // The repository is public: nothing of the dash's firmware (its decoder, its chip, its software) is in the tip.
         val firmware = Regex("""\b(?:firmware|decoder|decodificador|software|chip|SoC|ARM|Cortex|MCU|Linux|hardware)\b""", RegexOption.IGNORE_CASE)

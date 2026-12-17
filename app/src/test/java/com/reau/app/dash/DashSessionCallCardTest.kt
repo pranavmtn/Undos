@@ -14,7 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * With REau's own call card on ([DashSession.callCardOn]) the dash is told nothing of the call: no state (05 21) and no name (05 22) in the cards' round, "no call" in the
+ * With Undos's own call card on ([DashSession.callCardOn]) the dash is told nothing of the call: no state (05 21) and no name (05 22) in the cards' round, "no call" in the
  * 1 Hz status, and no "no call" clear when nothing was sent; turned on in the middle of a call it sends the one clear, turned off it sends the call again. A real
  * [DashSession] streaming to [FakeDashPeer] over the loopback, as DashSessionStaleLinkTest does; what is checked is what goes on the wire, and the ride log's lines.
  */

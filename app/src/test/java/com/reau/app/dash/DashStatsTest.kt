@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * What REau and the dash exchanged, one `dash-stats` line per
+ * What Undos and the dash exchanged, one `dash-stats` line per
  * 5 s window with the session's totals behind it, and a line the first time each button and telemetry kind shows up.
  */
 class DashStatsTest {

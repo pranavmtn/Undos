@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The permissions page: inside each section the permissions go by how much REau's work depends on
+ * The permissions page: inside each section the permissions go by how much Undos's work depends on
  * them (what stops the projection first, what only serves an optional switch last), and the texts are short.
  */
 class PermissionsOrderTest {

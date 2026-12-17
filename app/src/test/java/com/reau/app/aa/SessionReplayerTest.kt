@@ -71,7 +71,7 @@ class SessionReplayerTest {
     }
 
     @Test
-    fun `what REau sent to Android Auto is in the recording and not in the replay`() {
+    fun `what Undos sent to Android Auto is in the recording and not in the replay`() {
         val recorder = SessionRecorder(tmp.root, "reau_20261002_150000_000", 1_000_000, { }, { nowMs })
         val handler = RecordingHandler(recorder, Seen())
         handler.handle(incoming(Channel.ID_CTR, 0x0B, bytes(0x00, 0x05, 0x0A, 0x04)))

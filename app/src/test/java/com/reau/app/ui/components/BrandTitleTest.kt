@@ -6,16 +6,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * A screen's title that carries the app's name ("O REau e os seus dados") gets the "au" in the brand's gold, as on the main
+ * A screen's title that carries the app's name ("O Undos e os seus dados") gets the "au" in the brand's gold, as on the main
  * screen: the title's own text and nothing under it.
  */
 class BrandTitleTest {
     private val gold = Color(0xFFE1AD01)
 
     @Test
-    fun `the au of REau in a title is gold and the text is unchanged`() {
-        val t = brandTitle("O REau e os seus dados", gold)
-        assertEquals("O REau e os seus dados", t.text)
+    fun `the au of Undos in a title is gold and the text is unchanged`() {
+        val t = brandTitle("O Undos e os seus dados", gold)
+        assertEquals("O Undos e os seus dados", t.text)
         val spans = t.spanStyles
         assertEquals(1, spans.size)
         assertEquals(4, spans[0].start)
@@ -24,8 +24,8 @@ class BrandTitleTest {
     }
 
     @Test
-    fun `every REau of the title gets it`() {
-        val t = brandTitle("REau e REau", gold)
+    fun `every Undos of the title gets it`() {
+        val t = brandTitle("Undos e Undos", gold)
         assertEquals(listOf(2 to 4, 9 to 11), t.spanStyles.map { it.start to it.end })
     }
 

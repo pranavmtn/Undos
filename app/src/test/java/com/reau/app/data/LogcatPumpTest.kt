@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * REau reads its own logcat to a file while the app lives, and opens the reader again if it dies. The pump is the part
+ * Undos reads its own logcat to a file while the app lives, and opens the reader again if it dies. The pump is the part
  * without Android: a reader opened again and again, its lines handed on, until stopped.
  */
 class LogcatPumpTest {

@@ -11,7 +11,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * The system closing REau in the middle of a ride (plan 34, item 5): the rule over what Android kept of the exit, which exit is picked, how its time is
+ * The system closing Undos in the middle of a ride (plan 34, item 5): the rule over what Android kept of the exit, which exit is picked, how its time is
  * written and what is kept so the notice shows once and until dismissed. The examples are the exits of two real rides (a Xiaomi and a realme phone, 25/11/2026)
  * and the exits that must stay quiet. The line of the ride log and the screens are in SystemClosedRideIsWiredTest.
  */
@@ -122,7 +122,7 @@ class SystemClosedRideTest {
     }
 
     @Test
-    fun `the clearing is not told when the system did it, or REau was not projecting, or it is old, or it was REau's own exit`() {
+    fun `the clearing is not told when the system did it, or Undos was not projecting, or it is old, or it was Undos's own exit`() {
         fun cleared(reason: Int, importance: Int, description: String?, at: Long = now - 30 * minute) = SystemClosedRide.clearedByRider(reason, importance, description, at, now)
         assertFalse("the system's own words", cleared(other, foregroundService, "[UNKNOWN] o-kill(6)"))
         assertFalse("no words", cleared(other, foregroundService, null))

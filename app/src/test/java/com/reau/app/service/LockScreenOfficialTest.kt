@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * REau's lock screen as an official feature (0.4.1): the brightness (the phone's own at the lock and while the texts fade at 5 s, 1 % only with the black at 30 s, the phone's own again
+ * Undos's lock screen as an official feature (0.4.1): the brightness (the phone's own at the lock and while the texts fade at 5 s, 1 % only with the black at 30 s, the phone's own again
  * each time the screen is lit out of a pocket or touched: LockScreenPhasesTest has the times), the thumb and the track that are always seen, the short line about the power button, the black screen of the pocket's plan B, what each sensor
  * says of itself in the log, and the words and buttons of the one notice.
  */
@@ -82,7 +82,7 @@ class LockScreenOfficialTest {
     }
 
     @Test
-    fun `REau back in front with the mode on gives the brightness, the texts and the times back together, like the screen lit out of a pocket`() {
+    fun `Undos back in front with the mode on gives the brightness, the texts and the times back together, like the screen lit out of a pocket`() {
         val screen = source("ui/ScreenLockScreen.kt")
         val front = screen.between("val frontAtStart = remember { mode.frontCount }", "val repair = mode.repairNotice")
         assertTrue(front, "LaunchedEffect(front) {" in front && "front > frontAtStart" in front)
@@ -262,7 +262,7 @@ class LockScreenOfficialTest {
         assertEquals(listOf("lock_notice_how_listed", "lock_notice_brand"), names(LockModeNoticeLook.texts(Kind.HOW, true).second))
         assertEquals("a phone outside the list keeps the words it had", listOf("lock_notice_how"), names(LockModeNoticeLook.texts(Kind.HOW, false).second))
         assertEquals(listOf("lock_notice_suggest", "lock_notice_how"), names(LockModeNoticeLook.texts(Kind.SUGGEST, false).second))
-        // After a death: the system closed REau, so the mode was turned on, how it works now, and that it can be turned off in the settings.
+        // After a death: the system closed Undos, so the mode was turned on, how it works now, and that it can be turned off in the settings.
         assertEquals(listOf("lock_notice_auto", "lock_notice_how", "lock_notice_auto_off"), names(LockModeNoticeLook.texts(Kind.AUTO_ON, false).second))
         assertEquals(
             listOf("lock_notice_title", "lock_notice_suggest_title", "lock_notice_auto_title", "lock_notice_cleaned_title"),
@@ -276,9 +276,9 @@ class LockScreenOfficialTest {
             assertEquals(listOf("lock_notice_cleaned"), names(LockModeNoticeLook.texts(Kind.CLEANED, listed).second))
             assertEquals("the steps are the point, on any phone", listOf(Action.STEPS, Action.OK), LockModeNoticeLook.buttons(Kind.CLEANED, listed))
         }
-        assertEquals("O REau foi fechado pela limpeza de apps", string("values-pt", "lock_notice_cleaned_title"))
+        assertEquals("O Undos foi fechado pela limpeza de apps", string("values-pt", "lock_notice_cleaned_title"))
         assertEquals(
-            "Limpar os apps recentes fecha o REau e derruba a projeção. Trave o REau nos apps recentes: abra os apps recentes, mantenha o dedo sobre o cartão do REau e toque no cadeado.",
+            "Limpar os apps recentes fecha o Undos e derruba a projeção. Trave o Undos nos apps recentes: abra os apps recentes, mantenha o dedo sobre o cartão do Undos e toque no cadeado.",
             string("values-pt", "lock_notice_cleaned"),
         )
         assertEquals("Ver os passos", string("values-pt", "lock_notice_steps"))
@@ -293,11 +293,11 @@ class LockScreenOfficialTest {
     @Test
     fun `how it works on a phone of the list says why, with the dash connected, in the owner's words and in each language`() {
         assertEquals(
-            "Celulares desta marca costumam fechar o REau com a tela apagada. Por isso, com o painel conectado, toque em “Bloquear a tela”, guarde o celular e pilote. " +
+            "Celulares desta marca costumam fechar o Undos com a tela apagada. Por isso, com o painel conectado, toque em “Bloquear a tela”, guarde o celular e pilote. " +
                 "Para sair, arraste o círculo até o fim. Não use o botão de bloqueio do celular.",
             string("values-pt", "lock_notice_how_listed"),
         )
-        assertEquals("Modo de bloqueio do REau", string("values-pt", "lock_notice_title"))
+        assertEquals("Modo de bloqueio do Undos", string("values-pt", "lock_notice_title"))
         // The words of the phones outside the list are not touched.
         assertTrue(string("values-pt", "lock_notice_how").startsWith("Como funciona: com o painel pronto"))
         // Each language quotes the button as its own "Lock the screen" says it, with its own quotation marks.
@@ -307,8 +307,8 @@ class LockScreenOfficialTest {
             assertTrue(folder, button in string(folder, "lock_notice_how_listed"))
             assertTrue("$folder says the button of the screen", button.trim('“', '”') == string(folder, "action_lock_screen"))
         }
-        assertTrue(string("values", "lock_notice_how_listed").startsWith("Phones of this maker tend to close REau with the screen off."))
-        assertTrue(string("values-es", "lock_notice_how_listed").startsWith("Los teléfonos de esta marca suelen cerrar REau con la pantalla apagada."))
+        assertTrue(string("values", "lock_notice_how_listed").startsWith("Phones of this maker tend to close Undos with the screen off."))
+        assertTrue(string("values-es", "lock_notice_how_listed").startsWith("Los teléfonos de esta marca suelen cerrar Undos con la pantalla apagada."))
     }
 
     @Test
@@ -333,7 +333,7 @@ class LockScreenOfficialTest {
         val how = string("values-pt", "lock_notice_how")
         for (said in listOf("Bloquear a tela", "bolso", "pilote", "arraste", "botão de bloqueio")) assertTrue(said, said in how)
         val auto = string("values-pt", "lock_notice_auto")
-        assertTrue(auto, "O sistema do celular fechou o REau durante a viagem" in auto && "foi ligado" in auto)
+        assertTrue(auto, "O sistema do celular fechou o Undos durante a viagem" in auto && "foi ligado" in auto)
         assertTrue("Ajustes" in string("values-pt", "lock_notice_auto_off"))
         assertTrue("bateria" in string("values-pt", "lock_notice_brand") && "início automático" in string("values-pt", "lock_notice_brand"))
     }

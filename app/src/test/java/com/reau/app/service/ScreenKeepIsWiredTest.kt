@@ -60,7 +60,7 @@ class ScreenKeepIsWiredTest {
     }
 
     @Test
-    fun `it lights in a pocket too, so it reads no sensor of its own and the light is direct, except while REau's proximity lock holds the display off`() {
+    fun `it lights in a pocket too, so it reads no sensor of its own and the light is direct, except while Undos's proximity lock holds the display off`() {
         val keeper = source("service/ScreenKeeper.kt")
         for (word in listOf("SensorManager", "Sensor.", "PROBE_MS", "ProximityRead", "probe", "generation")) assertFalse(word, word in keeper)
         val policy = source("service/ScreenKeepPolicy.kt")
@@ -87,7 +87,7 @@ class ScreenKeepIsWiredTest {
     }
 
     @Test
-    fun `the app's activity is shown over the lock screen with showWhenLocked and turnScreenOn only while armed, and takes REau's own lock screen in when it resumes locked`() {
+    fun `the app's activity is shown over the lock screen with showWhenLocked and turnScreenOn only while armed, and takes Undos's own lock screen in when it resumes locked`() {
         val over = source("ui/LockOverHost.kt")
         val apply = over.substringAfter("private fun apply(armed: Boolean)").substringBefore("/** The activity is resumed")
         assertTrue(apply, "activity.setShowWhenLocked(armed)" in apply && "activity.setTurnScreenOn(armed)" in apply)
@@ -150,7 +150,7 @@ class ScreenKeepIsWiredTest {
     }
 
     @Test
-    fun `a mode that ends over the phone's lock screen with the activity in front takes REau's lock screen in again or hides the activity, and the mode tells the host last`() {
+    fun `a mode that ends over the phone's lock screen with the activity in front takes Undos's lock screen in again or hides the activity, and the mode tells the host last`() {
         val mode = source("ui/ScreenLockMode.kt")
         val exit = mode.substringAfter("fun exit(reason: ScreenLock.Exit) {").substringBefore("The thumb went past the end")
         assertTrue("what it was is read before it is forgotten", exit.indexOf("val wasOverTheLock = overTheLock") in 0 until exit.indexOf("overTheLock = false"))
@@ -206,7 +206,7 @@ class ScreenKeepIsWiredTest {
 
     @Test
     fun `an entry that fails half way never leaves the mode over the lock screen with it off`() {
-        val enter = source("ui/ScreenLockMode.kt").substringAfter("fun enter(entry: ScreenLock.Entry = ScreenLock.Entry.BUTTON) {").substringBefore("/** REau is in front again")
+        val enter = source("ui/ScreenLockMode.kt").substringAfter("fun enter(entry: ScreenLock.Entry = ScreenLock.Entry.BUTTON) {").substringBefore("/** Undos is in front again")
         assertTrue("set next to the flag, after what can throw", "overTheLock = entry == ScreenLock.Entry.KEEP\n        active = true" in enter)
         assertEquals("and only there", 1, Regex("overTheLock = ").findAll(enter).count())
     }
@@ -215,7 +215,7 @@ class ScreenKeepIsWiredTest {
     fun `each entry of the mode draws its screen from nothing, whatever the turn of the main thread it went out and in`() {
         val mode = source("ui/ScreenLockMode.kt")
         assertTrue("the screen is keyed by the entries' count", "if (active) key(entries) { ScreenLockScreen(this@ScreenLockMode) }" in mode)
-        val enter = mode.substringAfter("fun enter(entry: ScreenLock.Entry = ScreenLock.Entry.BUTTON) {").substringBefore("/** REau is in front again")
+        val enter = mode.substringAfter("fun enter(entry: ScreenLock.Entry = ScreenLock.Entry.BUTTON) {").substringBefore("/** Undos is in front again")
         assertTrue("counted at the entry, with the mode on, before the screen is shown", enter.indexOf("entries++") in 0 until enter.indexOf("active = true"))
         assertTrue("the guard of an entry that does not happen comes first", enter.indexOf("if (active ||") < enter.indexOf("entries++"))
     }

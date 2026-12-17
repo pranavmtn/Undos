@@ -19,7 +19,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The dash does not wait for Android Auto (0.4.1). Ride of 28/11/2026: the dash's Wi-Fi was back at 19:01:57 and REau joined it in 4.8 s, but the session was
+ * The dash does not wait for Android Auto (0.4.1). Ride of 28/11/2026: the dash's Wi-Fi was back at 19:01:57 and Undos joined it in 4.8 s, but the session was
  * only opened at 19:04:17, when the rider's repair of Android Auto came, because the machine held the dash back until Android Auto's session was up: 140 s of an
  * empty dash with no word on it. Now both sides start together, the dash shows black and "waiting for Android Auto" ([com.reau.app.aa.WaitingForAndroidAuto]),
  * and Android Auto's picture takes its place in the same session. The ordinary ignition, where Android Auto answers at once, is the same as before from the rider's

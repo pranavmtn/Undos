@@ -8,7 +8,7 @@ import org.junit.Test
 
 /**
  * Where the idle lock reaches the window: the keep-on flag put and taken off by this mechanism, the reading of the system's screen timeout, the restart on a touch and the entry into
- * REau's lock. Of the text of the source (the places need an Activity and a window, as in the other "...IsWired" tests); the rules are in IdleLockTest.
+ * Undos's lock. Of the text of the source (the places need an Activity and a window, as in the other "...IsWired" tests); the rules are in IdleLockTest.
  */
 class IdleLockIsWiredTest {
     private fun source(path: String) = File("src/main/java/com/reau/app/$path").readText()
@@ -44,7 +44,7 @@ class IdleLockIsWiredTest {
     }
 
     @Test
-    fun `when it runs out REau's lock takes the screen by the idle entry, and the conditions come from the button's own`() {
+    fun `when it runs out Undos's lock takes the screen by the idle entry, and the conditions come from the button's own`() {
         val fire = watch.substringAfter("private fun fire()")
         assertTrue(fire, "if (running.expired(SystemClock.elapsedRealtime())) mode.enter(ScreenLock.Entry.IDLE) else schedule()" in fire)
         val evaluate = watch.substringAfter("private fun evaluate()").substringBefore("private fun start()")
@@ -78,8 +78,8 @@ class IdleLockIsWiredTest {
     }
 
     @Test
-    fun `the text of the switch says the screen goes into REau's lock instead of turning off`() {
-        for ((folder, words) in listOf("values" to "goes into REau", "values-pt" to "entra no bloqueio do REau", "values-es" to "entra en el bloqueo de REau")) {
+    fun `the text of the switch says the screen goes into Undos's lock instead of turning off`() {
+        for ((folder, words) in listOf("values" to "goes into Undos", "values-pt" to "entra no bloqueio do Undos", "values-es" to "entra en el bloqueo de Undos")) {
             val text = Regex("""<string name="lock_mode_info">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$folder/strings.xml").readText())!!.groupValues[1]
             assertTrue("$folder: $text", words in text)
         }

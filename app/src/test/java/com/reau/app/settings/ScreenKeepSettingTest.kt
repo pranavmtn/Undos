@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The one switch "Modo de bloqueio do REau" (a test of the 0.3.96 build, official since 0.4.1): its default depends on the phone's maker since 0.4.1 (on for the makers
+ * The one switch "Modo de bloqueio do Undos" (a test of the 0.3.96 build, official since 0.4.1): its default depends on the phone's maker since 0.4.1 (on for the makers
  * of the list, as these tests' phone is; LockModeDefaultTest has the other makers), kept under a key of its own (what the 0.3.9x builds saved of the three earlier
  * choices is never read), logged, and in the settings screen in the three languages.
  */
@@ -66,10 +66,10 @@ class ScreenKeepSettingTest {
         val source = File("src/main/java/com/reau/app/settings/REauSettings.kt").readText()
         val doc = source.substringBefore("val lockMode: Boolean = false,").substringAfterLast("/**")
         assertTrue(doc, "on for the makers of the list, off for the others; 0.3.100 had it on for all" in doc)
-        assertTrue(string("values", "lock_mode_info").startsWith("Some phone brands close REau when the screen goes off, and the projection drops"))
-        assertTrue(string("values-pt", "lock_mode_info").startsWith("Algumas marcas de celular fecham o REau quando a tela apaga, e a projeção cai"))
-        assertTrue(string("values-es", "lock_mode_info").startsWith("Algunas marcas de teléfono cierran REau cuando la pantalla se apaga, y la proyección se cae"))
-        assertTrue(string("values-hi", "lock_mode_info").startsWith("कुछ फ़ोन ब्रांड स्क्रीन बंद होने पर REau को बंद कर देते हैं और प्रोजेक्शन टूट जाता है"))
+        assertTrue(string("values", "lock_mode_info").startsWith("Some phone brands close Undos when the screen goes off, and the projection drops"))
+        assertTrue(string("values-pt", "lock_mode_info").startsWith("Algumas marcas de celular fecham o Undos quando a tela apaga, e a projeção cai"))
+        assertTrue(string("values-es", "lock_mode_info").startsWith("Algunas marcas de teléfono cierran Undos cuando la pantalla se apaga, y la proyección se cae"))
+        assertTrue(string("values-hi", "lock_mode_info").startsWith("कुछ फ़ोन ब्रांड स्क्रीन बंद होने पर Undos को बंद कर देते हैं और प्रोजेक्शन टूट जाता है"))
     }
 
     @Test
@@ -115,10 +115,10 @@ class ScreenKeepSettingTest {
 
     @Test
     fun `the switch is no test any more, so its row is not red, and says what it does in a short line`() {
-        assertEquals("Modo de bloqueio do REau", string("values-pt", "lock_mode_title"))
+        assertEquals("Modo de bloqueio do Undos", string("values-pt", "lock_mode_title"))
         assertFalse(ExperimentalMark.marks(string("values-pt", "lock_mode_title"), string("values-pt", "lock_mode_sub")))
         assertEquals(
-            "Algumas marcas de celular fecham o REau com a tela apagada, e a projeção cai. Este modo mantém a tela ligada sem destravar o celular. Pode gastar mais bateria",
+            "Algumas marcas de celular fecham o Undos com a tela apagada, e a projeção cai. Este modo mantém a tela ligada sem destravar o celular. Pode gastar mais bateria",
             string("values-pt", "lock_mode_sub"),
         )
         for ((folder, aim) in mapOf("values" to "the projection drops", "values-es" to "la proyección se cae", "values-hi" to "प्रोजेक्शन टूट जाता है")) {

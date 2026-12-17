@@ -12,7 +12,7 @@ import org.junit.Test
  * From 03/12/2026 (the owner's decision) an experiment of the debug build only: the row is in the section "Experimental" ([com.reau.app.ui.ExperimentalGroup]) and a release neither shows it
  * nor resumes by itself ([REauSettings.resumeAfterKillInUse]); on by default in a debug build.
  *
- * The switch "Retomar sozinho" (before 28/11/2026 "Retomar se o sistema fechar o REau": shortened to fit beside the chip) ([REauSettings.resumeAfterKill]), plan 34 item 4: on by default, kept on its own key, in the ride log's settings line,
+ * The switch "Retomar sozinho" (before 28/11/2026 "Retomar se o sistema fechar o Undos": shortened to fit beside the chip) ([REauSettings.resumeAfterKill]), plan 34 item 4: on by default, kept on its own key, in the ride log's settings line,
  * read by the service when the system restarts it (nothing to restart for a change), on the settings screen in the four languages. What it does is
  * [com.reau.app.service.ProjectionResumeTest]'s.
  */
@@ -115,7 +115,7 @@ class ResumeAfterKillSettingTest {
         for (folder in listOf("values", "values-pt", "values-es", "values-hi")) {
             val title = string(folder, "resume_after_kill_title")
             assertTrue("$folder: $title", title.substringBeforeLast(" (").length <= 16)
-            assertTrue("$folder: the line under the title still says what it is about", string(folder, "resume_after_kill_sub").contains("REau"))
+            assertTrue("$folder: the line under the title still says what it is about", string(folder, "resume_after_kill_sub").contains("Undos"))
         }
         for (folder in listOf("values", "values-pt", "values-es", "values-hi")) {
             val long = string(folder, "resume_after_kill")

@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Ride log of 28/11/2026, 18:55:57 to 18:56:31 (the "fall 3", collected from the phone with the system's log): REau's request #3 was answered by the
+ * Ride log of 28/11/2026, 18:55:57 to 18:56:31 (the "fall 3", collected from the phone with the system's log): Undos's request #3 was answered by the
  * network the phone joined by itself at 18:56:01 (its Wi-Fi settings entry, 230, older than the entries 236 to 238 that the system's request handler
  * had made for the requests before), the handler never connected it and kept scanning for the request, and at 18:56:25.9 its scan found the dash and
  * "bypassed the user dialog": it removed the config, added its own (239) and joined again. Network 475 went at 26.254 and 476 came at 26.894.
@@ -78,21 +78,21 @@ class SystemRejoinTest {
     }
 
     @Test
-    fun `a network that came after a request of REau's own is not the system's re-join`() {
-        // The ignition cycle: the network went at 0, REau asked again after its 4 s pause (request 4), the dash's Wi-Fi came 14.7 s later.
+    fun `a network that came after a request of Undos's own is not the system's re-join`() {
+        // The ignition cycle: the network went at 0, Undos asked again after its 4 s pause (request 4), the dash's Wi-Fi came 14.7 s later.
         assertFalse(SystemRejoin.detected(loss(1L, 3, "1"), 14_700L, requestNow = 4, now = "2"))
-        // Even if it came quickly after: a new request is REau's.
+        // Even if it came quickly after: a new request is Undos's.
         assertFalse(SystemRejoin.detected(loss(1_000L, 3, "1"), 2_000L, requestNow = 4, now = "2"))
     }
 
     @Test
-    fun `a network lost for real and got back by REau's request is not told as a re-join, however soon`() {
+    fun `a network lost for real and got back by Undos's request is not told as a re-join, however soon`() {
         // The dash switched off at 53.2 and its Wi-Fi back at 60.8: request 3 went out at 57.2 (after the pause of 4 s) and answered at 61.8.
         assertFalse(SystemRejoin.detected(loss(53_171L, 2, "474"), 61_804L, requestNow = 3, now = "475"))
     }
 
     @Test
-    fun `the window is three seconds, shorter than the four of REau's own pause, and the limit still counts`() {
+    fun `the window is three seconds, shorter than the four of Undos's own pause, and the limit still counts`() {
         assertTrue("shorter than the pause", SystemRejoin.WINDOW_MS < RECONNECT_DELAY)
         assertTrue(SystemRejoin.detected(loss(10_000L, 3, "a"), 10_000L + SystemRejoin.WINDOW_MS, 3, "b"))
         assertFalse(SystemRejoin.detected(loss(10_000L, 3, "a"), 10_000L + SystemRejoin.WINDOW_MS + 1, 3, "b"))

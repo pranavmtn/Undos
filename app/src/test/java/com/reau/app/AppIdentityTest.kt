@@ -8,7 +8,7 @@ import org.junit.Test
 
 /**
  * The identity the phone knows the app by: one app, one package (com.reau.app; since 0.3.0 there is no second edition), with the debug build
- * installed beside it as its own app (com.reau.app.dev, "REau Dev"; the code keeps the namespace com.reau.app), and the
+ * installed beside it as its own app (com.reau.app.dev, "Undos Dev"; the code keeps the namespace com.reau.app), and the
  * version is semantic (0.y.z);
  * debug builds add the build's own timestamp (-dev+yy.MM.dd-HH.mm), which the ride log prints so a log can be matched to
  * the APK that wrote it.
@@ -49,15 +49,15 @@ class AppIdentityTest {
     }
 
     @Test
-    fun `the phone shows the app by app_label, which the debug build makes REau Dev, and the name inside the app stays REau`() {
+    fun `the phone shows the app by app_label, which the debug build makes Undos Dev, and the name inside the app stays Undos`() {
         val manifest = File("src/main/AndroidManifest.xml").readText()
         assertEquals("the app and the Quick Settings tile", 2, Regex("""android:label="@string/app_label"""").findAll(manifest).count())
         assertTrue("no other label", "android:label=\"@string/app_name\"" !in manifest)
         val main = File("src/main/res/values/strings.xml").readText()
         assertTrue(main, """<string name="app_label" translatable="false">@string/app_name</string>""" in main)
-        assertTrue(main, """<string name="app_name" translatable="false">REau</string>""" in main)
+        assertTrue(main, """<string name="app_name" translatable="false">Undos</string>""" in main)
         val debug = File("src/debug/res/values/app_label.xml").readText()
-        assertTrue(debug, """<string name="app_label" translatable="false">REau Dev</string>""" in debug)
+        assertTrue(debug, """<string name="app_label" translatable="false">Undos Dev</string>""" in debug)
         assertTrue("the tile", "tile.label = getString(R.string.app_label)" in File("src/main/java/com/reau/app/service/QuickStart.kt").readText())
         // No language of the published app redefines the name: it is the brand, the same in all of them.
         for (dir in listOf("values-pt", "values-es", "values-hi")) {

@@ -223,17 +223,17 @@ class LogMaskTest {
         val diag = tmp.newFolder("diag")
         File(diag, "ride-1.log").writeText("joined $dash bssid $macA\nSSID: \"CasaDoZe\" level -50\n")
         File(diag, "ride-2.log").writeText("later, CasaDoZe was seen again; ${macB.uppercase()}\n")
-        File(diag, "crash-1.txt").writeText("REau crash\nthread: main\nat Foo.bar(Foo.kt:1) $dash\n")
+        File(diag, "crash-1.txt").writeText("Undos crash\nthread: main\nat Foo.bar(Foo.kt:1) $dash\n")
         val video = tmp.newFolder("video").apply { File(this, "stream.h264").writeText("raw $dash $macA binary stands as it is") }
         val dest = File(tmp.root, "out.zip")
 
-        val count = DiagnosticsExport.zipDirs(listOf("" to diag, "video" to video), dest, header = "REau diagnostics report\n")
+        val count = DiagnosticsExport.zipDirs(listOf("" to diag, "video" to video), dest, header = "Undos diagnostics report\n")
 
         assertEquals(5, count)
-        assertEquals("REau diagnostics report\n", entry(dest, DiagnosticsExport.HEADER_ENTRY))
+        assertEquals("Undos diagnostics report\n", entry(dest, DiagnosticsExport.HEADER_ENTRY))
         assertEquals("joined RE_****_****** bssid ${LogMask.MASK_MAC}\nSSID: \"<rede>\" level -50\n", entry(dest, "ride-1.log"))
         assertEquals("later, <rede> was seen again; ${LogMask.MASK_MAC}\n", entry(dest, "ride-2.log"))
-        assertEquals("REau crash\nthread: main\nat Foo.bar(Foo.kt:1) RE_****_******\n", entry(dest, "crash-1.txt"))
+        assertEquals("Undos crash\nthread: main\nat Foo.bar(Foo.kt:1) RE_****_******\n", entry(dest, "crash-1.txt"))
         assertEquals("raw $dash $macA binary stands as it is", entry(dest, "video/stream.h264"))
     }
 

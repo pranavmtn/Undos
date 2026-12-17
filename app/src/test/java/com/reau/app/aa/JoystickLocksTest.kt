@@ -14,7 +14,7 @@ import org.junit.Test
 
 /**
  * The joystick page: in the dash's map mode, up is the dash's own "Exit navigation?" (it sends 0x12 on the rider's yes) and the centre puts it in the media mode, so the two are locked: no
- * action, whatever was saved for them before. Down is REau's info ring by default and can be given another action ([JoystickInfoRingTest]).
+ * action, whatever was saved for them before. Down is Undos's info ring by default and can be given another action ([JoystickInfoRingTest]).
  */
 class JoystickLocksTest {
     @Test

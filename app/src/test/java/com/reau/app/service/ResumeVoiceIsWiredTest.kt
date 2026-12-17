@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Where the phrase "REau is back" is said (26/11/2026, A8 of the Xiaomi and realme plan): after a resume that started and was not refused, through the same
+ * Where the phrase "Undos is back" is said (26/11/2026, A8 of the Xiaomi and realme plan): after a resume that started and was not refused, through the same
  * RiderVoice every other notice uses, so the rider's switch for the voice rules it and a switch off says nothing. What is said and when it is repeated are
  * RiderVoiceTest's and RiderVoiceRulesTest's; the cue's rule is ProjectionResumeTest's; this is the order in the service, read from the source.
  */

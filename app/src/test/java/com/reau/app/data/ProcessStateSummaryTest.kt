@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The summary REau gives the system for its own process (26/11/2026, idea S3): short ASCII that fits the 128 bytes Android keeps, with no personal datum, read back
+ * The summary Undos gives the system for its own process (26/11/2026, idea S3): short ASCII that fits the 128 bytes Android keeps, with no personal datum, read back
  * in the `exit` line of the death. Android itself (`setProcessStateSummary`) is out of reach here: [ProcessStateSummaryIsWiredTest] holds where it is called.
  */
 class ProcessStateSummaryTest {

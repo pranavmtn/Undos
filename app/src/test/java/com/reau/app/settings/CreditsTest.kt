@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The credits: one project per line, name, "© holder · licence", its role. Every project whose code or facts REau uses
+ * The credits: one project per line, name, "© holder · licence", its role. Every project whose code or facts Undos uses
  * is there, grouped by the side of the app it serves, with the licence its terms ask to be named.
  */
 class CreditsTest {
@@ -40,7 +40,7 @@ class CreditsTest {
     }
 
     @Test
-    fun `every project REau uses is credited with its licence`() {
+    fun `every project Undos uses is credited with its licence`() {
         val expected = mapOf(
             "OpenCfMoto" to "AGPL-3.0", "headunit-revived" to "AGPL-3.0", "open-headunit" to "AGPL-3.0", "headunit" to "AGPL-3.0",
             "MOTO-HUB" to "AGPL-3.0", "HeadQLink" to "AGPL-3.0", "aa-proxy-rs" to "GPL-2.0", "NorthStar" to "Apache-2.0", "better-dash" to "Apache-2.0",
@@ -83,14 +83,14 @@ class CreditsTest {
     }
 
     @Test
-    fun `the starting point is credited for what REau took from it`() {
+    fun `the starting point is credited for what Undos took from it`() {
         val role = all.single { it.name == "EstrelaAustral" }.role
         assertEquals("the starting-point text, in both languages' resources", com.reau.app.R.string.credit_role_estrelaaustral, role)
     }
 
     @Test
-    fun `REau's own source address is the one the Credits screen gives`() {
-        assertEquals("https://github.com/Murkiriel/reau", Credits.SOURCE_URL)
+    fun `Undos's own source address is the one the Credits screen gives`() {
+        assertEquals("https://github.com/pranavmtn/Undos", Credits.SOURCE_URL)
     }
 
     @Test
@@ -134,8 +134,8 @@ class CreditsTest {
         assertTrue("the file", "dash/nav/DashManeuverGlyphs.kt" in block)
         assertTrue("facts only", "no code, text or images of that project are in the repository or in the APK" in block)
         val table = java.io.File("src/main/java/com/reau/app/dash/nav/DashManeuverGlyphs.kt").readText()
-        assertTrue("who measured", "Its author, not REau," in table)
-        assertTrue("what REau's own dash confirmed", "NOT yet confirmed on REau's own dash" in table)
+        assertTrue("who measured", "Its author, not Undos," in table)
+        assertTrue("what Undos's own dash confirmed", "NOT yet confirmed on Undos's own dash" in table)
         assertTrue("the old claim is gone", "each visible glyph was checked by eye" !in table)
     }
 

@@ -19,9 +19,9 @@ class DashStatsSentKeyTest {
     private val commands: List<ByteArray> = buildList {
         add(DashCommands.authRequest())
         add(DashCommands.authSendKey(ByteArray(128) { it.toByte() }))
-        addAll(DashCommands.initialBurst("REau"))
+        addAll(DashCommands.initialBurst("Undos"))
         add(DashCommands.timeSync())
-        add(DashCommands.hostnameAnnounce("REau"))
+        add(DashCommands.hostnameAnnounce("Undos"))
         add(DashCommands.navContext())
         add(DashCommands.emptyLists())
         add(DashCommands.navStart())
@@ -39,8 +39,8 @@ class DashStatsSentKeyTest {
         add(DashCommands.heartbeat())
         add(DashCommands.routeCard("Casa"))
         add(DashCommands.routeCard("Casa", projectionOn = true, maneuver = 2, primaryUnit = 1, totalDist = 12, totalUnit = 2, etaHHMM = "1845"))
-        add(DashCommands.standbyRouteCard("REau", projectionOn = false))
-        DashIdleCard.entries.forEach { add(DashCommands.idleRouteCard(it, "REau", projectionOn = true, clockHHMM = "0930")) }
+        add(DashCommands.standbyRouteCard("Undos", projectionOn = false))
+        DashIdleCard.entries.forEach { add(DashCommands.idleRouteCard(it, "Undos", projectionOn = true, clockHHMM = "0930")) }
         add(DashCommands.activeNavPacket())
         add(DashCommands.activeNavPacket(totalDist = 0))
         add(DashCommands.routeCard("Casa", projectionOn = true, totalDist = 0))

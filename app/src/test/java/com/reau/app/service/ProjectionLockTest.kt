@@ -12,7 +12,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * "One projection at a time" between the published REau and the Dev build installed beside it ([ProjectionLock]). The two apps are two processes; here they are
+ * "One projection at a time" between the published Undos and the Dev build installed beside it ([ProjectionLock]). The two apps are two processes; here they are
  * two locks of the same JVM, which meet at the same port exactly as two processes do (a port is bound by one socket only).
  */
 class ProjectionLockTest {
@@ -92,9 +92,9 @@ class ProjectionLockTest {
     fun `only a port in use says the other app holds it, any other failure lets the projection go on`() {
         val inUse = ProjectionLock(probe = { true }) { throw BindException("Address already in use") }
         assertEquals(ProjectionLock.Outcome.OTHER_HOLDS, inUse.acquire(OWNER))
-        assertNull("the other REau holding it is no failure to open it", inUse.lastError)
+        assertNull("the other Undos holding it is no failure to open it", inUse.lastError)
         val notTheOther = ProjectionLock(probe = { false }) { throw BindException("Address already in use") }
-        assertEquals("a port in use that does not answer with the token is not the other REau", ProjectionLock.Outcome.UNAVAILABLE, notTheOther.acquire(OWNER))
+        assertEquals("a port in use that does not answer with the token is not the other Undos", ProjectionLock.Outcome.UNAVAILABLE, notTheOther.acquire(OWNER))
         assertNotNull(notTheOther.lastError)
         for (failure in listOf<Exception>(IOException("Permission denied"), java.net.SocketException("no network stack"), SecurityException("denied"))) {
             val lock = ProjectionLock { throw failure }
@@ -170,7 +170,7 @@ class ProjectionLockTest {
         assertEquals(ProjectionLock.Outcome.KEPT, a.acquire(OWNER))
         assertTrue(a.release(OWNER))
         assertEquals(ProjectionLock.Outcome.ACQUIRED, b.acquire(OWNER))
-        assertEquals("the other REau took it: this one is refused, not told it kept anything", ProjectionLock.Outcome.OTHER_HOLDS, a.acquire(OWNER))
+        assertEquals("the other Undos took it: this one is refused, not told it kept anything", ProjectionLock.Outcome.OTHER_HOLDS, a.acquire(OWNER))
         assertFalse(a.holds())
         b.release(OWNER)
         assertEquals(ProjectionLock.Outcome.ACQUIRED, a.acquire(OWNER))
@@ -211,7 +211,7 @@ class ProjectionLockTest {
     @Test
     fun `a bind refused for another reason than the port in use does not say the other app holds it`() {
         for (message in listOf("bind failed: EADDRNOTAVAIL (Cannot assign requested address)", "bind failed: EACCES (Permission denied)", "bind failed: EPERM (Operation not permitted)")) {
-            // even with something that answers the token on the port, a bind refused for another reason is not "the other REau holds it": the probe is never the one that decides
+            // even with something that answers the token on the port, a bind refused for another reason is not "the other Undos holds it": the probe is never the one that decides
             val lock = ProjectionLock(probe = { true }) { throw BindException(message) }
             assertEquals(message, ProjectionLock.Outcome.UNAVAILABLE, lock.acquire(OWNER))
             assertNotNull(lock.lastError)

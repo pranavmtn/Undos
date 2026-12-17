@@ -13,7 +13,7 @@ class IdleLockTest {
     ) = IdleLock.active(switchOn, phase, dash, resumed, lockActive)
 
     @Test
-    fun `the count runs with the switch on, the projection running, the dash ready, REau in front and its lock not on`() {
+    fun `the count runs with the switch on, the projection running, the dash ready, Undos in front and its lock not on`() {
         assertTrue(active())
         assertNull(IdleLock.offReason(true, Phase.RUNNING, DashLink.READY, resumed = true, lockActive = false))
     }
@@ -70,7 +70,7 @@ class IdleLockTest {
     }
 
     @Test
-    fun `a notice of REau open holds the count, however long it stays, and the count begins again when the notice goes`() {
+    fun `a notice of Undos open holds the count, however long it stays, and the count begins again when the notice goes`() {
         val count = IdleLock.Count(timeoutMs = 30_000L, startMs = 0L)
         count.hold()
         assertTrue(count.held)

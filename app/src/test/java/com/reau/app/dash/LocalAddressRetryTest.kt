@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** When REau tries the local address after Android refused to bind a socket to the dash's network (25/11/2026): once, only on a live Wi-Fi network with an IPv4 address. */
+/** When Undos tries the local address after Android refused to bind a socket to the dash's network (25/11/2026): once, only on a live Wi-Fi network with an IPv4 address. */
 class LocalAddressRetryTest {
     @Test
     fun `a refused bind on a live network with an address is tried once through the local address`() {

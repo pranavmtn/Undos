@@ -7,7 +7,7 @@ import org.junit.Test
 
 /**
  * Ride logs of 19/10/2026: a first request made while the bike was waking up rode its whole 30 s although the dash was in the
- * scan for the last 8 s; the next one, 2 s later, joined in 1.3 s. So REau asks again when the dash shows up.
+ * scan for the last 8 s; the next one, 2 s later, joined in 1.3 s. So Undos asks again when the dash shows up.
  */
 class DashJoinRefileTest {
     private fun refile(
@@ -52,7 +52,7 @@ class DashJoinRefileTest {
 }
 
 /**
- * Ride logs of 20/10/2026: after the dash's Wi-Fi was lost, REau joined it 10 s and 12 s after it had shown up in the scan, because
+ * Ride logs of 20/10/2026: after the dash's Wi-Fi was lost, Undos joined it 10 s and 12 s after it had shown up in the scan, because
  * the 4 s pause and the 10 s request ran their course.
  */
 class DashJoinRefileAfterLossTest {

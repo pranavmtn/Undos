@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The video pace (plan 32, 20/11/2026): REau (A 6 fps, B 3) or Original (A 4, B 2), the rider's only choice about the video, in a debug and in a release
+ * The video pace (plan 32, 20/11/2026): Undos (A 6 fps, B 3) or Original (A 4, B 2), the rider's only choice about the video, in a debug and in a release
  * build alike. The default, what [REauSettings.sanitized] makes of it, how the store keeps it (an unknown or missing name is the default, Original), how it reaches the
  * video loop and the live tuning, and the ride log. What the governor does with each pace is VideoPaceGovernorTest's; the row is VideoPaceChoiceTest's.
  */
@@ -19,7 +19,7 @@ class VideoPaceSettingsTest {
     private fun stored(build: (android.content.SharedPreferences.Editor) -> Unit) = KeystoreBackedPrefsTest.FakePrefs().also { build(it.edit()) }
 
     @Test
-    fun `there are two paces, REau first, with the numbers the owner asked for`() {
+    fun `there are two paces, Undos first, with the numbers the owner asked for`() {
         assertEquals(listOf(VideoPace.REAU, VideoPace.ORIGINAL), VideoPace.entries)
         assertEquals(listOf(6, 3), listOf(VideoPace.REAU.fullFps, VideoPace.REAU.reducedFps))
         assertEquals(listOf(4, 2), listOf(VideoPace.ORIGINAL.fullFps, VideoPace.ORIGINAL.reducedFps))
@@ -27,11 +27,11 @@ class VideoPaceSettingsTest {
             assertEquals("$pace: B is the exact half of A", pace.fullFps / 2, pace.reducedFps)
             assertEquals("$pace: the light screens are never above A", pace.fullFps, pace.lightScreenFps)
         }
-        assertEquals("REau is DashConfig's profile pair", listOf(DashConfig.PROFILE_FULL_FPS, DashConfig.PROFILE_REDUCED_FPS), listOf(6, 3))
+        assertEquals("Undos is DashConfig's profile pair", listOf(DashConfig.PROFILE_FULL_FPS, DashConfig.PROFILE_REDUCED_FPS), listOf(6, 3))
     }
 
     @Test
-    fun `the default is Original (4 and 2), in the settings and after sanitizing in both builds, and a saved REau is kept`() {
+    fun `the default is Original (4 and 2), in the settings and after sanitizing in both builds, and a saved Undos is kept`() {
         assertEquals(VideoPace.ORIGINAL, REauSettings.DEFAULT_VIDEO_PACE)
         assertEquals(VideoPace.ORIGINAL, REauSettings().videoPace)
         assertEquals("the default's A pace is the default's own", VideoPace.ORIGINAL.fullFps, REauSettings().fpsCeiling)
@@ -40,7 +40,7 @@ class VideoPaceSettingsTest {
             assertEquals(VideoPace.ORIGINAL, s.videoPace)
             assertEquals(4, s.fpsCeiling)
         }
-        // only the default changed: who saved REau (A 6 / B 3) keeps it
+        // only the default changed: who saved Undos (A 6 / B 3) keeps it
         val prefs = KeystoreBackedPrefsTest.FakePrefs()
         SettingsStore(prefs).save(REauSettings(videoPace = VideoPace.REAU))
         val kept = SettingsStore(prefs).load()

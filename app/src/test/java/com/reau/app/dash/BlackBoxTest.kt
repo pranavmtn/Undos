@@ -12,7 +12,7 @@ class BlackBoxTest {
     private var nowNs = 5_000_000_000L
     private val box = BlackBox(clockNs = { nowNs })
 
-    /** The RTP packets [RtpPacketizer] makes of one NAL, as REau sends them. */
+    /** The RTP packets [RtpPacketizer] makes of one NAL, as Undos sends them. */
     private fun packets(nal: ByteArray, endOfAu: Boolean = true): List<ByteArray> {
         val out = ArrayList<ByteArray>()
         RtpPacketizer { out += it }.packetize(nal, endOfAu, wallClockMs = 1_000)

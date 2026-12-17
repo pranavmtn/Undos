@@ -19,7 +19,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * With the network server (the browser's, "Ver no navegador") on, REau does not look for the dash,
+ * With the network server (the browser's, "Ver no navegador") on, Undos does not look for the dash,
  * because the point of that mode is to run Android Auto on something that is not the dash (a computer, an old multimedia with a
  * browser). Switched on while the projection runs, it lets the dash go; switched off, the dash is looked for again.
  */

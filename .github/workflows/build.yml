@@ -25,6 +25,8 @@ jobs:
     needs: apk
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -47,6 +49,15 @@ jobs:
         with:
           name: screens
           path: shots
+      - name: Keep the screenshots on their own branch
+        if: always()
+        run: |
+          cd shots
+          rm -f logcat.txt
+          git init -q
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screens of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/ci-screens
   unit-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 40

@@ -24,7 +24,7 @@ import java.util.Random
 internal data class GovernorConfig(val name: String, val ceilingFps: Int, val bitrateBps: Int, val keyframeSec: Int, val lightScreenFps: Int) {
     companion object {
         /**
-         * The stream at REau's own pace, the one the golden traces were made at (profile A 6 fps, B 3, 400 kbps; since 21/11/2026 a fresh install starts at Original, 4/2, which VideoPaceGovernorTest
+         * The stream at Undos's own pace, the one the golden traces were made at (profile A 6 fps, B 3, 400 kbps; since 21/11/2026 a fresh install starts at Original, 4/2, which VideoPaceGovernorTest
          * covers): the rider's settings, sanitized, through `VideoLoop.Settings.withRider`, in a debug and in a release build alike. PaceGovernorTest has the rest.
          */
         fun real(): GovernorConfig {

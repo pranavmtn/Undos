@@ -79,7 +79,7 @@ class DashSessionEntryCardsTest {
         val units = t.byte(0x05, 0x06)
         assertEquals(List(CARDS) { DashCommands.NAV_UNIT_METERS }, units)
         assertEquals(List(CARDS) { DashCommands.NAV_UNIT_KM_TENTHS }, t.byte(0x05, 0x46))
-        assertTrue(order(t).filter { it.startsWith("title:") }.all { it == "title:REau" })
+        assertTrue(order(t).filter { it.startsWith("title:") }.all { it == "title:Undos" })
     }
 
     @Test
@@ -107,7 +107,7 @@ class DashSessionEntryCardsTest {
         session?.disconnect(); fakeDash?.close()
         val with = order(entry { guide(it) })
         // the first two are the handshake's own burst (05 56 AA, 06 05 AA); then the entry: four cards, the flag, the start, the card that confirms
-        val expected = listOf("projection:AA", "nav:AA") + List(4) { listOf("title:REau", "nav:AA") }.flatten() + listOf("projection:55", "start", "title:REau", "nav:55")
+        val expected = listOf("projection:AA", "nav:AA") + List(4) { listOf("title:Undos", "nav:AA") }.flatten() + listOf("projection:55", "start", "title:Undos", "nav:55")
         assertEquals(expected, without)
         assertEquals(expected, with)
     }

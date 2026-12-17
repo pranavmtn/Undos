@@ -8,8 +8,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The permissions page: a button listing every permission and why REau uses it.
- * Every permission the manifest asks for has its own explanation; one the build adds that REau does not know (a
+ * The permissions page: a button listing every permission and why Undos uses it.
+ * Every permission the manifest asks for has its own explanation; one the build adds that Undos does not know (a
  * library's) still shows, with the library text, after the known ones; the special access (the battery exemption)
  * comes first, since it is the one the rider switches by hand.
  */

@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * What the main screen's alert card does (24/11/2026): after a clean install on Android 14 the card said "blocked" before REau had asked for the
+ * What the main screen's alert card does (24/11/2026): after a clean install on Android 14 the card said "blocked" before Undos had asked for the
  * notification permission, and its button (the channel's page) turned nothing on, fifteen times. Now: no card before the question; with the whole
  * app blocked the button asks for the permission, or opens the app's page when Android will not show its window; the channel's page only for a
  * channel that is blocked or muted inside an allowed app.

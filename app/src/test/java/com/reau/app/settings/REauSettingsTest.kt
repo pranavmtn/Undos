@@ -510,7 +510,7 @@ class REauSettingsTest {
     }
 
     @Test
-    fun `a phone that already used REau and never chose these two has them on`() {
+    fun `a phone that already used Undos and never chose these two has them on`() {
         val prefs = KeystoreBackedPrefsTest.FakePrefs()
         prefs.edit().putInt("density", 160).putBoolean("dash_music", true).apply()
         val loaded = SettingsStore(prefs).load()

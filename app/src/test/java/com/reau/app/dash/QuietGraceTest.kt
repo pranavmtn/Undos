@@ -245,7 +245,7 @@ class QuietGraceTest {
     @Test
     fun `the notice of a hung dash counts from the first try after the wait, not from the loss, whatever the phone joined by itself meanwhile`() {
         // The afternoon: the wait ends at +80 s, the first try with the dash in sight is at +89 s (its Wi-Fi back in the list). Android's own auto-join may have made many associations
-        // during the wait (nothing REau asked for); they are in the count of JoinTries but the sighting clock starts at the first try.
+        // during the wait (nothing Undos asked for); they are in the count of JoinTries but the sighting clock starts at the first try.
         val watch = StuckDashWatch()
         watch.lost(0L, dashSpoke = true)
         assertNull("no try was made during the wait: nothing to judge", watch.failedTry(89_000L, DashStuck.Sighting.GOOD, unfinishedJoins = 20))

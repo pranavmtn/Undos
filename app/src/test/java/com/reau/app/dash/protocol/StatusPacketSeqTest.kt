@@ -8,7 +8,7 @@ import org.junit.Test
  * The status packet always carries the header the sequence number is written in.
  *
  * Measured in the dash's behaviour: the dash drops its Wi-Fi about 10 s after the last control packet it accepted in sequence; the status
- * packet is REau's keep-alive (every 2 s), so it must always carry the header the sequence number is written in.
+ * packet is Undos's keep-alive (every 2 s), so it must always carry the header the sequence number is written in.
  *
  * The header is `02 01 | 00 05 | "K1G "` at offsets 8..15 and the number goes in the byte after it (offset 16), where [K1GPacket.patchSeq] looks
  * for it. [K1GPacket.patchSeq] does not say when it finds no header (it leaves the number out and sends the packet), so nothing but this test

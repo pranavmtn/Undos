@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * The app finds and fills in the dash's Wi-Fi by itself, as simply as possible. With REau on screen and the dash's
+ * The app finds and fills in the dash's Wi-Fi by itself, as simply as possible. With Undos on screen and the dash's
  * whole name unknown, it searches by itself; the only question is Android's own (the location, only for the Wi-Fi
  * list), once.
  */
@@ -32,7 +32,7 @@ class DashFinderTest {
     }
 
     @Test
-    fun `without it, Android is asked once as REau opens`() {
+    fun `without it, Android is asked once as Undos opens`() {
         assertEquals(Step.ASK, step())
         assertEquals("asked already: no nagging", Step.CANNOT, step(asked = true))
     }

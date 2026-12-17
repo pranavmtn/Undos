@@ -57,19 +57,19 @@ class ExperimentalMarkTest {
     @Test
     fun `exactly the rows the app calls experimental are red today, in the four languages`() {
         // 26/11/2026 (the owner's request): what 0.4.0 added and the bike has not yet proved is red and says "(experimental)" in its title:
-        // "Retomar se o sistema fechar o REau" and "Espaçar os pacotes para o painel"; and, from the same day, "Codificador de vídeo" (the test of the encoder, the owner's decision).
+        // "Retomar se o sistema fechar o Undos" and "Espaçar os pacotes para o painel"; and, from the same day, "Codificador de vídeo" (the test of the encoder, the owner's decision).
         // 03/12/2026 (the owner): "Codificador de vídeo" is no longer experimental, with the lock mode in "Compatibilidade do celular", in every build; "Retomar sozinho" is the only
         // experimental row left, in the section "Experimental" of the debug build (the button "Recuperar imagem do painel (experimental)" is red too, but it is an action of the main screen, not a row).
         // 0.4.1 (28/11/2026) brings "Mandar ao painel só o que mudou", red the same way. The keyframe's cap and the lighter profile B were red too until 01/12/2026,
         // when they became the app's fixed behaviour and lost their rows.
-        // The pilots' "Modo de bloqueio do REau (teste)" is red in Portuguese only, as it was in the 0.3.100: "test" and "prueba" do not mark a row (the FPS test card would be red).
+        // The pilots' "Modo de bloqueio do Undos (teste)" is red in Portuguese only, as it was in the 0.3.100: "test" and "prueba" do not mark a row (the FPS test card would be red).
         // The other rows are plain ("Anunciar como moto" and the ring included).
         // 04/12/2026 (the owner): "Reação ao painel mudo" joins it, in the same section, to compare the new reaction to a quiet dash with the old one on the rides.
         val experimental = setOf(
             "resume_after_kill_title", "quiet_reaction_title",
         )
         for (folder in listOf("values", "values-es", "values-hi")) assertEquals(folder, experimental, redNames(folder))
-        // 0.4.1: "Modo de bloqueio do REau" is an official feature, with no "(teste)" in its name: not red in any language.
+        // 0.4.1: "Modo de bloqueio do Undos" is an official feature, with no "(teste)" in its name: not red in any language.
         assertEquals(experimental, redNames("values-pt"))
         for (name in experimental) assertTrue(name, text(name).endsWith("(experimental)"))
         assertFalse("the motorcycle row is a normal one", ExperimentalMark.marks(text("announce_motorcycle_title"), text("announce_motorcycle_sub")))

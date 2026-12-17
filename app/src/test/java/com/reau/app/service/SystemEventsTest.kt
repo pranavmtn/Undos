@@ -8,7 +8,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * `system …` lines for what the phone does around REau
+ * `system …` lines for what the phone does around Undos
  * (screen, doze, saver, charger, low battery, the networks, the app going to the background and back).
  */
 class SystemEventsTest {
@@ -34,10 +34,10 @@ class SystemEventsTest {
     fun `a doze or saver broadcast that finds the state it left says it came late`() {
         val t = SystemEvents.Toggles()
         assertEquals("doze on", t.doze(true))
-        assertEquals("doze on (came late: it changed and came back before REau heard)", t.doze(true))
+        assertEquals("doze on (came late: it changed and came back before Undos heard)", t.doze(true))
         assertEquals("doze off", t.doze(false))
         assertEquals("saver off", t.saver(false))
-        assertEquals("saver off (came late: it changed and came back before REau heard)", t.saver(false))
+        assertEquals("saver off (came late: it changed and came back before Undos heard)", t.saver(false))
         assertEquals("doze ?", t.doze(null))
         assertEquals("doze ?", t.doze(null))
     }

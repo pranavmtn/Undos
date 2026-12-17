@@ -16,13 +16,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * REau has no accessibility service, and no screen, text, permission, manifest entry or line of code speaks of one (the service it had
+ * Undos has no accessibility service, and no screen, text, permission, manifest entry or line of code speaks of one (the service it had
  * until 0.3.0, and what lived only for it, are no longer in this repository, only in the git history up to the commit of 20/10/2026):
  * not in the server card, not in a dialog, not in the
  * permissions page, not in the settings, not in any text of the connection flow, not in the terms. Read from the files and the code, so
  * the unit test run proves it.
  *
- * Also no text, icon or name of the old "lite" edition is left in the app: there is one app, "REau".
+ * Also no text, icon or name of the old "lite" edition is left in the app: there is one app, "Undos".
  */
 class NoAccessibilityTest {
     private val src = listOf(File("src"), File("app/src")).first { File(it, "main/res").isDirectory }
@@ -102,12 +102,12 @@ class NoAccessibilityTest {
     }
 
     @Test
-    fun `the app is one REau, with nothing of the lite edition left in its texts, icons or names`() {
+    fun `the app is one Undos, with nothing of the lite edition left in its texts, icons or names`() {
         for (folder in folders) {
             val offenders = strings(folder).filterValues { lite.containsMatchIn(it) }.keys
             assertEquals("texts ($folder) that say lite", emptySet<String>(), offenders)
         }
-        assertEquals("REau", strings("values").getValue("app_name"))
+        assertEquals("Undos", strings("values").getValue("app_name"))
         val stray = File(src, "main/res").walkTopDown().filter { it.isFile && Regex("(^|[_.-])lite([_.-]|$)", RegexOption.IGNORE_CASE).containsMatchIn(it.name) }.map { it.path }.toList()
         assertEquals("resources named lite", emptyList<String>(), stray)
         val manifest = File(src, "main/AndroidManifest.xml").readText().replace(Regex("<!--.*?-->", RegexOption.DOT_MATCHES_ALL), "")

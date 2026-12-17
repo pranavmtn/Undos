@@ -46,7 +46,7 @@ class EscadaInalcancavelTest {
             for (debug in listOf(true, false)) {
                 val s = settings.sanitized(debugBuild = debug)
                 val said = "stored $settings"
-                // The video is fixed in both builds (FixedVideoStoreTest): A at the pace picked (4 fps by default, 6 in REau's), 400 kbps.
+                // The video is fixed in both builds (FixedVideoStoreTest): A at the pace picked (4 fps by default, 6 in Undos's), 400 kbps.
                 assertEquals(said, s.videoPace.fullFps, s.fpsCeiling)
                 assertEquals(said, 400_000, s.streamBitrateBps)
                 assertEquals(said, DashConfig.VIDEO_FRAME, s.frameSize)

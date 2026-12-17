@@ -6,12 +6,12 @@ import org.junit.Test
 
 /**
  * What stands behind each byte the app sends to the dash's maneuver bubble. The other tests of the glyphs lock the bytes; this one says, for
- * each byte, whether its drawing was ever looked at on REau's own dash or is known only from the published scan the table comes from, so a
+ * each byte, whether its drawing was ever looked at on Undos's own dash or is known only from the published scan the table comes from, so a
  * green test is not read as "seen on the bike". A byte the app starts to send needs its line here, and its place on the debug card.
  */
 class GlyphEvidenceTest {
     private enum class Evidence {
-        /** The drawing was looked at on REau's own dash by its rider. */
+        /** The drawing was looked at on Undos's own dash by its rider. */
         SEEN_ON_REAUS_DASH,
 
         /** Only locked: the drawing is known from the scan alone, and the byte is on the debug card to be looked at. */
@@ -60,7 +60,7 @@ class GlyphEvidenceTest {
     }
 
     @Test
-    fun `only the roundabout was seen on REau's own dash`() {
+    fun `only the roundabout was seen on Undos's own dash`() {
         val seen = evidence.filterValues { it == Evidence.SEEN_ON_REAUS_DASH }.keys
         assertEquals((0x0A..0x13).toSet(), seen)
         for (b in seen) assertTrue(DashManeuverGlyphs.describe(b)!!.contains("clockwise", ignoreCase = true) && !DashManeuverGlyphs.describe(b)!!.contains("counter", ignoreCase = true))

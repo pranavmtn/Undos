@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The line "Enviado ao painel" of the weather screen writes the temperature REau sent in the unit the dash shows (28/10/2026), not a fixed
+ * The line "Enviado ao painel" of the weather screen writes the temperature Undos sent in the unit the dash shows (28/10/2026), not a fixed
  * "°C": what goes to the dash stays Celsius (`06 10`), only the words change.
  */
 class WeatherSentLineTest {

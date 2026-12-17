@@ -10,7 +10,7 @@ import java.io.File
 import java.lang.reflect.Modifier
 
 /**
- * The guide of what keeps the system from closing REau in the middle of a ride (plan 34, item 5): which steps a phone gets by its maker, what the texts say in
+ * The guide of what keeps the system from closing Undos in the middle of a ride (plan 34, item 5): which steps a phone gets by its maker, what the texts say in
  * each language, and that the guide itself reaches only Android's standard page of the app (no component of a maker, no new permission: the Xiaomi button's
  * components are in KeepAliveOpen alone, KeepAliveOpenTest's, and its chain ends at that same page).
  */
@@ -125,7 +125,7 @@ class KeepAliveGuideTest {
     @Test
     fun `the Portuguese guide says what was asked`() {
         fun pt(name: String) = text("values-pt", name)!!
-        assertEquals("Manter o REau vivo", pt("keepalive_title"))
+        assertEquals("Manter o Undos vivo", pt("keepalive_title"))
         assertTrue(pt("keepalive_step_lock"), pt("keepalive_step_lock").let { "apps recentes" in it && "cadeado" in it })
         assertTrue(pt("keepalive_step_xiaomi_battery").let { "Economia de bateria" in it && "Sem restrições" in it })
         assertTrue(pt("keepalive_step_autostart").contains("Inicialização automática"))

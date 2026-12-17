@@ -16,7 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The joystick on a call with REau's own call card on ([JoystickMap.callCard]): the dash is not told of the call, so it shows no call screen and sends the plain codes of its
+ * The joystick on a call with Undos's own call card on ([JoystickMap.callCard]): the dash is not told of the call, so it shows no call screen and sends the plain codes of its
  * map and media modes. The same table in both modes (decided on 23/11/2026 after a ride: the dash never sent the map mode's "up" on a call): ringing, the left answers, the right
  * and the middle decline, up and down do nothing; on a call, the right raises the call's volume one step and the left lowers it (0x13 and 0x14 in the map mode, 0x09 and 0x0A in
  * the media mode), the middle ends it (even under the volume lock) and up and down do nothing (the dash's back 0x12, the code 0x15, the media volume codes 0x06 and 0x07 and the

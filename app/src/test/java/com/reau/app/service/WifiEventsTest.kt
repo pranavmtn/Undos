@@ -47,7 +47,7 @@ class WifiEventsTest {
         assertEquals("wifi network up (2 now)", w.available(202))
         assertEquals("wifi network losing in 5000 ms (one of 2)", w.losing(101, 5000))
         assertEquals("wifi network lost (1 left)", w.lost(101))
-        assertEquals("a loss REau never heard of is said so", "wifi network lost (1 left, not one REau had heard)", w.lost(999))
+        assertEquals("a loss Undos never heard of is said so", "wifi network lost (1 left, not one Undos had heard)", w.lost(999))
         assertEquals("wifi network lost (0 left)", w.lost(202))
         assertEquals("wifi network request unavailable", WifiEvents.Networks.UNAVAILABLE)
     }

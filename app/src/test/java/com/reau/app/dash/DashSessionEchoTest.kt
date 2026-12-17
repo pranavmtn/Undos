@@ -12,7 +12,7 @@ import org.junit.Test
 
 /**
  * The title of the route card (the first field, 05 01) after a joystick tap (P30 Eco): the name of the action for 1.5 s, in the card with no
- * route and while guiding, replaced by the next one, then back to the street or to "REau". The clock is the test's own.
+ * route and while guiding, replaced by the next one, then back to the street or to "Undos". The clock is the test's own.
  */
 class DashSessionEchoTest {
     private val scope = CoroutineScope(SupervisorJob())
@@ -44,20 +44,20 @@ class DashSessionEchoTest {
         session.updateNavInfo(0x14, 80, DashCommands.NAV_UNIT_METERS, 32, DashCommands.NAV_UNIT_KM_TENTHS, road = road)
 
     @Test
-    fun `with no echo the title is REau, or the street while guiding`() {
-        assertEquals("REau", title())
+    fun `with no echo the title is Undos, or the street while guiding`() {
+        assertEquals("Undos", title())
         guide("Rua das Flores")
         assertEquals("Rua das Flores", title())
     }
 
     @Test
-    fun `a tap's name is the title for 1500 ms and then REau is back`() {
+    fun `a tap's name is the title for 1500 ms and then Undos is back`() {
         assertTrue(session.echoAction("Next song"))
         assertEquals("Next song", title())
         now += 1_499
         assertEquals("still there a millisecond before", "Next song", title())
         now += 1
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -78,7 +78,7 @@ class DashSessionEchoTest {
         now += 1_400
         assertEquals("2400 ms after the first, 1400 after the last", "Confirm", title())
         now += 100
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -86,7 +86,7 @@ class DashSessionEchoTest {
         session.actionEcho = false
         assertFalse(session.actionEcho)
         assertFalse(session.echoAction("Next song"))
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
         session.actionEcho = true
         assertTrue(session.echoAction("Next song"))
         assertEquals("Next song", title())
@@ -96,13 +96,13 @@ class DashSessionEchoTest {
     fun `switching the echo off while it shows takes it away at once`() {
         session.echoAction("Next song")
         session.actionEcho = false
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
     fun `an empty name is no echo`() {
         assertFalse(session.echoAction("   "))
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test

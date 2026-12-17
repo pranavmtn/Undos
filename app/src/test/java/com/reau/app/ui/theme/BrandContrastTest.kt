@@ -8,7 +8,7 @@ import org.junit.Test
 
 /**
  * The brand mark (the crown and the "au") takes the Ouro of the "Ligar" button in both themes, on the icon and on the
- * REau name in the credits; `brandGold()` is the schemes' primary. Ouro on Marfim is only
+ * Undos name in the credits; `brandGold()` is the schemes' primary. Ouro on Marfim is only
  * 1.7:1, so what must stay readable stays in the text colour: the "RE" and the arrow.
  */
 class BrandContrastTest {

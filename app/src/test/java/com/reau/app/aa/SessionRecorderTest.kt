@@ -80,7 +80,7 @@ class SessionRecorderTest {
     }
 
     @Test
-    fun `a key REau sent is kept in its place, marked as sent, with the payload as the read loop would have it`() {
+    fun `a key Undos sent is kept in its place, marked as sent, with the payload as the read loop would have it`() {
         val r = recorder()
         r.write(message(Channel.ID_CTR, 0x0B, bytes(0x00, 0x05, 0x0A, 0x04)))
         nowMs += 40

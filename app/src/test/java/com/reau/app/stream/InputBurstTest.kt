@@ -44,7 +44,7 @@ class InputBurstTest {
 
     @Test
     fun `the burst gap is at least one frame of the profile's pace, never the 80 ms alone`() {
-        assertEquals("6 fps (REau)", 167L, InputBurst.gapMs(6))
+        assertEquals("6 fps (Undos)", 167L, InputBurst.gapMs(6))
         assertEquals("4 fps (Original)", 250L, InputBurst.gapMs(4))
         assertEquals("a hot start at 4 fps", 250L, InputBurst.gapMs(4))
         assertTrue(InputBurst.gapMs(6) >= 167L)

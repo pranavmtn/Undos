@@ -15,7 +15,7 @@ import org.junit.Test
 /**
  * The guided repair of Android Auto (0.4.1), as the rider meets it: after a change of the USB left its server mute for two negotiations, the notification, the
  * main screen, the lock screen and the pocket's black screen say the steps (stop and start its head unit server, in its own menu) and the tap opens its settings.
- * Android Auto's settings opened by REau alone cured none of two mutes on 28/11/2026; the rider's stop and start cured four of four.
+ * Android Auto's settings opened by Undos alone cured none of two mutes on 28/11/2026; the rider's stop and start cured four of four.
  */
 class AaRepairNoticeTest {
     private val main = "src/main/java/com/reau/app/"

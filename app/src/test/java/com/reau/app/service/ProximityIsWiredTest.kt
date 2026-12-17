@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Where REau's proximity lock (0.3.99) is taken, let go and heard. These are of the text of the source (the places need a PowerManager, a SensorManager, an Activity and a
+ * Where Undos's proximity lock (0.3.99) is taken, let go and heard. These are of the text of the source (the places need a PowerManager, a SensorManager, an Activity and a
  * DisplayManager, as in the other "...IsWired" tests); what is decided is held by ScreenKeepPolicyTest, ProximityLockTest and ScreenLockTest.
  */
 class ProximityIsWiredTest {
@@ -147,7 +147,7 @@ class ProximityIsWiredTest {
     }
 
     @Test
-    fun `the lock mode takes it when it goes in with REau in front, and again when the app comes back with the mode on`() {
+    fun `the lock mode takes it when it goes in with Undos in front, and again when the app comes back with the mode on`() {
         val enter = mode.between("fun enter(entry: ScreenLock.Entry", "fun resumed()")
         assertTrue(enter, "if (front()) proximity.acquire(ScreenLock.PROXIMITY_ENTER)" in enter)
         assertTrue("last, after the display listener", enter.indexOf("watchTheDisplay()") < enter.indexOf("proximity.acquire("))

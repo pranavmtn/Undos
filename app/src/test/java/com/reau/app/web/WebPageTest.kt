@@ -29,7 +29,7 @@ class WebPageTest {
         val withoutSourceLink = template.replace(sourceLink, "")
         assertFalse("no address of any server", Regex("""https?://|//cdn|\bwss?://""").containsMatchIn(withoutSourceLink))
         assertFalse("no external script", Regex("""<script[^>]*\bsrc\s*=""", RegexOption.IGNORE_CASE).containsMatchIn(template))
-        // The only <link> is the tab's icon, inside the page as a data: address (the REau icon).
+        // The only <link> is the tab's icon, inside the page as a data: address (the Undos icon).
         val withoutIcons = template.replace(Regex("""<link rel="icon"[^>]*href="data:image/(svg\+xml|png);base64,[A-Za-z0-9+/=]+"[^>]*>"""), "")
         assertFalse("no external style or font", Regex("""<link\b|@import|url\(""", RegexOption.IGNORE_CASE).containsMatchIn(withoutIcons))
         assertFalse("no image from outside", Regex("""<img\b[^>]*\bsrc\s*=\s*["'](?!data:)""", RegexOption.IGNORE_CASE).containsMatchIn(template))
@@ -151,7 +151,7 @@ class WebPageTest {
     }
 
     @Test
-    fun `the tab has the REau icon, inside the page`() {
+    fun `the tab has the Undos icon, inside the page`() {
         val icons = Regex("""<link rel="icon"[^>]*href="data:image/(svg\+xml|png);base64,([A-Za-z0-9+/=]+)"""").findAll(template).toList()
         assertEquals("an SVG and a PNG for the browsers that do not take SVG", listOf("svg+xml", "png"), icons.map { it.groupValues[1] })
         val svg = String(java.util.Base64.getDecoder().decode(icons[0].groupValues[2]))

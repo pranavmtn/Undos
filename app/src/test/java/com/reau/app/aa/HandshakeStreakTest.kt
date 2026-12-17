@@ -7,7 +7,7 @@ import org.junit.Test
 
 /**
  * For 11 minutes Android Auto's server accepted the connection and never answered the handshake, 49 times, until
- * its own process died; REau said nothing. Three handshakes in a row with no answer say so.
+ * its own process died; Undos said nothing. Three handshakes in a row with no answer say so.
  */
 class HandshakeStreakTest {
     @Test
@@ -31,7 +31,7 @@ class HandshakeStreakTest {
     }
 
     @Test
-    fun `after REau was ended mid-session the first handshake with no answer says so, until one is answered`() {
+    fun `after Undos was ended mid-session the first handshake with no answer says so, until one is answered`() {
         // A ride: after each install Android Auto answered nothing for three rounds, 33 s, until its server was restarted.
         val s = HandshakeStreak(quick = true)
         assertTrue(s.after(handshook = false))

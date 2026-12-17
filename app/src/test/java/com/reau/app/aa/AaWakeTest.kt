@@ -228,7 +228,7 @@ class AaWakeTest {
         AaRestartGap.testOnlyNewProcess()
         AaRestartGap.sessionEnded(prefs, nowElapsedMs = 50_000, nowWallMs = 1_700_000_050_000)
         assertEquals(50_000L, AaRestartGap.lastEndedAtMs)
-        assertNull("the second before a dial and the closing window count from REau's stop only", AaRestartGap.lastStoppedAtMs)
+        assertNull("the second before a dial and the closing window count from Undos's stop only", AaRestartGap.lastStoppedAtMs)
         assertFalse(prefs.contains("stopped_elapsed_ms"))
     }
 

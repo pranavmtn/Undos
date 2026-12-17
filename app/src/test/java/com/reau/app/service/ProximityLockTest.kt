@@ -7,7 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The state REau's proximity lock shares between the activity, the keeper and the lock mode (0.3.99). Pure, no Android. */
+/** The state Undos's proximity lock shares between the activity, the keeper and the lock mode (0.3.99). Pure, no Android. */
 class ProximityLockTest {
     @After
     fun reset() = ProximityLock.letGo()

@@ -137,11 +137,11 @@ class ServiceDiscoveryResponseTest {
     @Test
     fun `the head unit says who it is, with the driver on the left`() {
         val r = response()
-        assertEquals("REau", r.make)
-        assertEquals("REau", r.displayName)
-        assertEquals("REau", r.model)
-        assertEquals("REau", r.headUnitMake)
-        assertEquals("REau", r.headUnitModel)
+        assertEquals("Undos", r.make)
+        assertEquals("Undos", r.displayName)
+        assertEquals("Undos", r.model)
+        assertEquals("Undos", r.headUnitMake)
+        assertEquals("Undos", r.headUnitModel)
         assertEquals(Control.DriverPosition.DRIVER_POSITION_LEFT, r.driverPosition)
         assertFalse(r.canPlayNativeMediaDuringVr)
         assertFalse(r.hideProjectedClock)

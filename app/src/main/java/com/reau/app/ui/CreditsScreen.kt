@@ -77,7 +77,7 @@ fun CreditsScreen(onBack: () -> Unit, onCopy: (String) -> Unit) {
                         )
                     }
                     Group(stringResource(R.string.credits_source_group), "credits_group_source") {
-                        CreditRow("REau", "© 2026 REau · AGPL-3.0", stringResource(R.string.credits_source_role), {
+                        CreditRow("Undos", "Modified version of REau · © 2026 REau author · AGPL-3.0", stringResource(R.string.credits_source_role), {
                             sourceShown = true
                             onCopy(Credits.SOURCE_URL)
                             scope.launch { snackbar.showSnackbar(copiedText) }

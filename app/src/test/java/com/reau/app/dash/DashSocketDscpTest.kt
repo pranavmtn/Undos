@@ -23,7 +23,7 @@ class DashSocketDscpTest {
     private fun rfc8325Queue(tos: Int) = when (tos shr 2) {
         48 -> queue(6)
         34 -> queue(4)
-        else -> error("not one of REau's marks: $tos")
+        else -> error("not one of Undos's marks: $tos")
     }
 
     @Test

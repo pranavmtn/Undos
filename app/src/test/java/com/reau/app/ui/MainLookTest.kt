@@ -110,8 +110,8 @@ class MainLookTest {
     }
 
     /**
-     * Observed on a device: a VPN held REau, and Android refused it the bike's Wi-Fi (EPERM) with
-     * nothing on the screen but the dash "lost". With REau's traffic in a VPN, the main screen says so, last.
+     * Observed on a device: a VPN held Undos, and Android refused it the bike's Wi-Fi (EPERM) with
+     * nothing on the screen but the dash "lost". With Undos's traffic in a VPN, the main screen says so, last.
      */
     @Test
     fun `Location switched off with the permission given is said, last`() {
@@ -153,7 +153,7 @@ class MainLookTest {
     }
 
     @Test
-    fun `a VPN holding REau is said, after the other warnings`() {
+    fun `a VPN holding Undos is said, after the other warnings`() {
         val fine = BatteryUi(saverOn = false, exempt = true)
         assertEquals(listOf(Warning.VPN), MainLook.warnings(Projection(), fine, vpn = true))
         assertEquals(listOf(Warning.BATTERY_SAVER, Warning.VPN), MainLook.warnings(Projection(), BatteryUi(saverOn = true, exempt = true), vpn = true))

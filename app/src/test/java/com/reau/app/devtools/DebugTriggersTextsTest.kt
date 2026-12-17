@@ -56,7 +56,7 @@ class DebugTriggersTextsTest {
         assertEquals(listOf("Painel travado", "Celular quente", "Painel sumiu, projeção parada", "Abrir o canal de alertas"),
             listOf("debug_warn_dash_stuck", "debug_warn_phone_hot", "debug_warn_no_dash", "debug_warn_channel").map { pt[it] })
         assertEquals("Simular falhas", pt["debug_fault_title"])
-        assertEquals("Com a projeção rodando. O REau deve se recuperar sozinho.", pt["debug_fault_sub"])
+        assertEquals("Com a projeção rodando. O Undos deve se recuperar sozinho.", pt["debug_fault_sub"])
         assertEquals(listOf("Travar o decodificador", "Pedir um quadro completo"),
             listOf("debug_fault_decoder", "debug_fault_keyframe").map { pt[it] })
         assertEquals("Testar as setas do painel", pt["debug_arrow_title"])

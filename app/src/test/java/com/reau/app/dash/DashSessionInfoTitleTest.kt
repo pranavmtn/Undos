@@ -14,7 +14,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * The info ring's pages in the title of the route card (P31 Título), as the dash reads it: while guiding and with no route, the street or "REau"
+ * The info ring's pages in the title of the route card (P31 Título), as the dash reads it: while guiding and with no route, the street or "Undos"
  * turning with the pages (the street 20 s and a page 7 s while guiding), the street alone within 500 m of the maneuver and for 15 s after it, the echo of a joystick tap in front of everything for its 1.5 s, and, with the
  * option off, the card exactly as it was. One clock, the test's own, for the echo and for the turns.
  */
@@ -149,13 +149,13 @@ class DashSessionInfoTitleTest {
     }
 
     @Test
-    fun `with no route REau turns with the page`() {
+    fun `with no route Undos turns with the page`() {
         on()
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
         now += PERIOD
         assertEquals("Chuva em 20 min", title())
         now += PERIOD
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -243,14 +243,14 @@ class DashSessionInfoTitleTest {
     }
 
     @Test
-    fun `a street the maneuver card does not name leaves REau to turn with the pages`() {
+    fun `a street the maneuver card does not name leaves Undos to turn with the pages`() {
         on()
         guide(900, road = "")
         title()
         now += STREET_MS
         assertEquals("Chuva em 20 min", title())
         now += PAGE_MS
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -299,8 +299,8 @@ class DashSessionInfoTitleTest {
         assertEquals(STREET, title(expected))
         session.clearNavInfo()
         bare.clearNavInfo()
-        assertEquals("REau", title())
-        assertEquals("REau", title(bare.routeCardNow()))
+        assertEquals("Undos", title())
+        assertEquals("Undos", title(bare.routeCardNow()))
     }
 
     @Test

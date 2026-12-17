@@ -9,7 +9,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The system's signs that memory is short (plan 35, a report of 25/11/2026: Android closed REau for low memory and the log said nothing before it): each sign
+ * The system's signs that memory is short (plan 35, a report of 25/11/2026: Android closed Undos for low memory and the log said nothing before it): each sign
  * is written with its level's name and makes the projection look at the phone at once; a sign of real pressure makes the `device …` line come at every look
  * (5 s) for a minute; the kernel's `MemAvailable` and memory pressure join the line when the app may read them.
  */

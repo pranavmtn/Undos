@@ -25,12 +25,12 @@ class RiderNoticesTextTest {
     @Test
     fun `the phone state and location texts are the owner's, word for word, in the three languages`() {
         val expected = mapOf(
-            ("pt" to "perm_phone_state_why") to "Diz ao REau se o telefone toca ou está em ligação, para o joystick agir na hora certa, e a geração da rede (4G, 5G) para o painel, sem ler números nem ligações.",
-            ("en" to "perm_phone_state_why") to "Tells REau whether the phone rings or is in a call, so the joystick acts at the right time, and the network generation (4G, 5G) for the dash, without reading numbers or calls.",
-            ("es" to "perm_phone_state_why") to "Dice a REau si el teléfono suena o está en llamada, para que el joystick actúe a tiempo, y la generación de red (4G, 5G) para el tablero, sin leer números ni llamadas.",
-            ("pt" to "perm_location_why") to "Deixa o REau achar o painel no Wi-Fi atrás de outro app; com \\\"Usar a localização\\\", a posição arredondada a 11 km para sol e clima, e o rumo pelo GPS no anel.",
-            ("en" to "perm_location_why") to "Lets REau find the dash in the Wi-Fi list behind another app; with \\\"Use location\\\", the position rounded to 11 km for sun and weather, and the GPS heading on the ring.",
-            ("es" to "perm_location_why") to "Deja que REau halle el tablero en el Wi-Fi tras otra app; con \\\"Usar la ubicación\\\", la posición redondeada a 11 km para sol y clima, y el rumbo GPS del anillo.",
+            ("pt" to "perm_phone_state_why") to "Diz ao Undos se o telefone toca ou está em ligação, para o joystick agir na hora certa, e a geração da rede (4G, 5G) para o painel, sem ler números nem ligações.",
+            ("en" to "perm_phone_state_why") to "Tells Undos whether the phone rings or is in a call, so the joystick acts at the right time, and the network generation (4G, 5G) for the dash, without reading numbers or calls.",
+            ("es" to "perm_phone_state_why") to "Dice a Undos si el teléfono suena o está en llamada, para que el joystick actúe a tiempo, y la generación de red (4G, 5G) para el tablero, sin leer números ni llamadas.",
+            ("pt" to "perm_location_why") to "Deixa o Undos achar o painel no Wi-Fi atrás de outro app; com \\\"Usar a localização\\\", a posição arredondada a 11 km para sol e clima, e o rumo pelo GPS no anel.",
+            ("en" to "perm_location_why") to "Lets Undos find the dash in the Wi-Fi list behind another app; with \\\"Use location\\\", the position rounded to 11 km for sun and weather, and the GPS heading on the ring.",
+            ("es" to "perm_location_why") to "Deja que Undos halle el tablero en el Wi-Fi tras otra app; con \\\"Usar la ubicación\\\", la posición redondeada a 11 km para sol y clima, y el rumbo GPS del anillo.",
         )
         for ((key, text) in expected) assertEquals(key.toString(), text, string(key.first, key.second))
     }

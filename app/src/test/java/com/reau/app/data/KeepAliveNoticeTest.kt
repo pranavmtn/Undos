@@ -10,7 +10,7 @@ import org.junit.Test
 
 /**
  * When the one notice before the first ride is shown (26/11/2026, A3 of the Xiaomi and realme plan): only on the two families of makers, only after the phone
- * has joined the dash, once, and once more after the system closed REau in a ride. The wiring (the card, the activity, the log line of the answer) is in
+ * has joined the dash, once, and once more after the system closed Undos in a ride. The wiring (the card, the activity, the log line of the answer) is in
  * KeepAliveNoticeIsWiredTest.
  */
 class KeepAliveNoticeTest {
@@ -49,7 +49,7 @@ class KeepAliveNoticeTest {
     }
 
     @Test
-    fun `once answered it is not due again, joined or not, while the system has not closed REau since`() {
+    fun `once answered it is not due again, joined or not, while the system has not closed Undos since`() {
         assertFalse(due(answeredAt = 1_000L))
         assertFalse(due(answeredAt = 1_000L, lastClosed = closedAt, answeredClosed = closedAt))
         assertFalse("the dash forgotten and paired again changes nothing", due(paired = false, answeredAt = 1_000L))
@@ -99,7 +99,7 @@ class KeepAliveNoticeTest {
         assertTrue("first pairing", now(paired = true, lastClosed = 0L))
         book.answer(2_000L, 0L)
         assertFalse("answered", now(paired = true, lastClosed = 0L))
-        assertTrue("the system closed REau in a ride", now(paired = true, lastClosed = closedAt))
+        assertTrue("the system closed Undos in a ride", now(paired = true, lastClosed = closedAt))
         book.answer(6_000L, closedAt)
         assertFalse("answered again", now(paired = true, lastClosed = closedAt))
         assertTrue("and once more after another closing", now(paired = true, lastClosed = closedAt + 1))

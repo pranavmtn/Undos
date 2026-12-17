@@ -12,7 +12,7 @@ import org.junit.Test
 
 /**
  * The name of the song a tap changed to, in the title of the route card (P32 Joy): "Next song" until the metadata comes, then the song's name for 3 s;
- * the street or "REau" after it; nothing outside the 4 s window, nothing with the echo off or a call on the card. The clocks are the test's own.
+ * the street or "Undos" after it; nothing outside the 4 s window, nothing with the echo off or a call on the card. The clocks are the test's own.
  */
 class DashSessionSongEchoTest {
     private val scope = CoroutineScope(SupervisorJob())
@@ -61,7 +61,7 @@ class DashSessionSongEchoTest {
         now += 2_999
         assertEquals("Blue Monday", title())
         now += 1
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -75,7 +75,7 @@ class DashSessionSongEchoTest {
         song("Blue Monday")
         assertEquals("a name that comes at 2.5 s, inside the 4 s, is shown", "Blue Monday", title())
         now += 3_000
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -85,7 +85,7 @@ class DashSessionSongEchoTest {
         now += 3_999
         assertEquals("Next song", title())
         now += 1
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -105,7 +105,7 @@ class DashSessionSongEchoTest {
         tapNext()
         now += 4_000
         song("Late Song")
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -117,7 +117,7 @@ class DashSessionSongEchoTest {
         now += 3_999
         assertEquals("4 s after the key was sent, less a millisecond", "Next song", title())
         now += 1
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -128,7 +128,7 @@ class DashSessionSongEchoTest {
         session.echoAction("Confirm")
         assertEquals("Confirm", title())
         now += 1_500
-        assertEquals("the usual 1.5 s", "REau", title())
+        assertEquals("the usual 1.5 s", "Undos", title())
     }
 
     @Test
@@ -140,7 +140,7 @@ class DashSessionSongEchoTest {
         session.songChangeAsked()
         assertEquals("Confirm", title())
         now += 1_500
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -150,7 +150,7 @@ class DashSessionSongEchoTest {
         session.songChangeAsked()
         session.echoSongAction("Next song")
         now += 1_500
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -164,9 +164,9 @@ class DashSessionSongEchoTest {
         song("New Song")
         assertEquals("New Song", title())
         now += 3_000
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
         session.updateNowPlaying("New Song", "Album", "Artist", playing = false)
-        assertEquals("a pause of the same song says nothing", "REau", title())
+        assertEquals("a pause of the same song says nothing", "Undos", title())
     }
 
     @Test
@@ -174,7 +174,7 @@ class DashSessionSongEchoTest {
         song("Old Song")
         now += 20_000
         song("Next By Itself")
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -218,7 +218,7 @@ class DashSessionSongEchoTest {
         song("Old Song")
         tapNext()
         song("Blue Monday")
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test
@@ -228,7 +228,7 @@ class DashSessionSongEchoTest {
         session.songChangeAsked()
         song("Blue Monday")
         assertFalse(session.songEcho.waiting())
-        assertEquals("REau", title())
+        assertEquals("Undos", title())
     }
 
     @Test

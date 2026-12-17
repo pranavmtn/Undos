@@ -37,7 +37,7 @@ class AapReadSocketTimeoutTest {
 
     private lateinit var server: ServerSocket
     private lateinit var peer: Socket // Android Auto's end
-    private lateinit var client: Socket // REau's end
+    private lateinit var client: Socket // Undos's end
     private lateinit var connection: SocketAccessoryConnection
 
     @Before

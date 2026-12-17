@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The mark that REau already asked for the notification permission (24/11/2026): the alert card of a clean install waits for it. */
+/** The mark that Undos already asked for the notification permission (24/11/2026): the alert card of a clean install waits for it. */
 class NotificationsAskedTest {
     @Test
     fun `a clean install has not asked, and asking about it writes nothing`() {

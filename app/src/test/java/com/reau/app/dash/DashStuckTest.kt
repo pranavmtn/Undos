@@ -27,7 +27,7 @@ class DashStuckTest {
 
     @Test
     fun `with no join yet, three quick refusals in a row are a stuck dash, fewer are not`() {
-        // After REau was restarted it had no join of its own to go by.
+        // After Undos was restarted it had no join of its own to go by.
         assertEquals(Refusal.UNKNOWN, JoinRules.refusal(seenInScan = null, tookMs = 9_550, timeoutMs = timeout, joinedBefore = false, earlyInARow = 1))
         assertEquals(Refusal.SEEN_NOT_JOINED, JoinRules.refusal(seenInScan = true, tookMs = 10_407, timeoutMs = timeout, joinedBefore = false, earlyInARow = 2))
         assertEquals(Refusal.DASH_STUCK, JoinRules.refusal(seenInScan = true, tookMs = 6_000, timeoutMs = timeout, joinedBefore = false, earlyInARow = 3))

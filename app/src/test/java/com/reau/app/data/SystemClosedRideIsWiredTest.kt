@@ -58,7 +58,7 @@ class SystemClosedRideIsWiredTest {
     fun `the ride log line says when, why, and that the rider is told, with nothing of the phone`() {
         val exit = PastExit(1_000L, "com.reau.app", 7, 13, 0, 125, 0, 0, "[UNKNOWN] o-kill(6)")
         val line = SystemClosedRide.logLine(exit, "08:38")
-        assertEquals("the system closed REau during the last projection (at 08:38, reason other (13)): the rider is told", line)
+        assertEquals("the system closed Undos during the last projection (at 08:38, reason other (13)): the rider is told", line)
         assertFalse("no pid, no process name, no description of the maker", Regex("""pid|com\.reau|o-kill""").containsMatchIn(line))
     }
 
@@ -145,10 +145,10 @@ class SystemClosedRideIsWiredTest {
     @Test
     fun `the notice's texts are in the four languages, say it is the phone's and not the dash's, and take the time`() {
         val words = mapOf(
-            "values" to ("not from the dash" to "closed REau"),
-            "values-pt" to ("não do painel" to "fechou o REau"),
-            "values-es" to ("no del tablero" to "cerró REau"),
-            "values-hi" to ("डैश की ओर से नहीं" to "REau को बंद कर दिया"),
+            "values" to ("not from the dash" to "closed Undos"),
+            "values-pt" to ("não do painel" to "fechou o Undos"),
+            "values-es" to ("no del tablero" to "cerró Undos"),
+            "values-hi" to ("डैश की ओर से नहीं" to "Undos को बंद कर दिया"),
         )
         for ((folder, pair) in words) {
             val xml = File(res, "$folder/strings.xml").readText()
@@ -161,6 +161,6 @@ class SystemClosedRideIsWiredTest {
             }
         }
         val pt = Regex("""<string name="warn_system_closed_title">(.*)</string>""").find(File(res, "values-pt/strings.xml").readText())!!.groupValues[1]
-        assertEquals("O celular fechou o REau", pt)
+        assertEquals("O celular fechou o Undos", pt)
     }
 }

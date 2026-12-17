@@ -10,7 +10,7 @@ import org.junit.Test
 
 /**
  * A Ligar right after a Desligar waits for the release of the service before it, and the leftovers of that release do no harm (report of 02/12/2026: the dash's
- * port "held by another app" that was REau's own last link, a start refused with `IllegalStateException`, a report to an executor already gone). The service needs
+ * port "held by another app" that was Undos's own last link, a start refused with `IllegalStateException`, a report to an executor already gone). The service needs
  * Android, so the places are read from the source, as the other "...IsWired" tests do; what the gate does is [ReleaseGateTest]'s, what the port check says is
  * [com.reau.app.dash.DashPortsOwnTest]'s.
  */
@@ -99,7 +99,7 @@ class ReleaseGateIsWiredTest {
     // ── the dash's port ─────────────────────────────────────────────────────────────────────────────
 
     @Test
-    fun `the dash is tried with the port's state, and REau's own last link is a failed try and not another app`() {
+    fun `the dash is tried with the port's state, and Undos's own last link is a failed try and not another app`() {
         val start = live.between("override fun startDash() {", "override fun stopDash()")
         assertTrue(start, "when (setup.dashPort())" in start)
         val taken = start.between("DashPorts.PortState.TAKEN ->", "DashPorts.PortState.OWN ->")

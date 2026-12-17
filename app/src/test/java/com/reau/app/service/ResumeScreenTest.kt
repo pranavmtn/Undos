@@ -7,9 +7,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * What comes back of REau's lock mode after a resume (28/11/2026), and what does not. The service the system starts again lights the screen when the projection starts,
+ * What comes back of Undos's lock mode after a resume (28/11/2026), and what does not. The service the system starts again lights the screen when the projection starts,
  * as at any start, and arms the app's activity to show over the lock screen. But the activity died with the process, and the service starts none (the lock mode's own
- * rule, [ScreenKeepIsWiredTest]: no full-screen intent, no window over other apps): REau's screen over the lock is back only when the rider opens the app. Until then
+ * rule, [ScreenKeepIsWiredTest]: no full-screen intent, no window over other apps): Undos's screen over the lock is back only when the rider opens the app. Until then
  * the screen is lit again each time it goes off, with the phone's own lock screen on it.
  */
 class ResumeScreenTest {
@@ -43,7 +43,7 @@ class ResumeScreenTest {
     }
 
     @Test
-    fun `REau's own screen over the lock is the activity's, and the service starts none, so it is back when the rider opens the app`() {
+    fun `Undos's own screen over the lock is the activity's, and the service starts none, so it is back when the rider opens the app`() {
         val service = File(main + "service/ProjectionService.kt").readText() + File(main + "service/ScreenKeeper.kt").readText()
         assertFalse("the service starts no activity", "startActivity(" in service)
         assertFalse(".setFullScreenIntent(" in service)

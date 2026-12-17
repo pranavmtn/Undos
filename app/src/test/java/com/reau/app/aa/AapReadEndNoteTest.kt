@@ -12,7 +12,7 @@ import java.net.Socket
 /**
  * `AapRead: Connection closed (EOF)` came twice, 0.3 s and 3 s after the charger was plugged
  * and unplugged, and the line said nothing about why. The line that follows it now says how long the session lived, how
- * long ago the last message came, and what the phone was doing (the charger, the screen, doze) as far as REau knew.
+ * long ago the last message came, and what the phone was doing (the charger, the screen, doze) as far as Undos knew.
  */
 class AapReadEndNoteTest {
     private class PassThroughSsl : AapSsl {

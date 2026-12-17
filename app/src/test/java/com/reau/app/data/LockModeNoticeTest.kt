@@ -12,8 +12,8 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * The one notice of REau's lock mode (0.4.1, the owner's decisions of 28/11/2026): which of its three cases shows, the count of three of the suggestion, and the
- * automatic turning on after the system closed REau with the screen off, condition by condition.
+ * The one notice of Undos's lock mode (0.4.1, the owner's decisions of 28/11/2026): which of its three cases shows, the count of three of the suggestion, and the
+ * automatic turning on after the system closed Undos with the screen off, condition by condition.
  */
 class LockModeNoticeTest {
     private fun facts(
@@ -28,7 +28,7 @@ class LockModeNoticeTest {
             LockModeNotice.opened(book, listed, lockMode)
         }
 
-        /** REau in front with the dash connected and ready (the state of the "Lock the screen" button), seen once more. */
+        /** Undos in front with the dash connected and ready (the state of the "Lock the screen" button), seen once more. */
         fun panel() = LockModeNotice.panelReady(book, listed, lockMode)
 
         /** What the rider sees now, and answers (it goes). */
@@ -146,13 +146,13 @@ class LockModeNoticeTest {
     }
 
     @Test
-    fun `a dash that connects with REau in the background is told when REau comes back, with the dash still connected, and not before`() {
+    fun `a dash that connects with Undos in the background is told when Undos comes back, with the dash still connected, and not before`() {
         val phone = Phone(listed = true)
         phone.open()
-        // The dash was connected in the background: nothing is asked of REau until it is in front (the screen calls panelReady only then).
+        // The dash was connected in the background: nothing is asked of Undos until it is in front (the screen calls panelReady only then).
         assertNull(LockModeNotice.pending.value)
         assertEquals(0, phone.book.howCount())
-        // REau back in front, the dash still connected.
+        // Undos back in front, the dash still connected.
         phone.panel()
         assertEquals(Kind.HOW, LockModeNotice.pending.value)
         assertEquals(1, phone.book.howCount())
@@ -339,7 +339,7 @@ class LockModeNoticeTest {
         LockModeNotice.autoOnFor(exit, lockMode, declined, handledUpTo, now)
 
     @Test
-    fun `the system closing REau during a projection with the screen off turns the mode on, whatever the phone's maker`() {
+    fun `the system closing Undos during a projection with the screen off turns the mode on, whatever the phone's maker`() {
         assertTrue(turnsOn(exit()))
         assertTrue("low memory", turnsOn(exit(reason = 3)))
         assertTrue("the freezer", turnsOn(exit(reason = 14)))
@@ -480,7 +480,7 @@ class LockModeNoticeTest {
     }
 
     @Test
-    fun `the screen asks for how it works only with REau in front, the dash ready and the terms accepted, and entering the lock is kept`() {
+    fun `the screen asks for how it works only with Undos in front, the dash ready and the terms accepted, and entering the lock is kept`() {
         val activity = File(main + "MainActivity.kt").readText()
         val call = activity.between("FollowLockHow(", "\n")
         assertTrue(call, "ScreenLock.buttonShown(settings.lockMode, projection.phase, projection.dash), termsAccepted, settings.lockMode)" in call)
@@ -618,7 +618,7 @@ class LockModeNoticeTest {
         val history = File("src/main/java/com/reau/app/data/ExitHistory.kt").readText()
         assertTrue(history, "runCatching { LockModeNotice.cleaned(context, byExit.keys.toList(), System.currentTimeMillis(), projecting) }" in history)
         val activity = File("src/main/java/com/reau/app/MainActivity.kt").readText()
-        // "Ver os passos" is the STEPS action of the one dialog, which opens the page "Manter o REau vivo" for every kind.
+        // "Ver os passos" is the STEPS action of the one dialog, which opens the page "Manter o Undos vivo" for every kind.
         assertTrue(activity, "if (action == com.reau.app.ui.LockModeNoticeLook.Action.STEPS) openSteps()" in activity)
     }
 }

@@ -5,7 +5,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * The ride log's line for the dash's `09 08` (decision of 22/11/2026: only a line, to confirm with more rides; nothing changes in what REau does):
+ * The ride log's line for the dash's `09 08` (decision of 22/11/2026: only a line, to confirm with more rides; nothing changes in what Undos does):
  * "in gear?" for `AA`, "neutral or clutch?" for `55`, written only when the value changes.
  */
 class GearGuessWatchTest {

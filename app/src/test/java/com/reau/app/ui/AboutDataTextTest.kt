@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * "O REau e os seus dados" (short texts, and no "Limites" part): every part text stays short
+ * "O Undos e os seus dados" (short texts, and no "Limites" part): every part text stays short
  * enough to read at a glance, and the page keeps the parts the privacy answer needs. The texts are in strings.xml.
  */
 class AboutDataTextTest {

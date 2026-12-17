@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The pocket's plan B of REau's lock mode ([PocketDark], 0.4.1): with the proximity sensor saying "far", five seconds of dark with no touch make the lock screen
+ * The pocket's plan B of Undos's lock mode ([PocketDark], 0.4.1): with the proximity sensor saying "far", five seconds of dark with no touch make the lock screen
  * absolute black and deaf to touches; the light or the power button bring it back. Made-up sensors and a made-up clock.
  */
 class PocketDarkTest {

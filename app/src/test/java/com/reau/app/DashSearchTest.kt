@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The search for the dash's Wi-Fi name that runs while REau is on screen, driven by its lifecycle with no device (Android's Wi-Fi is
+ * The search for the dash's Wi-Fi name that runs while Undos is on screen, driven by its lifecycle with no device (Android's Wi-Fi is
  * [DashSearch.Scans], recorded here): what each [DashFinder.Step] asks for, that the lists of networks are listened to once and only while
  * the name is being searched for, and that a list that arrives after the name became known is not read.
  */

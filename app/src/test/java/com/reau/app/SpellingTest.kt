@@ -18,7 +18,7 @@ internal fun misspelled(line: String, markdown: Boolean): Boolean {
 }
 
 /**
- * The spelling rule: the app is "REau" or "reau", never "Reau" or any other variant, identifiers included.
+ * The spelling rule: the app is "Undos" or "reau", never "Reau" or any other variant, identifiers included.
  * Scans the app's sources, the scripts and the README (Gradle runs unit tests from the app module's folder). A markdown
  * line may quote the old name between backticks or quotation marks.
  */
@@ -32,7 +32,7 @@ class SpellingTest {
                 val markdown = file.extension == "md"
                 file.readLines().mapIndexedNotNull { i, line -> if (misspelled(line, markdown)) "${file.path}:${i + 1}" else null }
             }
-        assertEquals("REau or reau, never Reau", emptyList<String>(), hits)
+        assertEquals("Undos or reau, never Reau", emptyList<String>(), hits)
     }
 
     @Test
@@ -42,13 +42,13 @@ class SpellingTest {
 
     @Test
     fun `a markdown line may quote the old name between quotation marks`() {
-        assertFalse(misspelled("Grafia: só \"REau\" ou \"reau\", nunca \"Reau\".", markdown = true))
+        assertFalse(misspelled("Grafia: só \"Undos\" ou \"reau\", nunca \"Reau\".", markdown = true))
     }
 
     @Test
     fun `a markdown line that uses the old name outside any quote is still wrong`() {
         assertTrue(misspelled("O Reau liga o painel.", markdown = true))
-        assertTrue(misspelled("O `REau` e o Reau são o mesmo app.", markdown = true))
+        assertTrue(misspelled("O `Undos` e o Reau são o mesmo app.", markdown = true))
     }
 
     @Test

@@ -7,7 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The line of what REau was sending before the dash went quiet (01/11/2026: no sign in the log of what came just before the Wi-Fi hung). */
+/** The line of what Undos was sending before the dash went quiet (01/11/2026: no sign in the log of what came just before the Wi-Fi hung). */
 class SendTailTest {
     private val s = 1_000_000_000L
     private val ms = 1_000_000L

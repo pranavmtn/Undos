@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The line of REau's standby bucket and background restriction (26/11/2026), written at the first look of a projection and again only when one of them changes.
+ * The line of Undos's standby bucket and background restriction (26/11/2026), written at the first look of a projection and again only when one of them changes.
  * The reading itself (UsageStatsManager, ActivityManager) needs Android; [AppStandbyIsWiredTest] holds that it is tolerant of failure.
  */
 class AppStandbyTest {

@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * A network the rider never let REau join makes Android stop to ask them; that request waits long enough for the tap.
+ * A network the rider never let Undos join makes Android stop to ask them; that request waits long enough for the tap.
  * Every other request keeps the waits it always had (the first of a session 30 s, a reconnection 10 s).
  */
 class DashJoinTest {

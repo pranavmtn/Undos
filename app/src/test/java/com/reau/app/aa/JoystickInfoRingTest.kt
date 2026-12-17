@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The dash's down button in its map mode (0x15) is REau's info ring switch by default, and the rider can give it another action: then the
+ * The dash's down button in its map mode (0x15) is Undos's info ring switch by default, and the rider can give it another action: then the
  * press does that and the ring is no longer switched by it. The switch can be on no other button (only that one sends the code).
  */
 class JoystickInfoRingTest {
